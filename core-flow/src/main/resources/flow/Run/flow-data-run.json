@@ -1,0 +1,39 @@
+{
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN",
+  "name": "FLOW_RUN",
+  "type": "flow",
+  "title": "运行项目画布",
+  "description": "按项目画布调度 CoSQL 或返回结构计数。",
+  "params": [
+    { "title": "画布结构", "name": "structure", "type": "String", "notnull": true }
+  ],
+  "results": [
+    { "title": "结果", "name": "result", "type": "String", "notnull": true }
+  ],
+  "nodes": [
+    {
+      "id": "FLOW_NODE_CANVAS",
+      "type": "event",
+      "title": "运行画布",
+      "reference": "FLOW_CODE_CANVAS_RUN",
+      "params": [
+        { "title": "画布结构", "name": "structure", "type": "String", "notnull": true }
+      ],
+      "results": [
+        { "title": "结果", "name": "result", "type": "String", "notnull": true }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "FLOW_NODE_CANVAS",
+      "condition": "true"
+    },
+    {
+      "source": "FLOW_NODE_CANVAS",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

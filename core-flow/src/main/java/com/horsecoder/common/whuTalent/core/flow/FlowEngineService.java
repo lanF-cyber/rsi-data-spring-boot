@@ -18,15 +18,14 @@ public class FlowEngineService {
   public Map<String, Object> runFlowByFlowId(FlowRequest request) throws Exception {
     // 定义引擎;
     FlowEngine flowEngine = FlowEngine.instance();
-    // 注入参数;
-    if (request.getParams().size() > 0)
+    try {
+      if (request.getParams() != null) {
         request.getParams().forEach((key, value) -> flowEngine.register(FlowConstants.SCOPE_DEFAULT, key, value));
-    // 运行流程;
-    flowEngine.run(request.getFlowId());
-    // 取出所需结果;
-    Map<String, Object> result = flowEngine.retrieveFlowResults(request.getFlowId());
-    // 释放流程引擎;
-    flowEngine.release();
-    return result;
+      }
+      flowEngine.run(request.getFlowId());
+      return flowEngine.retrieveFlowResults(request.getFlowId());
+    } finally {
+      flowEngine.release();
+    }
   }
 }

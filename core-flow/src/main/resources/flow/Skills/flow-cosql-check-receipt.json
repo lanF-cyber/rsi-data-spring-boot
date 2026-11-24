@@ -1,0 +1,41 @@
+{
+  "id": "@training.cosql/FLOW_CHECK_RECEIPT",
+  "name": "FLOW_CHECK_RECEIPT",
+  "type": "flow",
+  "title": "核对 CoSQL 回执",
+  "description": "比对运行编号、模式、试查开关与已完成运行的次数及结果类型。",
+  "params": [
+    { "title": "画布结构", "name": "structure", "type": "String", "notnull": true },
+    { "title": "运行回执", "name": "receipt", "type": "String", "notnull": true }
+  ],
+  "results": [
+    { "title": "验收结果", "name": "result", "type": "String", "notnull": true }
+  ],
+  "nodes": [
+    {
+      "id": "CHECK_RECEIPT",
+      "type": "event",
+      "title": "核对回执",
+      "reference": "FLOW_CODE_COSQL_CHECK_RECEIPT",
+      "params": [
+        { "title": "画布结构", "name": "structure", "type": "String", "notnull": true },
+        { "title": "运行回执", "name": "receipt", "type": "String", "notnull": true }
+      ],
+      "results": [
+        { "title": "验收结果", "name": "result", "type": "String", "notnull": true }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "CHECK_RECEIPT",
+      "condition": "true"
+    },
+    {
+      "source": "CHECK_RECEIPT",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

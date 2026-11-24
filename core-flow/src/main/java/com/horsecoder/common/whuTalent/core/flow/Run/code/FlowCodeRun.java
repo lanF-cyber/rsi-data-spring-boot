@@ -3,75 +3,56 @@ package com.horsecoder.common.whuTalent.core.flow.Run.code;
 import cc.eamon.open.flow.core.FlowEngine;
 import cc.eamon.open.flow.core.stereotype.Flow;
 import cc.eamon.open.flow.spring.FlowComponent;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.horsecoder.common.whuTalent.core.flow.Skills.code.CosqlHarnessSkills;
 
-import java.lang.String;
-
-
-/**
- * 运行
- * @com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN
- * <p>
- * Author: horsecoder
- * Email: eamon@horsecoder.com
- */
 @FlowComponent
 public class FlowCodeRun {
+    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final String COURSE = "@com.horsecoder.common.whuTalent.skillTesting.core/FLOW_RUN";
+    private static final String CANVAS = "@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN";
 
-    /**
-     * 运行
-     * FLOW_CODE_RUN
-     *
-     * @param structure 结构
-     * @result result 结果
-     */
     @Flow("FLOW_CODE_RUN")
-    public void flowCodeRun(
-            String structure
-    ) {
-        // 初始化流程出参
-        String result = null;
-        // TODO：开始流程
-
-        // structure 可以是先验知识，比如，编排好的数据库结构，编排好的人际关系
-        // structure 可以直接是原子能力、流程能力的编排结构
-        // structure 可以是Agent的编排结构
-
-        JSONArray array = JSONObject.parseObject(structure).getJSONArray("elements");
-        if (array.size() == 1) {
-            try {
-                Object flowResult = FlowEngine.instance()
-                        .register("text1", "你今天真")
-                        .register("text2", "帅")
-                        .run("@cn.edu.whu/FLOW_CONCAT")
-                        .retrieve("result");
-                System.out.println(flowResult);
-                System.out.println();
-            } catch (Exception e) {
-                System.out.println();
-            }
-        } else {
-            try {
-                Object flowResult = FlowEngine.instance()
-                        .register("num1", -10.6494)
-                        .register("num2", 5)
-                        .run("@cn.edu.whu.ymxiong/FLOW_ADD_ABS")
-                        .retrieve("result");
-                System.out.println(flowResult);
-                System.out.println();
-            } catch (Exception e) {
-                System.out.println();
-            }
+    public void courseCanvas(String structure) throws Exception {
+        JsonNode canvas = readCanvas(structure);
+        FlowEngine engine = FlowEngine.instance();
+        String target;
+        switch (canvas.get("elements").size()) {
+            case 1:
+                target = "@cn.edu.whu/FLOW_CONCAT";
+                engine.register("text1", "你今天真").register("text2", "帅");
+                break;
+            case 2:
+                target = "@cn.edu.whu/FLOW_ADD_ABS";
+                engine.register("num1", -10.6494).register("num2", 5.0);
+                break;
+            default:
+                throw new IllegalArgumentException("The course example accepts one or two canvas elements");
         }
-
-
-
-
-        // 结束流程
-        FlowEngine.instance().register("result", result);
-
+        Object result = engine.run(target).retrieveFlowResults(target).get("result");
+        engine.register(COURSE, "result", result.toString());
     }
 
+    @Flow("FLOW_CODE_CANVAS_RUN")
+    public void projectCanvas(String structure) throws Exception {
+        JsonNode canvas = readCanvas(structure);
+        FlowEngine engine = FlowEngine.instance();
+        String result;
+        if ("cosql-harness".equals(canvas.path("id").asText())) {
+            String flow = CosqlHarnessSkills.HARNESS;
+            result = (String) engine.register("structure", structure).run(flow).retrieveFlowResults(flow).get("result");
+        } else {
+            result = "elements=" + canvas.get("elements").size() + ", links=" + canvas.get("links").size();
+        }
+        engine.register(CANVAS, "result", result);
+    }
 
+    private static JsonNode readCanvas(String structure) throws Exception {
+        JsonNode canvas = JSON.readTree(structure);
+        if (canvas == null || !canvas.path("elements").isArray() || !canvas.path("links").isArray()) {
+            throw new IllegalArgumentException("Expected canvas arrays: elements and links");
+        }
+        return canvas;
+    }
 }

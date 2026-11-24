@@ -1,0 +1,39 @@
+{
+  "id": "@training.cosql/FLOW_DISPATCH",
+  "name": "FLOW_DISPATCH",
+  "type": "flow",
+  "title": "调度 CoSQL Harness",
+  "description": "将画布交给本机已登记的 CoSQL 执行器，返回指定运行编号的回执。",
+  "params": [
+    { "title": "画布结构", "name": "structure", "type": "String", "notnull": true }
+  ],
+  "results": [
+    { "title": "运行回执", "name": "receipt", "type": "String", "notnull": true }
+  ],
+  "nodes": [
+    {
+      "id": "DISPATCH",
+      "type": "event",
+      "title": "执行或查询运行",
+      "reference": "FLOW_CODE_COSQL_DISPATCH",
+      "params": [
+        { "title": "画布结构", "name": "structure", "type": "String", "notnull": true }
+      ],
+      "results": [
+        { "title": "运行回执", "name": "receipt", "type": "String", "notnull": true }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "DISPATCH",
+      "condition": "true"
+    },
+    {
+      "source": "DISPATCH",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

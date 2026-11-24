@@ -1,0 +1,57 @@
+{
+  "id": "@training.cosql/FLOW_HARNESS",
+  "name": "FLOW_HARNESS",
+  "type": "flow",
+  "title": "CoSQL 多轮试查",
+  "description": "先调度既有 Python Harness，再将同份画布和运行回执交给核验节点。",
+  "params": [
+    { "title": "画布结构", "name": "structure", "type": "String", "notnull": true }
+  ],
+  "results": [
+    { "title": "验收结果", "name": "result", "type": "String", "notnull": true }
+  ],
+  "nodes": [
+    {
+      "id": "DISPATCH",
+      "type": "flow",
+      "title": "调度",
+      "reference": "@training.cosql/FLOW_DISPATCH",
+      "params": [
+        { "title": "画布结构", "name": "structure", "type": "String", "notnull": true }
+      ],
+      "results": [
+        { "title": "运行回执", "name": "receipt", "type": "String", "notnull": true }
+      ]
+    },
+    {
+      "id": "CHECK_RECEIPT",
+      "type": "flow",
+      "title": "核验",
+      "reference": "@training.cosql/FLOW_CHECK_RECEIPT",
+      "params": [
+        { "title": "画布结构", "name": "structure", "type": "String", "notnull": true },
+        { "title": "运行回执", "name": "receipt", "type": "String", "notnull": true }
+      ],
+      "results": [
+        { "title": "验收结果", "name": "result", "type": "String", "notnull": true }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "DISPATCH",
+      "condition": "true"
+    },
+    {
+      "source": "DISPATCH",
+      "target": "CHECK_RECEIPT",
+      "condition": "true"
+    },
+    {
+      "source": "CHECK_RECEIPT",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}
