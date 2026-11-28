@@ -66,6 +66,11 @@ try {
 if ((Get-FileHash "$visual/dist/index.js").Hash -ne (Get-FileHash "$front/node_modules/@horsecoder/visual-core/dist/index.js").Hash) {
     throw 'Installed visual-core differs from the course build'
 }
+Push-Location $front
+try {
+    & $node node_modules/typescript/bin/tsc -p tsconfig.harness.json
+    & $node node_modules/next/dist/bin/next build
+} finally { Pop-Location }
 $dbArgs = @()
 if ($DatabaseRoot) { $dbArgs = @('--database-root', $DatabaseRoot) }
 $dbDir = python -B "$back/harness/datasets.py" @dbArgs

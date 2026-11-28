@@ -19,6 +19,7 @@ if ($Stop) {
 }
 $config = Get-Content -Raw -LiteralPath "$run/setup.json" | ConvertFrom-Json
 $front = $config.frontend
+if (!(Test-Path "$front/.next/BUILD_ID")) { throw 'Build the frontend with scripts/prepare.ps1 first.' }
 $tools = Join-Path $config.cache 'tools'
 $logs = "$run/logs"
 $null = New-Item -ItemType Directory -Force -Path $logs
@@ -39,7 +40,7 @@ try {
     $workerArgs = @('-B','-u','harness/worker.py','--database-root',('"' + $config.databaseRoot + '"'))
     $started.Add((Start-Process (Get-Command python.exe).Source -ArgumentList $workerArgs -WorkingDirectory $back -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logs/worker.log" -RedirectStandardError "$logs/worker.err.log"))
     $started.Add((Start-Process "$tools/jdk8/bin/java.exe" -ArgumentList $javaArgs -WorkingDirectory $back -Environment @{OPENAI_API_KEY=$null} -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logs/spring.log" -RedirectStandardError "$logs/spring.err.log"))
-    $started.Add((Start-Process (Get-Command node.exe).Source -ArgumentList @('node_modules/next/dist/bin/next','dev','--hostname','127.0.0.1','--port','3000') -WorkingDirectory $front -Environment @{OPENAI_API_KEY=$null} -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logs/next.log" -RedirectStandardError "$logs/next.err.log"))
+    $started.Add((Start-Process (Get-Command node.exe).Source -ArgumentList @('node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3000') -WorkingDirectory $front -Environment @{OPENAI_API_KEY=$null} -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logs/next.log" -RedirectStandardError "$logs/next.err.log"))
     $ready = $false
     for ($i=0; $i -lt 100; $i++) {
         if ($started.Where({$_.HasExited}).Count) { throw "A service exited. See $logs" }

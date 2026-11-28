@@ -24,7 +24,7 @@ Windows x64 使用 PowerShell 7.4+、Git、Python 3.10+ 和 Node.js 24。将课�
 ./scripts/start.ps1
 ~~~
 
-准备脚本在同级目录获取个人前端及课程的 `rsi-data-visual`，安装锁定的 Java、Maven 和前端依赖，构建 Spring 可执行包。三个本机端口分别是 Next `3000`、Spring `30845` 和 Python worker `3216`。服务日志在 `.rsi/logs/`，每次运行的输入和回执在 `.rsi/runs/`。
+准备脚本在同级目录获取个人前端及课程的 `rsi-data-visual`，安装锁定的 Java、Maven 和前端依赖，构建 Spring 可执行包、检查作业页面的 TypeScript 类型并构建 Next 生产包。三个本机端口分别是 Next `3000`、Spring `30845` 和 Python worker `3216`。服务日志在 `.rsi/logs/`，每次运行的输入和回执在 `.rsi/runs/`。
 
 | 打开的页面 | 可以验证什么 |
 | --- | --- |
