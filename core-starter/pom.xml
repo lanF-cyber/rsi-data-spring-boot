@@ -46,6 +46,27 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>register-numbered-case-flows</id>
+                        <phase>prepare-package</phase>
+                        <goals><goal>run</goal></goals>
+                        <configuration>
+                            <target>
+                                <!-- RSI's JAR loader discovers native flows by the flow- filename prefix. -->
+                                <copy todir="${project.build.outputDirectory}/flow/Cases">
+                                    <fileset dir="${project.build.outputDirectory}/flow/Cases" includes="case*.json"/>
+                                    <globmapper from="case*.json" to="flow-case*.json"/>
+                                </copy>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 

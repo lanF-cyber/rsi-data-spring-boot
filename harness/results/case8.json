@@ -1,0 +1,128 @@
+{
+  "case": 8,
+  "question_id": "dev235_turn2",
+  "database": "flight_2",
+  "title": "这些航班属于哪些航司",
+  "questions": [
+    {
+      "id": "dev235_turn1",
+      "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+    },
+    {
+      "id": "dev235_turn2",
+      "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+    }
+  ],
+  "reason": "“这些航班”指从 AHD 起飞的航班。续问保留始发地约束并核实机场码，得到 8 家不同航司。只凭航班号关联可能带入别处的同号航班。",
+  "before": {
+    "ticket": "bdc6999f742b50bea4030d6b8e9ccbef",
+    "sql": "SELECT DISTINCT a.Airline FROM airlines a JOIN flights f ON a.uid = f.Airline WHERE f.FlightNo IN (SELECT FlightNo FROM flights WHERE SourceAirport = 'AHD')",
+    "columns": [
+      "Airline"
+    ],
+    "rows": [],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": false,
+    "after_passed": false
+  },
+  "flow": "@training.cosql/FLOW_CASE8",
+  "replay": {
+    "mode": "replay",
+    "ticket": "a06cfd0c53144d8f8dd7fdacb91b6413",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE TRIM(f.SourceAirport) = 'AHD' ORDER BY a.Airline",
+    "columns": [
+      "Airline"
+    ],
+    "rows": [
+      [
+        "AirTran Airways"
+      ],
+      [
+        "Delta Airlines"
+      ],
+      [
+        "Frontier Airlines"
+      ],
+      [
+        "JetBlue Airways"
+      ],
+      [
+        "Northwest Airlines"
+      ],
+      [
+        "US Airways"
+      ],
+      [
+        "United Airlines"
+      ],
+      [
+        "Virgin America"
+      ]
+    ],
+    "rows_count": 8,
+    "table_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "the names of all the unique airlines"
+    },
+    "output_span": ""
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "3ada6baadb6c4cc68880c85cc28c80c8",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 2,
+    "sql": "SELECT DISTINCT TRIM(a.Airline) AS Airline FROM flights f JOIN airlines a ON a.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD' ORDER BY 1",
+    "columns": [
+      "Airline"
+    ],
+    "rows": [
+      [
+        "AirTran Airways"
+      ],
+      [
+        "Delta Airlines"
+      ],
+      [
+        "Frontier Airlines"
+      ],
+      [
+        "JetBlue Airways"
+      ],
+      [
+        "Northwest Airlines"
+      ],
+      [
+        "US Airways"
+      ],
+      [
+        "United Airlines"
+      ],
+      [
+        "Virgin America"
+      ]
+    ],
+    "rows_count": 8,
+    "table_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "the names of all the unique airlines"
+    },
+    "output_span": ""
+  }
+}

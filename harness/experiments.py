@@ -10,7 +10,7 @@ from functools import lru_cache
 import core
 from datasets import FIXTURES
 from model import Conversation, MODEL
-from scope_harness import GUIDE, OUTPUT_GUIDE, history_inputs, output_phrase
+from scope_harness import GUIDE, OUTPUT_GUIDE, history_inputs, output_phrase, quoted
 from verify import same_table, table_sha
 
 
@@ -91,17 +91,34 @@ def graph_signature(canvas):
     return nodes, edges
 
 
+def version_annotations(canvas, base, utterance):
+    """Read optional target-turn annotations and verify the rest of the version graph."""
+    nodes, edges = graph_signature(base)
+    annotations = {}
+    for link in canvas["links"]:
+        name = link["fromElementId"]
+        if name in ("requested", "per_entity"):
+            if canvas["arm"] != "v3" or name in annotations or link["toElementId"] != "generate":
+                raise ValueError("目标轮标注须从一个独立节点连到生成环节。")
+            cue = quoted(link, utterance)
+            annotations[name] = cue
+            nodes.append(name)
+            edges.append((name, "generate", cue))
+    if graph_signature(canvas) != (sorted(nodes), sorted(edges)):
+        raise ValueError("版本与画布节点或连线不符。")
+    return annotations
+
+
 async def versions(canvas, directory):
     label = "dev" + str(canvas["dialogue"])
     arm, mode, last = canvas["arm"], canvas["mode"], canvas["last"]
     dialogue = fixture("dialogues")[label]
     graph = fixture("reference-resolution")["version_graphs"][arm]
-    if graph_signature(canvas) != graph_signature(graph):
-        raise ValueError("版本与画布节点或连线不符。")
     if not isinstance(last, int) or not 1 <= last <= len(dialogue["turns"]):
         raise ValueError("目标轮超出对话长度。")
     db = dialogue["database"]
     turns = dialogue["turns"][:last]
+    annotations = version_annotations(canvas, graph, turns[-1]["user"])
     results = []
     calls = 0
     if mode == "replay":
@@ -122,8 +139,15 @@ async def versions(canvas, directory):
         profile = core.survey(db) if arm == "v3" else None
         with closing(state_db()) as state:
             conv = Conversation(state, fixture("openings")[db][arm], legacy_tools=fixture("legacy-tools") if arm == "contrast" else None)
-            write_json(directory / "input.json", {"arm": arm, "turns": turns, "initial_history": [], "initial_facts": 0})
+            write_json(directory / "input.json", {"arm": arm, "turns": turns, "initial_history": [], "initial_facts": 0,
+                                                   "target_annotations": annotations})
             for t in turns:
+                if t["id"] == turns[-1]["id"]:
+                    if "requested" in annotations:
+                        conv.opening += "\n本轮画布标记的输出是问句里的 " + core.compact(annotations["requested"]) + "。只交付所问的字段或统计量。"
+                    if "per_entity" in annotations:
+                        conv.opening += ("\n本轮 " + core.compact(annotations["per_entity"]) +
+                                         " 指回上一轮的各个对象。每个对象各占一行，即使多个对象的属性值相同也保留各行。")
                 transcript = []
                 for user in (t["user"], t["follow"]):
                     if user is None:
@@ -139,7 +163,8 @@ async def versions(canvas, directory):
             calls = conv.calls
         extra = {"model": MODEL}
     end = results[-1]
-    return {**extra, "case": end["id"], "database": db, "turns": results, "checks_used": end["checks_used"],
+    return {**extra, "case": end["id"], "database": db, "turns": results, "target_annotations": annotations,
+            "checks_used": end["checks_used"],
             "rows": end["rows"], "set_match": end["set_match"], "model_calls": calls}
 
 

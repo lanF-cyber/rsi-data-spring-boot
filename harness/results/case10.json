@@ -1,0 +1,327 @@
+{
+  "case": 10,
+  "question_id": "dev86_turn6",
+  "database": "world_1",
+  "title": "“这些国家”指哪份名单",
+  "questions": [
+    {
+      "id": "dev86_turn1",
+      "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+    },
+    {
+      "id": "dev86_turn2",
+      "user": "How many languages are spoken in Canada?"
+    },
+    {
+      "id": "dev86_turn3",
+      "user": "What are the names of those languages?"
+    },
+    {
+      "id": "dev86_turn4",
+      "user": "How many countries is Chinese spoken in?"
+    },
+    {
+      "id": "dev86_turn5",
+      "user": "Which countries are in North America?"
+    },
+    {
+      "id": "dev86_turn6",
+      "user": "What are the official languages of these countries?"
+    }
+  ],
+  "reason": "固定第 5 轮误列三国的前文，完整历史加提醒只查出 4 行。把 these countries 接回第 5 轮原问的北美集合，只交付 official languages，得到 35 条国家与官方语言的对应记录。",
+  "before": {
+    "ticket": "20babd2b68585fd4a6612f8071d973d6",
+    "sql": "SELECT l.Language AS official_language FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Name IN ('Canada','Costa Rica','United States') AND TRIM(l.IsOfficial)='T' ORDER BY c.Name,l.Language",
+    "columns": [
+      "official_language"
+    ],
+    "rows": [
+      [
+        "English"
+      ],
+      [
+        "French"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "English"
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT LANGUAGE FROM countrylanguage WHERE countrycode in  ( SELECT Code FROM country WHERE Continent  =  \"North America\" )  and IsOfficial  =  \"T\""
+    ]
+  },
+  "published_reference": {
+    "same_user_input": false,
+    "before_passed": false,
+    "after_passed": true
+  },
+  "flow": "@training.cosql/FLOW_CASE10",
+  "replay": {
+    "mode": "replay",
+    "ticket": "e5dfb36b263f424abcc473b13d950557",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT l.Language AS \"Official language\" FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Continent='North America' AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+    "columns": [
+      "Official language"
+    ],
+    "rows": [
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "Dutch"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "French"
+      ],
+      [
+        "English"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Danish"
+      ],
+      [
+        "Greenlandic"
+      ],
+      [
+        "French"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "French"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "French"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "English"
+      ],
+      [
+        "Dutch"
+      ],
+      [
+        "Papiamento"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "French"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ]
+    ],
+    "rows_count": 35,
+    "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+    "set_match": true,
+    "source_turns": [
+      {
+        "turn": 5,
+        "kind": "set",
+        "cue": "these countries"
+      }
+    ],
+    "target_annotations": {},
+    "output_span": "official languages"
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "7ad1bba8655a4924aad02fe1d88f85e0",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "sql": "SELECT TRIM(l.Language) AS \"Official language\" FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Continent='North America' AND l.IsOfficial='T' ORDER BY TRIM(l.Language), c.Name",
+    "columns": [
+      "Official language"
+    ],
+    "rows": [
+      [
+        "Danish"
+      ],
+      [
+        "Dutch"
+      ],
+      [
+        "Dutch"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "English"
+      ],
+      [
+        "French"
+      ],
+      [
+        "French"
+      ],
+      [
+        "French"
+      ],
+      [
+        "French"
+      ],
+      [
+        "French"
+      ],
+      [
+        "Greenlandic"
+      ],
+      [
+        "Papiamento"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Spanish"
+      ]
+    ],
+    "rows_count": 35,
+    "table_sha256": "e0d59451d280d836db6651c1c8fcf759109d77bdb0f6771c3bd7323de42e5f98",
+    "set_match": true,
+    "source_turns": [
+      {
+        "turn": 5,
+        "kind": "set",
+        "cue": "these countries"
+      }
+    ],
+    "target_annotations": {},
+    "output_span": "official languages"
+  }
+}

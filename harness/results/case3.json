@@ -1,0 +1,94 @@
+{
+  "case": 3,
+  "question_id": "dev92_turn3",
+  "database": "flight_2",
+  "title": "续问改查抵达 ASY",
+  "questions": [
+    {
+      "id": "dev92_turn1",
+      "user": "How many airports are there?"
+    },
+    {
+      "id": "dev92_turn2",
+      "user": "How many have departing flights?"
+    },
+    {
+      "id": "dev92_turn3",
+      "user": "How many will arrive in ASY?"
+    }
+  ],
+  "reason": "本轮改查到 ASY 的航班。旧查询用 ASY 精确比较，得到 0。按原库存值处理两端空格后，得到 19 班。",
+  "before": {
+    "ticket": "dd58d28f4401596a922bc6d06e147875",
+    "sql": "SELECT COUNT(*) AS arriving_flight_count FROM flights WHERE DestAirport = 'ASY'",
+    "columns": [
+      "arriving_flight_count"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT count ( * )  from flights where destairport like \"%ASY%\""
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": false,
+    "after_passed": true
+  },
+  "flow": "@training.cosql/FLOW_CASE3",
+  "replay": {
+    "mode": "replay",
+    "ticket": "1e5885c8374341fea74ad696154cdc9b",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT COUNT(*) AS arriving_flights FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+    "columns": [
+      "arriving_flights"
+    ],
+    "rows": [
+      [
+        19
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many"
+    },
+    "output_span": ""
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "644e1bd2a59e4960b3971cb3b0c68314",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 3,
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        19
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many"
+    },
+    "output_span": ""
+  }
+}

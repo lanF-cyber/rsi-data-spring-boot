@@ -1,0 +1,82 @@
+{
+  "case": 1,
+  "question_id": "dev85_turn1",
+  "database": "museum_visit",
+  "title": "会员姓名的存值",
+  "questions": [
+    {
+      "id": "dev85_turn1",
+      "user": "What is the membership level of Gonzalo Higuaín ?"
+    }
+  ],
+  "reason": "会员表中的姓名末尾有空格。旧查询只忽略大小写，漏掉了这名会员。v3 核对实际存值后查出等级 8。",
+  "before": {
+    "ticket": "fe3de9d39367581aa4641180c2d1bd33",
+    "sql": "SELECT Level_of_membership FROM visitor WHERE Name = 'Gonzalo Higuaín' COLLATE NOCASE",
+    "columns": [
+      "Level_of_membership"
+    ],
+    "rows": [],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": false,
+    "after_passed": true
+  },
+  "flow": "@training.cosql/FLOW_CASE1",
+  "replay": {
+    "mode": "replay",
+    "ticket": "c47b9653a4264896959915d8bbc4b047",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+    "columns": [
+      "Level_of_membership"
+    ],
+    "rows": [
+      [
+        8
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "membership level"
+    },
+    "output_span": ""
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "8caced81a86243608c31646e3dfb5fe0",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+    "columns": [
+      "Level_of_membership"
+    ],
+    "rows": [
+      [
+        8
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "membership level"
+    },
+    "output_span": ""
+  }
+}

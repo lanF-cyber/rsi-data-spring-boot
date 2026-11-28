@@ -2,7 +2,18 @@
 
 陈嘉龙，第四周 4.2。用户先问“北美有哪些国家”，再问“这些国家的官方语言”。如果上一答只列了三个国家，应该按北美重新查，还是只查屏幕上的三行？这个仓库把两种解释接到熊博士的 Spring 流程引擎，并在 CoSQL 原库执行模型交付的 SQL。[配套前端](https://github.com/lanF-cyber/rsi-data-platform) · [研究报告与 14 道逐题对照](https://github.com/lanF-cyber/data-agent-research/tree/main/weeks/week-04/reference-resolution)
 
-## 两分钟看结果
+## Case 1–10 验收
+
+从[十个案例清单](harness/cases.md)进入。每行给出用户问了什么、哪一步出了错、调整前后的结果，并链接到该题的前端画布、后端流程和完整回执。
+
+按下文启动平台后，打开 [Case 1–10](http://127.0.0.1:3000/harness/cases)，选择编号并点击“运行 Case”。默认重新执行归档 SQL，在原库核对整表。选“现场生成”会根据画布和提问重新生成 SQL，需在启动时给 worker 配置模型密钥。也可以通过同一前后端接口一次运行十题。
+
+~~~powershell
+python -B harness/review_cases.py
+python -B harness/review_cases.py --case 9 --live
+~~~
+
+## 两分钟看历史结果
 
 安装 Git 和 Python 3.10+，在终端执行以下命令。脚本从仓库的数据包解出 11 个 CoSQL 原库并验证文件哈希，只在本机执行 SQL。
 
@@ -28,6 +39,7 @@ Windows x64 使用 PowerShell 7.4+、Git、Python 3.10+ 和 Node.js 24。将课�
 
 | 打开的页面 | 可以验证什么 |
 | --- | --- |
+| [Case 1–10](http://127.0.0.1:3000/harness/cases) | 逐题查看用户原话、人工连线、运行 SQL、原库结果和原因。 |
 | [历史版本对照](http://127.0.0.1:3000/harness/versions) | 选 `dev235` 和 v3，运行整段对话。第一问从 AHD 查出 10 个航班号，第二问保留出发地，查出 8 家航司。切换旧版，两问都交空表。 |
 | [多轮选源画布](http://127.0.0.1:3000/harness/scope) | 选第 6 轮原问，保留三国旧答，运行“手工选择历史”。来源选第 5 轮的集合，得到 35 条官方语言记录。将历史策略切到“完整历史加范围提醒”，同一错答引出 4 条。 |
 | [存值核验画布](http://127.0.0.1:3000/harness) | 比较开关 `lookup_value` 后实际执行的动作、试查次数与 62 个机场代码。 |

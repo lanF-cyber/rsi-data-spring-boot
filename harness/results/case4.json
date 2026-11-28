@@ -1,0 +1,398 @@
+{
+  "case": 4,
+  "question_id": "dev38_turn2",
+  "database": "flight_2",
+  "title": "“其他城市”排除哪里",
+  "questions": [
+    {
+      "id": "dev38_turn1",
+      "user": "How many United Airlines flights go to the city called Aberdeen?"
+    },
+    {
+      "id": "dev38_turn2",
+      "user": "What other cities does United Airlines go to?"
+    }
+  ],
+  "reason": "“其他”指上一问的 Aberdeen。旧查询已排除它，但机场连接失败，交了空表。修正连接键后，联合航空还有 53 个目的地城市。",
+  "before": {
+    "ticket": "8716eec9d80c5c10bd59110ee6fc7175",
+    "sql": "SELECT DISTINCT d.City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports d ON d.AirportCode=f.DestAirport WHERE a.Airline='United Airlines' AND d.City<>'Aberdeen' ORDER BY d.City",
+    "columns": [
+      "City"
+    ],
+    "rows": [],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT DISTINCT TRIM(a.City) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) JOIN Airlines l ON l.uid = f.Airline WHERE LOWER(TRIM(a.City)) <> 'aberdeen' AND l.Airline = 'United Airlines'"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": true,
+    "after_passed": false
+  },
+  "flow": "@training.cosql/FLOW_CASE4",
+  "replay": {
+    "mode": "replay",
+    "ticket": "8110aa9b2f154118b277e9de82bfacc4",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT DISTINCT TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE TRIM(a.Airline)='United Airlines' AND TRIM(p.City)<>'Aberdeen' ORDER BY city",
+    "columns": [
+      "city"
+    ],
+    "rows": [
+      [
+        "Abilene"
+      ],
+      [
+        "Adak Island"
+      ],
+      [
+        "Adrian"
+      ],
+      [
+        "Afton"
+      ],
+      [
+        "Ainsworth"
+      ],
+      [
+        "Akiachak"
+      ],
+      [
+        "Akiak"
+      ],
+      [
+        "Akron/Canton"
+      ],
+      [
+        "Alameda"
+      ],
+      [
+        "Alamogordo"
+      ],
+      [
+        "Alamosa"
+      ],
+      [
+        "Albany"
+      ],
+      [
+        "Albert Lea"
+      ],
+      [
+        "Albuquerque"
+      ],
+      [
+        "Aleknagik"
+      ],
+      [
+        "Aleneva"
+      ],
+      [
+        "Alexander City AL"
+      ],
+      [
+        "Alexandria Bay"
+      ],
+      [
+        "Algona"
+      ],
+      [
+        "Alice"
+      ],
+      [
+        "Aliceville AL"
+      ],
+      [
+        "Alitak"
+      ],
+      [
+        "Alliance"
+      ],
+      [
+        "Alpena"
+      ],
+      [
+        "Alpine"
+      ],
+      [
+        "Altus"
+      ],
+      [
+        "Alyeska"
+      ],
+      [
+        "Ambler"
+      ],
+      [
+        "Amchitka"
+      ],
+      [
+        "Amery"
+      ],
+      [
+        "Ames"
+      ],
+      [
+        "Amityville"
+      ],
+      [
+        "Amook"
+      ],
+      [
+        "Anacortes"
+      ],
+      [
+        "Anchorage"
+      ],
+      [
+        "Andrews"
+      ],
+      [
+        "Angel Fire"
+      ],
+      [
+        "Ann Arbor MI"
+      ],
+      [
+        "Annette Island"
+      ],
+      [
+        "Anniston"
+      ],
+      [
+        "Anthony"
+      ],
+      [
+        "Antlers"
+      ],
+      [
+        "Anvik"
+      ],
+      [
+        "Apalachicola"
+      ],
+      [
+        "Apple Valley"
+      ],
+      [
+        "Arapahoe"
+      ],
+      [
+        "Arcata"
+      ],
+      [
+        "Arctic Village"
+      ],
+      [
+        "Ardmore"
+      ],
+      [
+        "Ashland"
+      ],
+      [
+        "Ashley"
+      ],
+      [
+        "Astoria"
+      ],
+      [
+        "Athens"
+      ]
+    ],
+    "rows_count": 53,
+    "table_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "other cities"
+    },
+    "output_span": ""
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "817d97c08c8142e780e848eb10f18b02",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 3,
+    "sql": "SELECT DISTINCT TRIM(p.City) AS City FROM flights f JOIN airlines a ON f.Airline = a.uid JOIN airports p ON TRIM(f.DestAirport) = TRIM(p.AirportCode) WHERE a.Airline = 'United Airlines' AND TRIM(p.City) <> 'Aberdeen' ORDER BY City",
+    "columns": [
+      "City"
+    ],
+    "rows": [
+      [
+        "Abilene"
+      ],
+      [
+        "Adak Island"
+      ],
+      [
+        "Adrian"
+      ],
+      [
+        "Afton"
+      ],
+      [
+        "Ainsworth"
+      ],
+      [
+        "Akiachak"
+      ],
+      [
+        "Akiak"
+      ],
+      [
+        "Akron/Canton"
+      ],
+      [
+        "Alameda"
+      ],
+      [
+        "Alamogordo"
+      ],
+      [
+        "Alamosa"
+      ],
+      [
+        "Albany"
+      ],
+      [
+        "Albert Lea"
+      ],
+      [
+        "Albuquerque"
+      ],
+      [
+        "Aleknagik"
+      ],
+      [
+        "Aleneva"
+      ],
+      [
+        "Alexander City AL"
+      ],
+      [
+        "Alexandria Bay"
+      ],
+      [
+        "Algona"
+      ],
+      [
+        "Alice"
+      ],
+      [
+        "Aliceville AL"
+      ],
+      [
+        "Alitak"
+      ],
+      [
+        "Alliance"
+      ],
+      [
+        "Alpena"
+      ],
+      [
+        "Alpine"
+      ],
+      [
+        "Altus"
+      ],
+      [
+        "Alyeska"
+      ],
+      [
+        "Ambler"
+      ],
+      [
+        "Amchitka"
+      ],
+      [
+        "Amery"
+      ],
+      [
+        "Ames"
+      ],
+      [
+        "Amityville"
+      ],
+      [
+        "Amook"
+      ],
+      [
+        "Anacortes"
+      ],
+      [
+        "Anchorage"
+      ],
+      [
+        "Andrews"
+      ],
+      [
+        "Angel Fire"
+      ],
+      [
+        "Ann Arbor MI"
+      ],
+      [
+        "Annette Island"
+      ],
+      [
+        "Anniston"
+      ],
+      [
+        "Anthony"
+      ],
+      [
+        "Antlers"
+      ],
+      [
+        "Anvik"
+      ],
+      [
+        "Apalachicola"
+      ],
+      [
+        "Apple Valley"
+      ],
+      [
+        "Arapahoe"
+      ],
+      [
+        "Arcata"
+      ],
+      [
+        "Arctic Village"
+      ],
+      [
+        "Ardmore"
+      ],
+      [
+        "Ashland"
+      ],
+      [
+        "Ashley"
+      ],
+      [
+        "Astoria"
+      ],
+      [
+        "Athens"
+      ]
+    ],
+    "rows_count": 53,
+    "table_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "other cities"
+    },
+    "output_span": ""
+  }
+}

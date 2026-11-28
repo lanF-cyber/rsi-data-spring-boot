@@ -1,0 +1,136 @@
+{
+  "case": 7,
+  "question_id": "dev235_turn1",
+  "database": "flight_2",
+  "title": "AHD 的始发航班号",
+  "questions": [
+    {
+      "id": "dev235_turn1",
+      "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+    }
+  ],
+  "reason": "始发地 AHD 在原库带空格。旧版交了空表。按存值筛选后查出 10 个航班号，为下一问确定名单。",
+  "before": {
+    "ticket": "bdc6999f742b50bea4030d6b8e9ccbef",
+    "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = 'AHD'",
+    "columns": [
+      "FlightNo"
+    ],
+    "rows": [],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT FlightNo FROM Flights WHERE TRIM(SourceAirport) = 'AHD'"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": true,
+    "after_passed": false
+  },
+  "flow": "@training.cosql/FLOW_CASE7",
+  "replay": {
+    "mode": "replay",
+    "ticket": "734fe54052fa40ee93306b1c4c4bb28d",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT FlightNo FROM flights WHERE TRIM(SourceAirport) = 'AHD' ORDER BY FlightNo",
+    "columns": [
+      "FlightNo"
+    ],
+    "rows": [
+      [
+        54
+      ],
+      [
+        209
+      ],
+      [
+        461
+      ],
+      [
+        469
+      ],
+      [
+        557
+      ],
+      [
+        644
+      ],
+      [
+        653
+      ],
+      [
+        787
+      ],
+      [
+        810
+      ],
+      [
+        929
+      ]
+    ],
+    "rows_count": 10,
+    "table_sha256": "a5bc1c8e08cd97475181cbd1d5c20adebdbe332a2fcaf68a66a3824e578c859e",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "the flight numbers"
+    },
+    "output_span": ""
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "491e3685440b450f9c5dcf01932dcbb2",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "sql": "SELECT FlightNo FROM flights WHERE TRIM(SourceAirport) = 'AHD' ORDER BY FlightNo",
+    "columns": [
+      "FlightNo"
+    ],
+    "rows": [
+      [
+        54
+      ],
+      [
+        209
+      ],
+      [
+        461
+      ],
+      [
+        469
+      ],
+      [
+        557
+      ],
+      [
+        644
+      ],
+      [
+        653
+      ],
+      [
+        787
+      ],
+      [
+        810
+      ],
+      [
+        929
+      ]
+    ],
+    "rows_count": 10,
+    "table_sha256": "a5bc1c8e08cd97475181cbd1d5c20adebdbe332a2fcaf68a66a3824e578c859e",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "the flight numbers"
+    },
+    "output_span": ""
+  }
+}

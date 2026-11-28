@@ -1,0 +1,90 @@
+{
+  "case": 2,
+  "question_id": "dev92_turn2",
+  "database": "flight_2",
+  "title": "省略的主语是机场",
+  "questions": [
+    {
+      "id": "dev92_turn1",
+      "user": "How many airports are there?"
+    },
+    {
+      "id": "dev92_turn2",
+      "user": "How many have departing flights?"
+    }
+  ],
+  "reason": "上一问数机场，本轮省略了主语。两版都找对了对象，旧查询连接机场码时漏掉空格。对齐存值后，应计 100 个有始发航班的机场。",
+  "before": {
+    "ticket": "dd58d28f4401596a922bc6d06e147875",
+    "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE f.SourceAirport = a.AirportCode)",
+    "columns": [
+      "airport_count"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT count ( distinct sourceairport )  from flights"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": false,
+    "after_passed": true
+  },
+  "flow": "@training.cosql/FLOW_CASE2",
+  "replay": {
+    "mode": "replay",
+    "ticket": "115bbade55e841f89b586020a32df8ed",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT COUNT(*) AS airports_with_departing_flights FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+    "columns": [
+      "airports_with_departing_flights"
+    ],
+    "rows": [
+      [
+        100
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many"
+    },
+    "output_span": ""
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "644916868b514064935b9a65d67fa7fe",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 2,
+    "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport) = TRIM(a.AirportCode))",
+    "columns": [
+      "airport_count"
+    ],
+    "rows": [
+      [
+        100
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many"
+    },
+    "output_span": ""
+  }
+}

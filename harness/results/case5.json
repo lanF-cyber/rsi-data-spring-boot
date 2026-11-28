@@ -1,0 +1,90 @@
+{
+  "case": 5,
+  "question_id": "dev111_turn2",
+  "database": "flight_2",
+  "title": "从抵达切换为始发",
+  "questions": [
+    {
+      "id": "dev111_turn1",
+      "user": "How many flights are arriving in the city called Aberdeen?"
+    },
+    {
+      "id": "dev111_turn2",
+      "user": "How many flights are there departing Aberdeen?"
+    }
+  ],
+  "reason": "城市沿用 Aberdeen，方向由抵达改为始发。旧查询方向正确，但始发机场码没有对齐。修正存值后，从 0 班变为 21 班。",
+  "before": {
+    "ticket": "636d73688ecf595e9b0982470a996a62",
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airports a ON f.SourceAirport = a.AirportCode WHERE a.City = 'Aberdeen'",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.SourceAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": true,
+    "after_passed": false
+  },
+  "flow": "@training.cosql/FLOW_CASE5",
+  "replay": {
+    "mode": "replay",
+    "ticket": "d8c392e1c63f40a1b85745d8746c1309",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND TRIM(a.City)='Aberdeen')",
+    "columns": [
+      "departing_flights"
+    ],
+    "rows": [
+      [
+        21
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many flights"
+    },
+    "output_span": ""
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "49b5c2eb3f844c30814a35513eebfe6f",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 3,
+    "sql": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND TRIM(a.City)='Aberdeen')",
+    "columns": [
+      "departing_flights"
+    ],
+    "rows": [
+      [
+        21
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many flights"
+    },
+    "output_span": ""
+  }
+}

@@ -24,7 +24,9 @@ $null = New-Item -ItemType Directory -Force -Path "$tools/jdk8", "$tools/maven",
 if (!(Test-Path -LiteralPath $front)) {
     git clone --branch homework --single-branch https://github.com/lanF-cyber/rsi-data-platform.git $front
 }
-if (!(Test-Path -LiteralPath "$front/app/harness/scope/page.tsx")) { throw "Missing homework frontend: $front" }
+if (!(Test-Path -LiteralPath "$front/app/harness/cases/page.tsx")) {
+    throw "Case 1-10 is missing in $front. Update the homework branch of the personal frontend before preparing."
+}
 $visualRevision = 'b80f121c3752f5cb2b566983f0ba664c57c9d13c'
 if (!(Test-Path -LiteralPath $visual)) {
     git clone --branch dev_main --single-branch https://github.com/ymxiong/rsi-data-visual.git $visual

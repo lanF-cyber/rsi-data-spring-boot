@@ -1,0 +1,125 @@
+{
+  "case": 9,
+  "question_id": "dev98_turn2",
+  "database": "singer",
+  "title": "只交付两名歌手的国籍",
+  "questions": [
+    {
+      "id": "dev98_turn1",
+      "user": "What are the names of the singers who were born in either 1948 or 1949?"
+    },
+    {
+      "id": "dev98_turn2",
+      "user": "What is their citizenship?"
+    }
+  ],
+  "reason": "两版都找对两名歌手。旧版又交了姓名。本轮只问国籍。正确表有一列、两行，两人都是美国国籍，因此重复行要保留。",
+  "before": {
+    "ticket": "8804645e0b755620b8e453f76d85ff49",
+    "sql": "SELECT Name, Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
+    "columns": [
+      "Name",
+      "Citizenship"
+    ],
+    "rows": [
+      [
+        "Christy Walton",
+        "United States"
+      ],
+      [
+        "Alice Walton",
+        "United States"
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，在对应 CoSQL 原始 SQLite 库核对整表。",
+    "sql": [
+      "SELECT Citizenship FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": false,
+    "after_passed": true
+  },
+  "flow": "@training.cosql/FLOW_CASE9",
+  "replay": {
+    "mode": "replay",
+    "ticket": "e4b885ce05374c6d919868b83adc5716",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
+    "columns": [
+      "Citizenship"
+    ],
+    "rows": [
+      [
+        "United States"
+      ],
+      [
+        "United States"
+      ]
+    ],
+    "rows_count": 2,
+    "table_sha256": "0336087d5b92f6abc6b75390727c680cf62a2eb431b560a12f02e8dc4aa699aa",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "citizenship",
+      "per_entity": "their"
+    },
+    "output_span": ""
+  },
+  "live": {
+    "mode": "live",
+    "ticket": "71d9bee05d4641ee8cb1f87cf22eb5db",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 2,
+    "sql": "SELECT Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
+    "columns": [
+      "Citizenship"
+    ],
+    "rows": [
+      [
+        "United States"
+      ],
+      [
+        "United States"
+      ]
+    ],
+    "rows_count": 2,
+    "table_sha256": "0336087d5b92f6abc6b75390727c680cf62a2eb431b560a12f02e8dc4aa699aa",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "citizenship",
+      "per_entity": "their"
+    },
+    "output_span": ""
+  },
+  "initial_live": {
+    "mode": "live",
+    "ticket": "e222278325324f99b622e6e70eb7b859",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 2,
+    "sql": "SELECT DISTINCT Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
+    "columns": [
+      "Citizenship"
+    ],
+    "rows": [
+      [
+        "United States"
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "4605feb3ef4700750973ec306e5e3e9cbea6a7c4ff670218989ccb04d4625dc6",
+    "set_match": false,
+    "source_turns": []
+  },
+  "change": "第一次现场生成用 DISTINCT 合并了相同国籍。画布把 their 接到每个对象一行的规则，把 citizenship 标为输出，再从第一问开始生成。"
+}

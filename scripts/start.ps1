@@ -47,7 +47,7 @@ try {
         try {
             $api = Invoke-RestMethod 'http://127.0.0.1:30845/v2/api-docs' -TimeoutSec 2
             if ($api.info.title -and (Get-NetTCPConnection -State Listen -LocalPort 3216 -ErrorAction SilentlyContinue)) {
-                $page = Invoke-WebRequest 'http://127.0.0.1:3000/harness' -TimeoutSec 45
+                $page = Invoke-WebRequest 'http://127.0.0.1:3000/harness/cases' -TimeoutSec 45
                 $ready = $page.StatusCode -eq 200
             }
         } catch { $ready = $false }
@@ -57,6 +57,7 @@ try {
     if (!$ready) { throw "Startup timed out. See $logs" }
     @($started | ForEach-Object { @{id=$_.Id; started=$_.StartTime.ToUniversalTime().Ticks.ToString()} }) |
         ConvertTo-Json | Set-Content -Encoding utf8NoBOM -LiteralPath $state
+    Write-Host 'http://127.0.0.1:3000/harness/cases'
     Write-Host 'http://127.0.0.1:3000/harness'
     Write-Host 'http://127.0.0.1:3000/harness/versions'
     Write-Host 'http://127.0.0.1:3000/harness/scope'
