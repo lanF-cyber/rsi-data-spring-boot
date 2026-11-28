@@ -1,4 +1,6 @@
-*.py text eol=lf
-*.json text eol=lf
-*.ps1 text eol=lf
-*.zip binary
+harness/*.py text eol=lf
+harness/*.json text eol=lf
+harness/fixtures/*.json text eol=lf
+harness/data/*.json text eol=lf
+harness/data/*.zip binary
+scripts/*.ps1 text eol=lf
