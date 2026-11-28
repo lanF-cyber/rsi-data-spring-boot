@@ -1,0 +1,64 @@
+{
+  "id": "dev216_turn3",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev216_turn1",
+          "user": "Which models are manufactured by the maker with the name \"General Motors\"?"
+        },
+        {
+          "id": "dev216_turn2",
+          "user": "Among the General Motors models from the previous question, which have at least one vehicle weighing more than 3500? List distinct model codes."
+        },
+        {
+          "id": "dev216_turn3",
+          "user": "Across all General Motors vehicle records, regardless of weight, return the model code and manufacturer abbreviation for the highest recorded numeric horsepower. Include any ties."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH gm AS (SELECT trim(m.Model) AS Model, c.Maker, CAST(trim(d.Horsepower) AS INTEGER) AS hp FROM cars_data d JOIN car_names n ON n.MakeId=d.Id JOIN model_list m ON trim(m.Model)=trim(n.Model) JOIN car_makers c ON c.Id=m.Maker WHERE trim(c.FullName)='General Motors' COLLATE NOCASE AND trim(d.Horsepower)<>'' AND trim(d.Horsepower) NOT GLOB '*[^0-9]*') SELECT Model, Maker FROM gm WHERE hp=(SELECT MAX(hp) FROM gm) ORDER BY Model, Maker",
+      "references": [
+        "WITH rated AS (\n    SELECT m.Model, c.Maker, CAST(d.Horsepower AS REAL) AS horsepower\n    FROM CARS_DATA d JOIN CAR_NAMES n ON n.MakeId = d.Id\n    JOIN MODEL_LIST m ON m.Model = n.Model JOIN CAR_MAKERS c ON c.Id = m.Maker\n    WHERE c.FullName = 'General Motors'\n      AND TRIM(d.Horsepower) GLOB '[0-9]*' AND TRIM(d.Horsepower) NOT GLOB '*[^0-9.]*'\n)\nSELECT DISTINCT Model, Maker FROM rated WHERE horsepower = (SELECT MAX(horsepower) FROM rated)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Model",
+          "Maker"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "pontiac",
+            "gm"
+          ]
+        ],
+        "table_sha256": "ed5efa1a4876840b281be1ff1d9b225ebabc95d7fe1656459c1600ebff44a1c3",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Model",
+            "Maker"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "pontiac",
+              "gm"
+            ]
+          ],
+          "table_sha256": "ed5efa1a4876840b281be1ff1d9b225ebabc95d7fe1656459c1600ebff44a1c3"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

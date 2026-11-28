@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV36_TURN4",
+  "ticket": "e25a8655d3244c26aa57b5a4b7f2fd87",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e0b10af5b999eb0b9b13fbe8778ffb8eeb4d5671d31fb6701533ceb4ef26e1cb",
+  "case": "dev36_turn4",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(f.DestAirport) AS airport_code, TRIM(p.AirportName) AS airport_name, TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid LEFT JOIN airports p ON TRIM(f.DestAirport)=p.AirportCode WHERE TRIM(a.Airline)='United Airlines' AND f.FlightNo=29",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        },
+        {
+          "id": "dev36_turn3",
+          "user": "Where is flight 28 going to?"
+        },
+        {
+          "id": "dev36_turn4",
+          "user": "What about flight 29?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "airport_code",
+        "airport_name",
+        "city"
+      ],
+      "first_rows": [
+        [
+          "APG",
+          "Phillips AAF",
+          "Aberdeen"
+        ]
+      ],
+      "table_sha256": "4fdc439027fc81a01bba301ba16183a2e10db39085b352b015666529e048cb2f",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(f.DestAirport) AS airport_code, TRIM(p.AirportName) AS airport_name, TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid LEFT JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE a.Airline='United Airlines' AND f.FlightNo=29",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        },
+        {
+          "id": "dev36_turn3",
+          "user": "Where is flight 28 going to?"
+        },
+        {
+          "id": "dev36_turn4",
+          "user": "What about flight 29?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "airport_code",
+        "airport_name",
+        "city"
+      ],
+      "first_rows": [
+        [
+          "APG",
+          "Phillips AAF",
+          "Aberdeen"
+        ]
+      ],
+      "table_sha256": "4fdc439027fc81a01bba301ba16183a2e10db39085b352b015666529e048cb2f",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 0,
+  "set_match": false,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_TEACHERS_NEW_QUERY",
+  "ticket": "167daf7644b3464d92727014e2c33b23",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0223bda1253a43f143e02ad093f2c8e6532544479b2a3f716d4b5afea38b3219",
+  "action": "new_query",
+  "method": null,
+  "database": "course_teach",
+  "previous_rows": 7,
+  "columns": [
+    "Course"
+  ],
+  "rows": 10,
+  "first_rows": [
+    [
+      "Language Arts"
+    ],
+    [
+      "Math"
+    ],
+    [
+      "Science"
+    ],
+    [
+      "History"
+    ],
+    [
+      "Bible"
+    ],
+    [
+      "Geography"
+    ],
+    [
+      "Sports"
+    ],
+    [
+      "French"
+    ]
+  ],
+  "table_sha256": "1b9d95a87467c3be86a18163568b4dd2fd29ea9ae8ff47491966eaf82d57f3c3",
+  "set_match": true,
+  "clarification": "",
+  "evidence": {
+    "turn": 2,
+    "quote": "Show only the titles of all courses in the database."
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "sql": "SELECT Course FROM course",
+  "recording": "3f954d4d2bb64c90a45c56f049be3203",
+  "unordered_table_sha256": "850ba3fc6c5f18a0c4a9f781a79f6f95cfb06a2678f4f6b9cce31f1e0c5a7996",
+  "case": "teachers-new-query",
+  "steps": [
+    {
+      "case": "teachers-new-query",
+      "action": "new_query",
+      "rows": 10,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "84fec2897b1c413f88669de9f63efe83",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 2,
+    "action": "new_query",
+    "method": null,
+    "columns": [
+      "Course"
+    ],
+    "rows": 10,
+    "first_rows": [
+      [
+        "Language Arts"
+      ],
+      [
+        "Math"
+      ],
+      [
+        "Science"
+      ],
+      [
+        "History"
+      ],
+      [
+        "Bible"
+      ],
+      [
+        "Geography"
+      ],
+      [
+        "Sports"
+      ],
+      [
+        "French"
+      ]
+    ],
+    "table_sha256": "1b9d95a87467c3be86a18163568b4dd2fd29ea9ae8ff47491966eaf82d57f3c3",
+    "steps": [
+      {
+        "case": "teachers-new-query",
+        "action": "new_query",
+        "rows": 10,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

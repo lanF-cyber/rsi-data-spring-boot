@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV34_TURN2",
+  "ticket": "4c8cd4e484f442208c3aad0848e9497a",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "eef1b4b3a442038f0cafd504ca6d62b9167a2bfad571a6f7839ddc6b3b33d1d1",
+  "case": "dev34_turn2",
+  "database": "pets_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student s WHERE NOT EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND p.PetType = 'cat' COLLATE NOCASE)",
+      "questions": [
+        {
+          "id": "dev34_turn1",
+          "user": "How many students have a cat pet?"
+        },
+        {
+          "id": "dev34_turn2",
+          "user": "And what about students that don't have a cat pet?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          33
+        ]
+      ],
+      "table_sha256": "ee142f7cecfc3d707ca0e39ef7524c952f117169589ce7edf1eadcb64fe67402",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student s WHERE NOT EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND p.PetType = 'cat')",
+      "questions": [
+        {
+          "id": "dev34_turn1",
+          "user": "How many students have a cat pet?"
+        },
+        {
+          "id": "dev34_turn2",
+          "user": "And what about students that don't have a cat pet?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          33
+        ]
+      ],
+      "table_sha256": "ee142f7cecfc3d707ca0e39ef7524c952f117169589ce7edf1eadcb64fe67402",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,107 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV18_TURN4",
+  "ticket": "aec75a6568c04544aa50cae2a490a120",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "16cfb6c99c2ac0928a9548cd3258f9c640b3e2f0ae438d5acd5d735c5550b0c1",
+  "case": "dev18_turn4",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS republic_countries FROM country WHERE GovernmentForm = 'Republic'",
+      "questions": [
+        {
+          "id": "dev18_turn1",
+          "user": "Hi. How many countries are listed in total?"
+        },
+        {
+          "id": "dev18_turn2",
+          "user": "Of the 239 countries, how many different forms of government are there among them?"
+        },
+        {
+          "id": "dev18_turn3",
+          "user": "What are the 35 different forms of government from the 239 countries listed?"
+        },
+        {
+          "id": "dev18_turn4",
+          "user": "Of the 239 countries, how many of them have a Republic government form?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "republic_countries"
+      ],
+      "first_rows": [
+        [
+          122
+        ]
+      ],
+      "table_sha256": "28ab20530211c22d69b8746648a96e61c5c35765c2039b9a9c56e5613d1b7d85",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS republic_countries FROM country WHERE GovernmentForm = 'Republic'",
+      "questions": [
+        {
+          "id": "dev18_turn1",
+          "user": "Hi. How many countries are listed in total?"
+        },
+        {
+          "id": "dev18_turn2",
+          "user": "Of the 239 countries, how many different forms of government are there among them?"
+        },
+        {
+          "id": "dev18_turn3",
+          "user": "What are the 35 different forms of government from the 239 countries listed?"
+        },
+        {
+          "id": "dev18_turn4",
+          "user": "Of the 239 countries, how many of them have a Republic government form?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "republic_countries"
+      ],
+      "first_rows": [
+        [
+          122
+        ]
+      ],
+      "table_sha256": "28ab20530211c22d69b8746648a96e61c5c35765c2039b9a9c56e5613d1b7d85",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,84 @@
+{
+  "id": "dev6_turn4",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "For each teacher with a scheduled assignment, give their name and the number of scheduled courses they teach."
+        },
+        {
+          "id": "dev6_turn4",
+          "user": "For every teacher in the teacher table, list their name and age as a number of years."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name, CAST(Age AS INTEGER) AS age_years FROM teacher ORDER BY Name",
+      "references": [
+        "SELECT Name, CAST(NULLIF(TRIM(Age), '') AS INTEGER) AS Age FROM Teacher"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name",
+          "age_years"
+        ],
+        "rows": 7,
+        "first_rows": [
+          [
+            "Anne Walker",
+            41
+          ],
+          [
+            "Gustaaf Deloor",
+            29
+          ],
+          [
+            "John Deloor",
+            33
+          ]
+        ],
+        "table_sha256": "8fe1b6368f1b3f76fd9e02a686bccd0a72e3fc39c0b531456c8e84554c49dd89",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "Age"
+          ],
+          "rows": 7,
+          "first_rows": [
+            [
+              "Joseph Huts",
+              32
+            ],
+            [
+              "Gustaaf Deloor",
+              29
+            ],
+            [
+              "Vicente Carretero",
+              26
+            ]
+          ],
+          "table_sha256": "76c41202f971f7f6aae3b3555f6fa833452d7a8704e64b25d1d116940a20e29b"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,149 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV206_TURN1",
+  "ticket": "60e5f02dce8c455c9fd2dd161fdf7166",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "8fe6adfcb8a8cdc9234f3ff39098abcbf65f612be54263a6e1dc6ff8bda8ad6b",
+  "case": "dev206_turn1",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 8a5199dbbbf35bb1a8a4461edab684b5",
+      "action": "submit_answer",
+      "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players WHERE birth_date IS NOT NULL AND birth_date <> '')",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "player_id"
+      ],
+      "first_rows": [
+        [
+          220156
+        ]
+      ],
+      "table_sha256": "f90c8199a17009a86b95aa64af11452622a4b309699ab6d323709b04630624af",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 233669017bac5e2ba62979ee91903165",
+      "action": "submit_answer",
+      "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players WHERE typeof(birth_date) = 'integer')",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "player_id"
+      ],
+      "first_rows": [
+        [
+          220156
+        ]
+      ],
+      "table_sha256": "f90c8199a17009a86b95aa64af11452622a4b309699ab6d323709b04630624af",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players)",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 518 行、1 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 518,
+      "columns": [
+        "player_id"
+      ],
+      "first_rows": [
+        [
+          200130
+        ],
+        [
+          200132
+        ],
+        [
+          200133
+        ]
+      ],
+      "table_sha256": "ae8b6b2bcb5dbf3be1c3b691e1149eb93c71867904a69c9f52926679981a7e39",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players WHERE typeof(birth_date) = 'integer') ORDER BY player_id",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "player_id"
+      ],
+      "first_rows": [
+        [
+          220156
+        ]
+      ],
+      "table_sha256": "f90c8199a17009a86b95aa64af11452622a4b309699ab6d323709b04630624af",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 4,
+  "set_match": false,
+  "rows": 521,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

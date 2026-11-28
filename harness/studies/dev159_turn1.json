@@ -1,0 +1,118 @@
+{
+  "id": "dev159_turn1",
+  "database": "dog_kennels",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev159_turn1",
+          "user": "Show every column of the records for professionals who live in Indiana."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT * FROM Professionals WHERE upper(trim(state)) IN ('IN','INDIANA')",
+      "references": [
+        "SELECT * FROM Professionals WHERE state   =   'Indiana'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "professional_id",
+          "role_code",
+          "first_name",
+          "street",
+          "city",
+          "state",
+          "zip_code",
+          "last_name",
+          "email_address",
+          "home_phone",
+          "cell_number"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            1,
+            "Employee",
+            "Taryn",
+            "6915 Oberbrunner Point Suite 491\nGleasonville, LA ",
+            "West Heidi",
+            "Indiana",
+            "06646",
+            "Braun",
+            "deanna.schuster@example.com",
+            "+71(6)2898266914",
+            "(275)939-2435x80863"
+          ],
+          [
+            8,
+            "Employee",
+            "Karley",
+            "36895 Eli Ferry\nPort Marcelle, FL 45712",
+            "Kirastad",
+            "Indiana",
+            "33020",
+            "Hyatt",
+            "goyette.roosevelt@example.net",
+            "891.475.2256",
+            "328.842.3792"
+          ]
+        ],
+        "table_sha256": "46105add14e197d7ae21e423c6d1f524cf1d774cded7b8b4bfe458d72549cf7f",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "professional_id",
+            "role_code",
+            "first_name",
+            "street",
+            "city",
+            "state",
+            "zip_code",
+            "last_name",
+            "email_address",
+            "home_phone",
+            "cell_number"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              1,
+              "Employee",
+              "Taryn",
+              "6915 Oberbrunner Point Suite 491\nGleasonville, LA ",
+              "West Heidi",
+              "Indiana",
+              "06646",
+              "Braun",
+              "deanna.schuster@example.com",
+              "+71(6)2898266914",
+              "(275)939-2435x80863"
+            ],
+            [
+              8,
+              "Employee",
+              "Karley",
+              "36895 Eli Ferry\nPort Marcelle, FL 45712",
+              "Kirastad",
+              "Indiana",
+              "33020",
+              "Hyatt",
+              "goyette.roosevelt@example.net",
+              "891.475.2256",
+              "328.842.3792"
+            ]
+          ],
+          "table_sha256": "46105add14e197d7ae21e423c6d1f524cf1d774cded7b8b4bfe458d72549cf7f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

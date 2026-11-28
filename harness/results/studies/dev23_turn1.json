@@ -1,0 +1,53 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV23_TURN1",
+  "ticket": "7654ed9bc784434f9f84f0365cdd33f5",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "cac5ea886d695ca6ceda14596fdd5ef142a086ce5f41df345fa093dbf9dfd0e2",
+  "case": "dev23_turn1",
+  "database": "concert_singer",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS concert_count FROM concert",
+      "questions": [
+        {
+          "id": "dev23_turn1",
+          "user": "how many concert are presented on the table"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "concert_count"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

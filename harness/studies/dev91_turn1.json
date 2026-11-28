@@ -1,0 +1,64 @@
+{
+  "id": "dev91_turn1",
+  "database": "real_estate_properties",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev91_turn1",
+          "user": "What are the names of the properties with more that one room?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT property_name FROM Properties WHERE CAST(room_count AS NUMERIC) > 1",
+      "references": [
+        "SELECT property_name FROM Properties WHERE room_count  >  1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "property_name"
+        ],
+        "rows": 14,
+        "first_rows": [
+          [
+            "park"
+          ],
+          [
+            "prism"
+          ],
+          [
+            "riverside"
+          ]
+        ],
+        "table_sha256": "e00c9fdc3db2feb5b894a9e434020474b0d762b7063064ed3b1d284ecad027f7",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "property_name"
+          ],
+          "rows": 14,
+          "first_rows": [
+            [
+              "park"
+            ],
+            [
+              "prism"
+            ],
+            [
+              "riverside"
+            ]
+          ],
+          "table_sha256": "e00c9fdc3db2feb5b894a9e434020474b0d762b7063064ed3b1d284ecad027f7"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

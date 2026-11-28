@@ -1,0 +1,143 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV21_TURN2",
+  "ticket": "7c230e5fd10c441cab8432bec8d2a448",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "de4ec1c3a9a22f4a92ddc77022e7bcc328b6fba134e3d314f0f576c017ab18a0",
+  "case": "dev21_turn2",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(a.AirportName) AS DestinationAirport, TRIM(f.DestAirport) AS AirportCode FROM flights f LEFT JOIN airports a ON TRIM(f.DestAirport)=TRIM(a.AirportCode) WHERE f.FlightNo=44",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        },
+        {
+          "id": "dev21_turn2",
+          "user": "what is the destination airport of flight no 44?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "DestinationAirport",
+        "AirportCode"
+      ],
+      "first_rows": [
+        [
+          "Arcata",
+          "ACV"
+        ],
+        [
+          "Municipal",
+          "ABR"
+        ]
+      ],
+      "table_sha256": "d326fa45b7ca678661e32cbfe4469b39160c61ed5d2205731e17b29969765352",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT a.Airline AS Carrier, TRIM(p.AirportName) AS DestinationAirport FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE f.FlightNo=44 ORDER BY a.uid",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        },
+        {
+          "id": "dev21_turn2",
+          "user": "what is the destination airport of flight no 44?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Carrier",
+        "DestinationAirport"
+      ],
+      "first_rows": [
+        [
+          "United Airlines",
+          "Arcata"
+        ],
+        [
+          "Continental Airlines",
+          "Municipal"
+        ]
+      ],
+      "table_sha256": "9c1d9f5127818fffe26f6942a8e53ce46489311804e7cdc32b736b4a82bedddf",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT a.Airline, TRIM(f.DestAirport) AS Destination FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE f.FlightNo=44",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        },
+        {
+          "id": "dev21_turn2",
+          "user": "what is the destination airport of flight no 44?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Airline",
+        "Destination"
+      ],
+      "first_rows": [
+        [
+          "United Airlines",
+          "ACV"
+        ],
+        [
+          "Continental Airlines",
+          "ABR"
+        ]
+      ],
+      "table_sha256": "323d4eb8d23deb65e0c60207ddb0fa7daef7cf704da3d81a1221bc28d452c34a",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 3,
+  "set_match": false,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

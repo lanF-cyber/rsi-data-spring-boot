@@ -1,0 +1,185 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV204_TURN3",
+  "ticket": "f8240516e792408fb6e757ca1ad1c1c8",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "6660fcf31c1779a4d8ecb4578ca026979f8f80f0575bf1f0bd1796c40393f074",
+  "case": "dev204_turn3",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT a.Airline FROM airlines a WHERE EXISTS (SELECT 1 FROM flights f WHERE f.Airline = a.uid AND f.SourceAirport = 'CVO')",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        },
+        {
+          "id": "dev204_turn3",
+          "user": "Which airlines have flight from CVO?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 0,
+      "columns": [
+        "Airline"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT a.Airline FROM airlines AS a WHERE EXISTS (SELECT 1 FROM flights AS f WHERE f.Airline = a.uid AND f.SourceAirport = ' CVO')",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        },
+        {
+          "id": "dev204_turn3",
+          "user": "Which airlines have flight from CVO?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 11,
+      "columns": [
+        "Airline"
+      ],
+      "first_rows": [
+        [
+          "United Airlines"
+        ],
+        [
+          "US Airways"
+        ],
+        [
+          "Delta Airlines"
+        ]
+      ],
+      "table_sha256": "398145fced248d85d2dc7fd93bcbf0277496a04169fabd46da92c4b80999e828",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline AS airline FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE TRIM(f.SourceAirport)='CVO' ORDER BY airline",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        },
+        {
+          "id": "dev204_turn3",
+          "user": "Which airlines have flight from CVO?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 11,
+      "columns": [
+        "airline"
+      ],
+      "first_rows": [
+        [
+          "AirTran Airways"
+        ],
+        [
+          "Allegiant Air"
+        ],
+        [
+          "American Airlines"
+        ]
+      ],
+      "table_sha256": "8067525259d942e08a871340a47df8f5f4c885e0f1a9131ae59b694f6f58795a",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(a.Airline) AS airline_name, f.Airline AS airline_id FROM flights f LEFT JOIN airlines a ON a.uid=f.Airline WHERE TRIM(f.SourceAirport)='CVO' ORDER BY airline_name, airline_id",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        },
+        {
+          "id": "dev204_turn3",
+          "user": "Which airlines have flight from CVO?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 11,
+      "columns": [
+        "airline_name",
+        "airline_id"
+      ],
+      "first_rows": [
+        [
+          "AirTran Airways",
+          10
+        ],
+        [
+          "Allegiant Air",
+          11
+        ],
+        [
+          "American Airlines",
+          5
+        ]
+      ],
+      "table_sha256": "cf194dddaed02636d08138427c6e4192c1208c7e080523bdcf3f27b589f94a15",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 0,
+  "set_match": false,
+  "rows": 33,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

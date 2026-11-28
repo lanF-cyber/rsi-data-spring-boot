@@ -7,11 +7,13 @@ from threading import Lock
 
 from experiments import fingerprint, scope, versions, write_json
 from report_followup import run as report_followup
+from study import archived, report_case
 
 POOL = ThreadPoolExecutor(max_workers=3)
 LOCK = Lock()
 ACTIVE = set()
-EXPERIMENTS = {"scope": scope, "versions": versions, "report_followup": report_followup}
+EXPERIMENTS = {"scope": scope, "versions": versions, "report_followup": report_followup,
+               "study": archived, "report_case": report_case}
 
 
 def finish(canvas, directory, receipt):
@@ -60,7 +62,7 @@ def dispatch(canvas, runs):
             ACTIVE.add(ticket)
             POOL.submit(finish, canvas.copy(), directory, receipt.copy())
     experiment = canvas["experiment"]
-    if canvas.get("view") is not None and receipt["state"] == "complete" and experiment in ("scope", "report_followup"):
+    if canvas.get("view") is not None and receipt["state"] == "complete" and experiment in ("scope", "report_followup", "report_case"):
         offset = canvas["view"]
         if not isinstance(offset, int) or offset < 0:
             raise ValueError("无效页码。")

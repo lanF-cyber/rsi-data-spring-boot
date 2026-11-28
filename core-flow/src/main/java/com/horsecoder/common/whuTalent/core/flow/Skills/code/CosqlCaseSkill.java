@@ -22,7 +22,8 @@ public class CosqlCaseSkill {
     public void bind(String caseInput, String expectedView, String questionId, String strategy) throws IOException {
         JsonNode view = JSON.readTree(caseInput);
         Matcher turn = TURN.matcher(questionId);
-        if (view == null || !expectedView.equals(view.path("id").asText()) || !turn.matches()
+        boolean study = "study".equals(strategy) || "report_case".equals(strategy);
+        if (view == null || !expectedView.equals(view.path("id").asText()) || (!study && !turn.matches())
                 || !view.path("elements").isArray() || !view.path("links").isArray()) {
             throw new IllegalArgumentException("The selected case flow and the frontend view must match");
         }
@@ -33,7 +34,13 @@ public class CosqlCaseSkill {
         for (String field : new String[]{"ticket", "mode", "operation"}) {
             run.put(field, view.path(field).asText());
         }
-        if ("v3".equals(strategy)) {
+        if (study) {
+            run.put("experiment", strategy);
+            run.put("questionId", questionId);
+            if (view.has("view")) {
+                run.set("view", view.get("view"));
+            }
+        } else if ("v3".equals(strategy)) {
             run.put("experiment", "versions");
             run.put("dialogue", Integer.parseInt(turn.group(1)));
             run.put("last", Integer.parseInt(turn.group(2)));

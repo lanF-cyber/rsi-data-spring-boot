@@ -1,0 +1,63 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV150_TURN2",
+  "ticket": "00a0efea968544a1b7c0ab5348868dfc",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "f863d4039746901a93661ccb9a6acfee3f91fadfb77125f653c52574e49464b7",
+  "case": "dev150_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT c.Region FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE l.Language='Dutch' ORDER BY c.Region",
+      "questions": [
+        {
+          "id": "dev150_turn1",
+          "user": "What are the regions that use English, please?"
+        },
+        {
+          "id": "dev150_turn2",
+          "user": "What are the regions that use Dutch, please?"
+        }
+      ],
+      "note": "Dutch is recorded as spoken in at least one country or territory in each region, whether or not it is official.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "Region"
+      ],
+      "first_rows": [
+        [
+          "Caribbean"
+        ],
+        [
+          "North America"
+        ],
+        [
+          "Western Europe"
+        ]
+      ],
+      "table_sha256": "37cbc5018b624bf4022326f4f99319584fa1aea273608fca2bcb2d0993459e2b",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

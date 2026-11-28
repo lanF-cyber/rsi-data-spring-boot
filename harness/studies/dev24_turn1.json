@@ -1,0 +1,52 @@
+{
+  "id": "dev24_turn1",
+  "database": "dog_kennels",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev24_turn1",
+          "user": "How many different treatments are there?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS treatment_type_count FROM Treatment_Types",
+      "references": [
+        "select count ( * )  from  ( SELECT distinct treatment_type_code from treatments ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "treatment_type_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            3
+          ]
+        ],
+        "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              3
+            ]
+          ],
+          "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

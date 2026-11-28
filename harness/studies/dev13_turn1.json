@@ -1,0 +1,140 @@
+{
+  "id": "dev13_turn1",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT ROUND(SUM(SurfaceArea), 2) AS total_surface_area_km2 FROM country WHERE Continent = 'Asia'",
+      "references": [
+        "SELECT sum ( SurfaceArea )  FROM country WHERE Continent  =  \"Asia\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "total_surface_area_km2"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            31881005.0
+          ]
+        ],
+        "table_sha256": "08b8d6698049dc22c7c7bddf4d7fabd21136676a7f82b944d25869855e6b57bb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( SurfaceArea )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              31881005.0
+            ]
+          ],
+          "table_sha256": "08b8d6698049dc22c7c7bddf4d7fabd21136676a7f82b944d25869855e6b57bb"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT ROUND(SUM(SurfaceArea), 2) AS TotalSurfaceArea FROM country WHERE Continent = 'Asia'",
+      "references": [
+        "SELECT sum ( SurfaceArea )  FROM country WHERE Continent  =  \"Asia\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "TotalSurfaceArea"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            31881005.0
+          ]
+        ],
+        "table_sha256": "08b8d6698049dc22c7c7bddf4d7fabd21136676a7f82b944d25869855e6b57bb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( SurfaceArea )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              31881005.0
+            ]
+          ],
+          "table_sha256": "08b8d6698049dc22c7c7bddf4d7fabd21136676a7f82b944d25869855e6b57bb"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT ROUND(SUM(SurfaceArea), 2) AS total_surface_area_km2 FROM country WHERE Continent = 'Asia'",
+      "references": [
+        "SELECT sum ( SurfaceArea )  FROM country WHERE Continent  =  \"Asia\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "total_surface_area_km2"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            31881005.0
+          ]
+        ],
+        "table_sha256": "08b8d6698049dc22c7c7bddf4d7fabd21136676a7f82b944d25869855e6b57bb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( SurfaceArea )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              31881005.0
+            ]
+          ],
+          "table_sha256": "08b8d6698049dc22c7c7bddf4d7fabd21136676a7f82b944d25869855e6b57bb"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

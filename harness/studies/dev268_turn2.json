@@ -1,0 +1,56 @@
+{
+  "id": "dev268_turn2",
+  "database": "network_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev268_turn1",
+          "user": "Show the names of all of the high schoolers."
+        },
+        {
+          "id": "dev268_turn2",
+          "user": "From the directed Friend records, who does Kyle list as a friend? Return the listed names."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name FROM Friend f JOIN Highschooler a ON a.ID=f.student_id JOIN Highschooler b ON b.ID=f.friend_id WHERE trim(a.name)='Kyle'",
+      "references": [
+        "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Kyle\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Jordan"
+          ]
+        ],
+        "table_sha256": "ba8a4ecf0cb6187bc6bb5f2e35237f5f240df2d8e8e1a251d3c88678d87051ca",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Jordan"
+            ]
+          ],
+          "table_sha256": "ba8a4ecf0cb6187bc6bb5f2e35237f5f240df2d8e8e1a251d3c88678d87051ca"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

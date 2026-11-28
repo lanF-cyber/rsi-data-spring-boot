@@ -1,0 +1,224 @@
+{
+  "id": "dev202_turn3",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        },
+        {
+          "id": "dev202_turn3",
+          "user": "Across all semesters, list the student enrollment ID and degree program ID for each enrollment."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT student_enrolment_id, degree_program_id FROM Student_Enrolment ORDER BY student_enrolment_id",
+      "references": [
+        "SELECT student_enrolment_id, degree_program_id from  Student_Enrolment"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_enrolment_id",
+          "degree_program_id"
+        ],
+        "rows": 15,
+        "first_rows": [
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_enrolment_id",
+            "degree_program_id"
+          ],
+          "rows": 15,
+          "first_rows": [
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · v3",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        },
+        {
+          "id": "dev202_turn3",
+          "user": "Across all semesters, list the student enrollment ID and degree program ID for each enrollment."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT student_enrolment_id, degree_program_id FROM Student_Enrolment ORDER BY student_enrolment_id",
+      "references": [
+        "SELECT student_enrolment_id, degree_program_id from  Student_Enrolment"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_enrolment_id",
+          "degree_program_id"
+        ],
+        "rows": 15,
+        "first_rows": [
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_enrolment_id",
+            "degree_program_id"
+          ],
+          "rows": 15,
+          "first_rows": [
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        },
+        {
+          "id": "dev202_turn3",
+          "user": "Across all semesters, list the student enrollment ID and degree program ID for each enrollment."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT student_enrolment_id, degree_program_id FROM Student_Enrolment ORDER BY student_enrolment_id",
+      "references": [
+        "SELECT student_enrolment_id, degree_program_id from  Student_Enrolment"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_enrolment_id",
+          "degree_program_id"
+        ],
+        "rows": 15,
+        "first_rows": [
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_enrolment_id",
+            "degree_program_id"
+          ],
+          "rows": 15,
+          "first_rows": [
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

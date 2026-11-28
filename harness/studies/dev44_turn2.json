@@ -1,0 +1,68 @@
+{
+  "id": "dev44_turn2",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev44_turn1",
+          "user": "find id of the tv channels that are from countries with more than two tv channels"
+        },
+        {
+          "id": "dev44_turn2",
+          "user": "For all the channels in the previous result, list only the package option of each channel, one row per channel."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Package_Option FROM TV_Channel WHERE Country IN (SELECT Country FROM TV_Channel GROUP BY Country HAVING COUNT(*) > 2) ORDER BY id",
+      "references": [
+        "select package_option from tv_channel where country in  ( SELECT country FROM tv_channel GROUP BY country HAVING count ( * )   >  2 ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Package_Option"
+        ],
+        "rows": 12,
+        "first_rows": [
+          [
+            "Sky Famiglia"
+          ],
+          [
+            "Sky Famiglia"
+          ],
+          [
+            "Sky Famiglia"
+          ]
+        ],
+        "table_sha256": "deea05e2b42e5c5fa3269fa7786653c3baa3b9e6813a3a78596d62ea4184292e",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Package_Option"
+          ],
+          "rows": 12,
+          "first_rows": [
+            [
+              "Sky Famiglia"
+            ],
+            [
+              "Sky Famiglia"
+            ],
+            [
+              "Sky Famiglia"
+            ]
+          ],
+          "table_sha256": "deea05e2b42e5c5fa3269fa7786653c3baa3b9e6813a3a78596d62ea4184292e"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

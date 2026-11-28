@@ -1,0 +1,152 @@
+{
+  "id": "dev252_turn3",
+  "database": "wta_1",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · v3",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(first_name) AS first_name, TRIM(last_name) AS last_name FROM players WHERE hand = 'L' ORDER BY first_name, last_name, player_id",
+      "references": [
+        "SELECT  T1.first_name, t1.last_name FROM players AS T1 where t1.hand  =  \"L\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 487,
+        "first_rows": [
+          [
+            "Aayushi",
+            "Chouhan"
+          ],
+          [
+            "Agustina Sol",
+            "Eskenazi"
+          ],
+          [
+            "Ai Qi",
+            "Chen"
+          ]
+        ],
+        "table_sha256": "e15dfc969ba86f460cded36891bac8169c405eeb9f880a567b27a5f10fbd357a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 487,
+          "first_rows": [
+            [
+              "Florencia",
+              "Labat"
+            ],
+            [
+              "Magui",
+              "Serna"
+            ],
+            [
+              "Amanda",
+              "Grahame"
+            ]
+          ],
+          "table_sha256": "5ed39b96b1f40cd548132bedf1557fb41498ffbf0a9b894755f2e44fda337f31"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, last_name FROM players WHERE TRIM(hand) = 'L' ORDER BY first_name, last_name, player_id",
+      "references": [
+        "SELECT  T1.first_name, t1.last_name FROM players AS T1 where t1.hand  =  \"L\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 487,
+        "first_rows": [
+          [
+            "Aayushi",
+            "Chouhan"
+          ],
+          [
+            "Agustina Sol",
+            "Eskenazi"
+          ],
+          [
+            "Ai Qi",
+            "Chen"
+          ]
+        ],
+        "table_sha256": "e15dfc969ba86f460cded36891bac8169c405eeb9f880a567b27a5f10fbd357a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 487,
+          "first_rows": [
+            [
+              "Florencia",
+              "Labat"
+            ],
+            [
+              "Magui",
+              "Serna"
+            ],
+            [
+              "Amanda",
+              "Grahame"
+            ]
+          ],
+          "table_sha256": "5ed39b96b1f40cd548132bedf1557fb41498ffbf0a9b894755f2e44fda337f31"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

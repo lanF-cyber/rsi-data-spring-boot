@@ -1,0 +1,69 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV118_TURN5",
+  "ticket": "bb2521f9967b49d1901783a417943ab9",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "8a320487a1c52e0ab6dd6b51933a8e3e720a7d0d6b72b18d4ad6259a934ea682",
+  "case": "dev118_turn5",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT CountryCode) AS country_count FROM countrylanguage WHERE Language='Arabic' AND IsOfficial='T'",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        },
+        {
+          "id": "dev118_turn2",
+          "user": "What is the official language in Belgium?"
+        },
+        {
+          "id": "dev118_turn3",
+          "user": "What are the countries where arabic language is spoken"
+        },
+        {
+          "id": "dev118_turn4",
+          "user": "Please tell me all the languages spoken in Egypt."
+        },
+        {
+          "id": "dev118_turn5",
+          "user": "Can you tell me the number of countries where Arabic is the official language."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "country_count"
+      ],
+      "first_rows": [
+        [
+          22
+        ]
+      ],
+      "table_sha256": "570e59f0f75c2522415e145e6f64a95a0a4ce65729f7e71e517a4cd71ff4c467",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

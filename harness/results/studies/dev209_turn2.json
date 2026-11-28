@@ -1,0 +1,103 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV209_TURN2",
+  "ticket": "38f73b0ddd1242bfa35b8db083c09b22",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "38752c7c4478d9aa188d75cd2c3472aee195cd2f3ed54e68216088c675ca7606",
+  "case": "dev209_turn2",
+  "database": "battle_death",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT name FROM ship",
+      "questions": [
+        {
+          "id": "dev209_turn1",
+          "user": "how many ships are there?"
+        },
+        {
+          "id": "dev209_turn2",
+          "user": "what are their names?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        7
+      ],
+      "rows": 7,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Lettice"
+        ],
+        [
+          "Bon Accord"
+        ],
+        [
+          "Mary"
+        ]
+      ],
+      "table_sha256": "944f8ebf52b79e5017b1fcb44cfa042a380e399547396b394c40a6787c8ea280",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT name FROM ship;",
+      "questions": [
+        {
+          "id": "dev209_turn1",
+          "user": "how many ships are there?"
+        },
+        {
+          "id": "dev209_turn2",
+          "user": "what are their names?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        7
+      ],
+      "rows": 7,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Lettice"
+        ],
+        [
+          "Bon Accord"
+        ],
+        [
+          "Mary"
+        ]
+      ],
+      "table_sha256": "944f8ebf52b79e5017b1fcb44cfa042a380e399547396b394c40a6787c8ea280",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 14,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

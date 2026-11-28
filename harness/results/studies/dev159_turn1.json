@@ -1,0 +1,86 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV159_TURN1",
+  "ticket": "07ebc959405b4ee097152b06b4b5924f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "7c696e813dd535a337f247b63378db2597b970c9e4a7bfc1a963dd0f875cf3ac",
+  "case": "dev159_turn1",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT * FROM Professionals WHERE upper(trim(state)) IN ('IN','INDIANA')",
+      "questions": [
+        {
+          "id": "dev159_turn1",
+          "user": "Show every column of the records for professionals who live in Indiana."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "professional_id",
+        "role_code",
+        "first_name",
+        "street",
+        "city",
+        "state",
+        "zip_code",
+        "last_name",
+        "email_address",
+        "home_phone",
+        "cell_number"
+      ],
+      "first_rows": [
+        [
+          1,
+          "Employee",
+          "Taryn",
+          "6915 Oberbrunner Point Suite 491\nGleasonville, LA ",
+          "West Heidi",
+          "Indiana",
+          "06646",
+          "Braun",
+          "deanna.schuster@example.com",
+          "+71(6)2898266914",
+          "(275)939-2435x80863"
+        ],
+        [
+          8,
+          "Employee",
+          "Karley",
+          "36895 Eli Ferry\nPort Marcelle, FL 45712",
+          "Kirastad",
+          "Indiana",
+          "33020",
+          "Hyatt",
+          "goyette.roosevelt@example.net",
+          "891.475.2256",
+          "328.842.3792"
+        ]
+      ],
+      "table_sha256": "46105add14e197d7ae21e423c6d1f524cf1d774cded7b8b4bfe458d72549cf7f",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

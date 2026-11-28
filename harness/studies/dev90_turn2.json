@@ -1,0 +1,296 @@
+{
+  "id": "dev90_turn2",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id)=4 ORDER BY student_course_id",
+      "references": [
+        "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_course_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_course_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id)=4 ORDER BY student_course_id",
+      "references": [
+        "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "student_course_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_course_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · v3",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id) = 4 ORDER BY student_course_id",
+      "references": [
+        "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_course_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_course_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id) = 4 ORDER BY student_course_id",
+      "references": [
+        "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_course_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_course_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id) = 4 ORDER BY student_course_id",
+      "references": [
+        "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_course_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_course_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT sec.student_course_id, COUNT(DISTINCT tc.transcript_id) AS n FROM Student_Enrolment_Courses sec LEFT JOIN Transcript_Contents tc ON tc.student_course_id = sec.student_course_id GROUP BY sec.student_course_id) SELECT student_course_id FROM counts WHERE n = (SELECT MAX(n) FROM counts) ORDER BY student_course_id",
+      "references": [
+        "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_course_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_course_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

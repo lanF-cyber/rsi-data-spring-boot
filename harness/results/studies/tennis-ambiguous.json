@@ -1,0 +1,62 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_TENNIS_AMBIGUOUS",
+  "ticket": "77b5824902b047d18f18dba72a7a535b",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e14b0a6a45718137ff24fe00269457a98f4c489ee1bc32489b10849cd3734043",
+  "action": "clarify",
+  "method": null,
+  "database": "wta_1",
+  "previous_rows": 487,
+  "columns": [],
+  "rows": 0,
+  "first_rows": [],
+  "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "set_match": true,
+  "clarification": "Should this column summarize each row, use its latest value, or show the individual records?",
+  "evidence": {
+    "turn": 1,
+    "quote": "average ranking"
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "case": "tennis-ambiguous",
+  "steps": [
+    {
+      "case": "tennis-ambiguous",
+      "action": "clarify",
+      "rows": 0,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "f8b4463081f3471190b660e754e24ed7",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "action": "clarify",
+    "method": null,
+    "columns": [],
+    "rows": 0,
+    "first_rows": [],
+    "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "steps": [
+      {
+        "case": "tennis-ambiguous",
+        "action": "clarify",
+        "rows": 0,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

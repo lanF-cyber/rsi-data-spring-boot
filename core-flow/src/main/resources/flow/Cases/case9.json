@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE9",
   "name": "FLOW_CASE9",
   "type": "flow",
-  "title": "只交付两名歌手的国籍",
+  "title": "保留两名歌手各自的国籍记录",
   "description": "dev98_turn2 · singer",
   "params": [
     {

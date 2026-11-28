@@ -1,0 +1,289 @@
+{
+  "id": "dev129_turn4",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · v3",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.date FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.id",
+      "references": [
+        "SELECT date FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "date"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "14 April 1205"
+          ],
+          [
+            "June 1205"
+          ],
+          [
+            "31 January 1206"
+          ]
+        ],
+        "table_sha256": "9431d92ff7218dceb2262dbad27ff7d39ef0bbeefe1eee070187ee2abc805297",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "date"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "14 April 1205"
+            ],
+            [
+              "June 1205"
+            ],
+            [
+              "31 January 1206"
+            ]
+          ],
+          "table_sha256": "9431d92ff7218dceb2262dbad27ff7d39ef0bbeefe1eee070187ee2abc805297"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.date FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.name",
+      "references": [
+        "SELECT date FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": true,
+      "note": "Dates are listed in the same battle order as before.",
+      "verified": {
+        "columns": [
+          "date"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "14 April 1205"
+          ],
+          [
+            "31 January 1206"
+          ],
+          [
+            "June 1205"
+          ]
+        ],
+        "table_sha256": "d50cb9a9b164ec7a5259b3a84603c4143e39d6baccbb414dd7d6aae778269282",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "date"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "14 April 1205"
+            ],
+            [
+              "June 1205"
+            ],
+            [
+              "31 January 1206"
+            ]
+          ],
+          "table_sha256": "9431d92ff7218dceb2262dbad27ff7d39ef0bbeefe1eee070187ee2abc805297"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.date FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "references": [
+        "SELECT date FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "name",
+          "date"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "14 April 1205"
+          ],
+          [
+            "Battle of Serres",
+            "June 1205"
+          ],
+          [
+            "Battle of Rusion",
+            "31 January 1206"
+          ]
+        ],
+        "table_sha256": "8c53671e004a79382554775acb419bb0cb3312f3cb3a6d917ad816f0a2b8e9ed",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "date"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "14 April 1205"
+            ],
+            [
+              "June 1205"
+            ],
+            [
+              "31 January 1206"
+            ]
+          ],
+          "table_sha256": "9431d92ff7218dceb2262dbad27ff7d39ef0bbeefe1eee070187ee2abc805297"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.date FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "references": [
+        "SELECT date FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "name",
+          "date"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "14 April 1205"
+          ],
+          [
+            "Battle of Serres",
+            "June 1205"
+          ],
+          [
+            "Battle of Rusion",
+            "31 January 1206"
+          ]
+        ],
+        "table_sha256": "8c53671e004a79382554775acb419bb0cb3312f3cb3a6d917ad816f0a2b8e9ed",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "date"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "14 April 1205"
+            ],
+            [
+              "June 1205"
+            ],
+            [
+              "31 January 1206"
+            ]
+          ],
+          "table_sha256": "9431d92ff7218dceb2262dbad27ff7d39ef0bbeefe1eee070187ee2abc805297"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

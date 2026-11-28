@@ -1,0 +1,68 @@
+{
+  "id": "dev216_turn2",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev216_turn1",
+          "user": "Which models are manufactured by the maker with the name \"General Motors\"?"
+        },
+        {
+          "id": "dev216_turn2",
+          "user": "Among the General Motors models from the previous question, which have at least one vehicle weighing more than 3500? List distinct model codes."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT trim(m.Model) AS Model FROM model_list m JOIN car_makers c ON m.Maker=c.Id JOIN car_names n ON trim(n.Model)=trim(m.Model) JOIN cars_data d ON d.Id=n.MakeId WHERE trim(c.FullName)='General Motors' COLLATE NOCASE AND d.Weight>3500 ORDER BY Model",
+      "references": [
+        "SELECT DISTINCT m.Model\nFROM Car_Makers AS c JOIN Model_List AS m ON m.Maker = c.Id\nJOIN Car_Names AS n ON n.Model = m.Model JOIN Cars_Data AS d ON d.Id = n.MakeId\nWHERE c.FullName = 'General Motors' AND d.Weight > 3500"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Model"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "buick"
+          ],
+          [
+            "cadillac"
+          ],
+          [
+            "chevrolet"
+          ]
+        ],
+        "table_sha256": "d6f5f766198d90f2a50ba9dd1e5306b298469617591b2863f4d1ab5455e17462",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Model"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "chevrolet"
+            ],
+            [
+              "buick"
+            ],
+            [
+              "pontiac"
+            ]
+          ],
+          "table_sha256": "b8e7229d95d0de99d2781400f21d81834080638212a63a40cf18e1f52fc130a8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

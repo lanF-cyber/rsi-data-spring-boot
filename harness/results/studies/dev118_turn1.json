@@ -1,0 +1,59 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV118_TURN1",
+  "ticket": "e8dff0cd45754986b65921413df0f38d",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "852b7b4b472d1a410600b30d23038251dbb72cfdc458e9677b00062bd71e9ce8",
+  "case": "dev118_turn1",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name FROM country AS c WHERE EXISTS (SELECT 1 FROM countrylanguage AS l WHERE l.CountryCode = c.Code AND l.Language IN ('English', 'Dutch') AND l.IsOfficial = 'T') ORDER BY c.Name",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        48
+      ],
+      "rows": 48,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "American Samoa"
+        ],
+        [
+          "Anguilla"
+        ],
+        [
+          "Antigua and Barbuda"
+        ]
+      ],
+      "table_sha256": "c42f020e49a29e6f8e25eef90d48d3eb62ad24c2dc5cb89a1dbd16c0f77ff9d0",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 48,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

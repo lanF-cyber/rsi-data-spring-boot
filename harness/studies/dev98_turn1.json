@@ -1,0 +1,108 @@
+{
+  "id": "dev98_turn1",
+  "database": "singer",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 8804645e0b755620b8e453f76d85ff49",
+      "questions": [
+        {
+          "id": "dev98_turn1",
+          "user": "What are the names of the singers who were born in either 1948 or 1949?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM singer WHERE Birth_Year IN (1948, 1949)",
+      "references": [
+        "SELECT Name FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Christy Walton"
+          ],
+          [
+            "Alice Walton"
+          ]
+        ],
+        "table_sha256": "549172fb123707c93113a0ad6d71f27238f339de0df5e230d9d5c025bd9f4853",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Christy Walton"
+            ],
+            [
+              "Alice Walton"
+            ]
+          ],
+          "table_sha256": "549172fb123707c93113a0ad6d71f27238f339de0df5e230d9d5c025bd9f4853"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · f6ad1cb807ad56eab7de44cbefb262db",
+      "questions": [
+        {
+          "id": "dev98_turn1",
+          "user": "What are the names of the singers who were born in either 1948 or 1949?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM singer WHERE Birth_Year IN (1948, 1949)",
+      "references": [
+        "SELECT Name FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Christy Walton"
+          ],
+          [
+            "Alice Walton"
+          ]
+        ],
+        "table_sha256": "549172fb123707c93113a0ad6d71f27238f339de0df5e230d9d5c025bd9f4853",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Christy Walton"
+            ],
+            [
+              "Alice Walton"
+            ]
+          ],
+          "table_sha256": "549172fb123707c93113a0ad6d71f27238f339de0df5e230d9d5c025bd9f4853"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

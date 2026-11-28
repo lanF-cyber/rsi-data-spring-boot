@@ -1,0 +1,122 @@
+{
+  "id": "dev240_turn4",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · v3",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        },
+        {
+          "id": "dev240_turn4",
+          "user": "In program ID 9, how many distinct students are enrolled in it as a Master's program?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT e.student_id) AS student_count FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id=e.degree_program_id WHERE p.degree_program_id=9 AND TRIM(p.degree_summary_name)='Master'",
+      "references": [
+        "SELECT COUNT(DISTINCT e.Student_ID)\nFROM Student_Enrolment AS e JOIN Degree_Programs AS p ON p.Degree_Program_ID = e.Degree_Program_ID\nWHERE p.Degree_Program_ID = 9 AND p.Degree_Summary_Name = 'Master'"
+      ],
+      "historical_match": true,
+      "note": "Program 9 is classified as Bachelor, not Master.",
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(DISTINCT e.Student_ID)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        },
+        {
+          "id": "dev240_turn4",
+          "user": "In program ID 9, how many distinct students are enrolled in it as a Master's program?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT s.student_id) AS student_count FROM Degree_Programs p JOIN Student_Enrolment e ON e.degree_program_id=p.degree_program_id JOIN Students s ON s.student_id=e.student_id WHERE p.degree_program_id=9 AND TRIM(p.degree_summary_name)='Master'",
+      "references": [
+        "SELECT COUNT(DISTINCT e.Student_ID)\nFROM Student_Enrolment AS e JOIN Degree_Programs AS p ON p.Degree_Program_ID = e.Degree_Program_ID\nWHERE p.Degree_Program_ID = 9 AND p.Degree_Summary_Name = 'Master'"
+      ],
+      "historical_match": true,
+      "note": "Program 9 is listed as Bachelor, not Master.",
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(DISTINCT e.Student_ID)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

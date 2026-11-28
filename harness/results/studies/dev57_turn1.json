@@ -1,0 +1,83 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV57_TURN1",
+  "ticket": "1bc9913b7ba946b4aac96338d7cd04d6",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "543aa7b2f466d0377b07c9a7439f54fca5e8b296e9c84a0d5a8bb05acb68b34d",
+  "case": "dev57_turn1",
+  "database": "voter_1",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev57-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS total_votes FROM VOTES WHERE TRIM(state, char(9,10,13,32)) IN ('NY','CA')",
+      "questions": [
+        {
+          "id": "dev57_turn1",
+          "user": "Can you tell me what the total number of votes are for the states of \"NY\" and \"CA\"?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_votes"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev57-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS total_votes FROM VOTES WHERE TRIM(state, ' ' || char(9) || char(10) || char(13)) IN ('NY','CA')",
+      "questions": [
+        {
+          "id": "dev57_turn1",
+          "user": "Can you tell me what the total number of votes are for the states of \"NY\" and \"CA\"?"
+        }
+      ],
+      "note": "This is the combined total for NY and CA.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_votes"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

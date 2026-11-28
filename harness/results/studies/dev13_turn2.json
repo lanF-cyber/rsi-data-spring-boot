@@ -1,0 +1,155 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV13_TURN2",
+  "ticket": "2faae09f757345aa91a8f5fbf19f8559",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "65d959a433fe1e27cede1360888cc807b41b650e45bcc138baab571c9522c28e",
+  "case": "dev13_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT Name AS country_or_territory, LocalName AS local_name FROM country WHERE Continent = 'Asia' ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        }
+      ],
+      "note": "The database stores local names for countries and territories, not for continents.",
+      "prior_answer": null,
+      "analysis": "查询返回 51 行、2 列，参考结果为 239 行、1 列。",
+      "reference_rows": [
+        239
+      ],
+      "rows": 51,
+      "columns": [
+        "country_or_territory",
+        "local_name"
+      ],
+      "first_rows": [
+        [
+          "Afghanistan",
+          "Afganistan/Afqanestan"
+        ],
+        [
+          "Armenia",
+          "Hajastan"
+        ],
+        [
+          "Azerbaijan",
+          "Azärbaycan"
+        ]
+      ],
+      "table_sha256": "2e3a12be66be68f3a8b6fd32f19524ae72b3cebc380c03c58d95f065413952d4",
+      "match": false,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT Name AS Country, LocalName FROM country WHERE Continent = 'Asia' ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        }
+      ],
+      "note": "The database stores local names for countries, not for Asia as a continent.",
+      "prior_answer": null,
+      "analysis": "查询返回 51 行、2 列，参考结果为 239 行、1 列。",
+      "reference_rows": [
+        239
+      ],
+      "rows": 51,
+      "columns": [
+        "Country",
+        "LocalName"
+      ],
+      "first_rows": [
+        [
+          "Afghanistan",
+          "Afganistan/Afqanestan"
+        ],
+        [
+          "Armenia",
+          "Hajastan"
+        ],
+        [
+          "Azerbaijan",
+          "Azärbaycan"
+        ]
+      ],
+      "table_sha256": "2e3a12be66be68f3a8b6fd32f19524ae72b3cebc380c03c58d95f065413952d4",
+      "match": false,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT Name AS country, LocalName AS local_name FROM country WHERE Continent = 'Asia' ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        }
+      ],
+      "note": "The database stores local names for countries, not for Asia itself.",
+      "prior_answer": null,
+      "analysis": "查询返回 51 行、2 列，参考结果为 239 行、1 列。",
+      "reference_rows": [
+        239
+      ],
+      "rows": 51,
+      "columns": [
+        "country",
+        "local_name"
+      ],
+      "first_rows": [
+        [
+          "Afghanistan",
+          "Afganistan/Afqanestan"
+        ],
+        [
+          "Armenia",
+          "Hajastan"
+        ],
+        [
+          "Azerbaijan",
+          "Azärbaycan"
+        ]
+      ],
+      "table_sha256": "2e3a12be66be68f3a8b6fd32f19524ae72b3cebc380c03c58d95f065413952d4",
+      "match": false,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 3,
+  "set_match": false,
+  "rows": 153,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

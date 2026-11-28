@@ -1,0 +1,89 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV98_TURN1",
+  "ticket": "4ea578b1f83e46548c62199bdff98a58",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "569d31eb7ad2b867f508cefb20cb171a93608b22e331e613da78e093b1c3fd8a",
+  "case": "dev98_turn1",
+  "database": "singer",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 8804645e0b755620b8e453f76d85ff49",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM singer WHERE Birth_Year IN (1948, 1949)",
+      "questions": [
+        {
+          "id": "dev98_turn1",
+          "user": "What are the names of the singers who were born in either 1948 or 1949?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Christy Walton"
+        ],
+        [
+          "Alice Walton"
+        ]
+      ],
+      "table_sha256": "549172fb123707c93113a0ad6d71f27238f339de0df5e230d9d5c025bd9f4853",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · f6ad1cb807ad56eab7de44cbefb262db",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM singer WHERE Birth_Year IN (1948, 1949)",
+      "questions": [
+        {
+          "id": "dev98_turn1",
+          "user": "What are the names of the singers who were born in either 1948 or 1949?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Christy Walton"
+        ],
+        [
+          "Alice Walton"
+        ]
+      ],
+      "table_sha256": "549172fb123707c93113a0ad6d71f27238f339de0df5e230d9d5c025bd9f4853",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

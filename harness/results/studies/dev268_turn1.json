@@ -1,0 +1,59 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV268_TURN1",
+  "ticket": "6b9cd7c97ceb48b4a6c2c06ae5a806e1",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "cf5654a0476768a38818b47f15fea05ed4d56b358f752b7fe89e77181c2b4377",
+  "case": "dev268_turn1",
+  "database": "network_1",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT name FROM Highschooler",
+      "questions": [
+        {
+          "id": "dev268_turn1",
+          "user": "Show the names of all of the high schoolers."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        16
+      ],
+      "rows": 16,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Jordan"
+        ],
+        [
+          "Gabriel"
+        ],
+        [
+          "Tiffany"
+        ]
+      ],
+      "table_sha256": "e68e7e053181b4befaeb41582e26335554c02f33d95d223170714d3b0b84b1ef",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 16,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

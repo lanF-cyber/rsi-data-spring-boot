@@ -1,0 +1,104 @@
+{
+  "id": "dev76_turn5",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        },
+        {
+          "id": "dev76_turn4",
+          "user": "what about id 7?"
+        },
+        {
+          "id": "dev76_turn5",
+          "user": "For students enrolled in a Bachelor's program, give their first, middle and last names and the summary name of their Bachelor's program."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name,s.middle_name,s.last_name,d.degree_summary_name FROM Students s JOIN Student_Enrolment e ON e.student_id=s.student_id JOIN Degree_Programs d ON d.degree_program_id=e.degree_program_id WHERE TRIM(d.degree_summary_name)='Bachelor' GROUP BY s.student_id,d.degree_summary_name ORDER BY s.last_name,s.first_name",
+      "references": [
+        "SELECT DISTINCT T1.first_name ,  T1.middle_name ,  T1.last_name, T3.degree_summary_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE T3.degree_summary_name   =   'Bachelor'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "middle_name",
+          "last_name",
+          "degree_summary_name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Jarvis",
+            "Aaliyah",
+            "Carroll",
+            "Bachelor"
+          ],
+          [
+            "Milton",
+            "Vaughn",
+            "Christiansen",
+            "Bachelor"
+          ],
+          [
+            "Frida",
+            "Aisha",
+            "Huel",
+            "Bachelor"
+          ]
+        ],
+        "table_sha256": "4d6819f2c326ad00e2ae0be3b376f666a965544f4260456c5ed0057ddbe9e856",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "middle_name",
+            "last_name",
+            "degree_summary_name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Reva",
+              "Golda",
+              "Osinski",
+              "Bachelor"
+            ],
+            [
+              "Frida",
+              "Aisha",
+              "Huel",
+              "Bachelor"
+            ],
+            [
+              "Jarvis",
+              "Aaliyah",
+              "Carroll",
+              "Bachelor"
+            ]
+          ],
+          "table_sha256": "7135f744aef187b8e8718a392ee3e388a07034189f4f53e683d1f451d20eeb36"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

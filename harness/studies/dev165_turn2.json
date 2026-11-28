@@ -1,0 +1,62 @@
+{
+  "id": "dev165_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev165_turn1",
+          "user": "What is the population in Asian continent?"
+        },
+        {
+          "id": "dev165_turn2",
+          "user": "Across all countries, which language is recorded with a percentage of exactly 9.5? Give one name per matching language record."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Language FROM countrylanguage WHERE Percentage = 9.5",
+      "references": [
+        "SELECT Language FROM countrylanguage where Percentage  =  9.5"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Language"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "English"
+          ],
+          [
+            "Afrikaans"
+          ]
+        ],
+        "table_sha256": "d6a18b80b4ec9962e0fed1b5316103cb98f379c4c67abdd62e7469dfebf56e41",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Language"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "English"
+            ],
+            [
+              "Afrikaans"
+            ]
+          ],
+          "table_sha256": "d6a18b80b4ec9962e0fed1b5316103cb98f379c4c67abdd62e7469dfebf56e41"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

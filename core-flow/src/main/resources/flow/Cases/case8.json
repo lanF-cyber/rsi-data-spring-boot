@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE8",
   "name": "FLOW_CASE8",
   "type": "flow",
-  "title": "这些航班属于哪些航司",
+  "title": "查询 AHD 始发航班所属航司",
   "description": "dev235_turn2 · flight_2",
   "params": [
     {

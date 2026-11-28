@@ -1,0 +1,152 @@
+{
+  "id": "dev286_turn3",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev286_turn1",
+          "user": "Can you list how many car makers are on each continent please?"
+        },
+        {
+          "id": "dev286_turn2",
+          "user": "Can you list the full name and country of every car maker from asia?"
+        },
+        {
+          "id": "dev286_turn3",
+          "user": "What about from Europe?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName, co.CountryName FROM car_makers m JOIN countries co ON m.Country = co.CountryId JOIN continents c ON co.Continent = c.ContId WHERE c.Continent = 'europe' ORDER BY m.FullName",
+      "references": [
+        "SELECT T3.fullname,  T2.countryName FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.continent JOIN car_makers AS T3 ON T2.CountryId   =   T3.Country where T1.continent  =  \"europe\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "FullName",
+          "CountryName"
+        ],
+        "rows": 11,
+        "first_rows": [
+          [
+            "BMW",
+            "germany"
+          ],
+          [
+            "Citroen",
+            "france"
+          ],
+          [
+            "Daimler Benz",
+            "germany"
+          ]
+        ],
+        "table_sha256": "8bed51a03c24157b6fb7c423c3655fc5945c48acc68026c3fe45ca0a7b5d16ed",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FullName",
+            "CountryName"
+          ],
+          "rows": 11,
+          "first_rows": [
+            [
+              "Volkswagen",
+              "germany"
+            ],
+            [
+              "BMW",
+              "germany"
+            ],
+            [
+              "Citroen",
+              "france"
+            ]
+          ],
+          "table_sha256": "6d3125475647954a0ed60836b753ab20006158ad5ac7db25a9e4165a84ec31a4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev286_turn1",
+          "user": "Can you list how many car makers are on each continent please?"
+        },
+        {
+          "id": "dev286_turn2",
+          "user": "Can you list the full name and country of every car maker from asia?"
+        },
+        {
+          "id": "dev286_turn3",
+          "user": "What about from Europe?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName, co.CountryName FROM car_makers AS m JOIN countries AS co ON CAST(m.Country AS INTEGER) = co.CountryId JOIN continents AS c ON co.Continent = c.ContId WHERE c.Continent = 'europe' ORDER BY m.FullName, m.Id",
+      "references": [
+        "SELECT T3.fullname,  T2.countryName FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.continent JOIN car_makers AS T3 ON T2.CountryId   =   T3.Country where T1.continent  =  \"europe\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "FullName",
+          "CountryName"
+        ],
+        "rows": 11,
+        "first_rows": [
+          [
+            "BMW",
+            "germany"
+          ],
+          [
+            "Citroen",
+            "france"
+          ],
+          [
+            "Daimler Benz",
+            "germany"
+          ]
+        ],
+        "table_sha256": "8bed51a03c24157b6fb7c423c3655fc5945c48acc68026c3fe45ca0a7b5d16ed",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FullName",
+            "CountryName"
+          ],
+          "rows": 11,
+          "first_rows": [
+            [
+              "Volkswagen",
+              "germany"
+            ],
+            [
+              "BMW",
+              "germany"
+            ],
+            [
+              "Citroen",
+              "france"
+            ]
+          ],
+          "table_sha256": "6d3125475647954a0ed60836b753ab20006158ad5ac7db25a9e4165a84ec31a4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

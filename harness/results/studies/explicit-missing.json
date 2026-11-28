@@ -1,0 +1,183 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_EXPLICIT_MISSING",
+  "ticket": "91d884ebc6994339b2f1791dd1ccefb8",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "53b01b17dd7483798349b03de97699e56a4cecb56023599db2e3e5ac2cd8dafc",
+  "case": "explicit-missing",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · explicit-missing · v3",
+      "action": "submit_answer",
+      "sql": "WITH ranked AS (SELECT DISTINCT player_id FROM rankings WHERE player_id <> '') SELECT TRIM(p.first_name) AS first_name, p.last_name FROM players p LEFT JOIN ranked r ON r.player_id = p.player_id WHERE r.player_id IS NULL",
+      "questions": [
+        {
+          "id": "explicit-missing",
+          "user": "Which players have no ranking records at all? List their first and last names."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        17887
+      ],
+      "rows": 17887,
+      "columns": [
+        "first_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Martina",
+          "Hingis"
+        ],
+        [
+          "Justine",
+          "Henin"
+        ],
+        [
+          "Kerry Anne",
+          "Guse"
+        ]
+      ],
+      "table_sha256": "5f5fbb82afa9f7c3b449fb5890c543bbaa1e23b4a0b08df9424022371435cbfc",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · explicit-missing · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH ranked AS (SELECT DISTINCT player_id FROM rankings WHERE player_id IS NOT NULL AND player_id <> '') SELECT p.first_name, p.last_name FROM players p LEFT JOIN ranked r ON r.player_id = p.player_id WHERE r.player_id IS NULL ORDER BY p.last_name, p.first_name",
+      "questions": [
+        {
+          "id": "explicit-missing",
+          "user": "Which players have no ranking records at all? List their first and last names."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        17887
+      ],
+      "rows": 17887,
+      "columns": [
+        "first_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Alaa",
+          "A A Ali"
+        ],
+        [
+          "Charlotte",
+          "Aagaard"
+        ],
+        [
+          "Anne",
+          "Aallonen"
+        ]
+      ],
+      "table_sha256": "4a80830f2a2aa0c27f733bca508e0551ba90bfdee2674614b8e8f71b89b3d9c1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · explicit-missing · v3",
+      "action": "submit_answer",
+      "sql": "WITH ranked AS (SELECT DISTINCT player_id FROM rankings WHERE player_id <> '') SELECT TRIM(p.first_name) AS first_name, p.last_name FROM players p LEFT JOIN ranked r ON r.player_id=p.player_id WHERE r.player_id IS NULL ORDER BY p.last_name, first_name",
+      "questions": [
+        {
+          "id": "explicit-missing",
+          "user": "Which players have no ranking records at all? List their first and last names."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        17887
+      ],
+      "rows": 17887,
+      "columns": [
+        "first_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Alaa",
+          "A A Ali"
+        ],
+        [
+          "Charlotte",
+          "Aagaard"
+        ],
+        [
+          "Anne",
+          "Aallonen"
+        ]
+      ],
+      "table_sha256": "a9b68fc5319d7a0ecb8236f2bc0a87ae41ea9a813d55496d26fdd29de6c31d9a",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · explicit-missing · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH ranked AS (SELECT DISTINCT player_id FROM rankings WHERE player_id <> '') SELECT TRIM(p.first_name) AS first_name, p.last_name FROM players p LEFT JOIN ranked r ON r.player_id = p.player_id WHERE r.player_id IS NULL ORDER BY p.last_name, TRIM(p.first_name), p.player_id",
+      "questions": [
+        {
+          "id": "explicit-missing",
+          "user": "Which players have no ranking records at all? List their first and last names."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        17887
+      ],
+      "rows": 17887,
+      "columns": [
+        "first_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Alaa",
+          "A A Ali"
+        ],
+        [
+          "Charlotte",
+          "Aagaard"
+        ],
+        [
+          "Anne",
+          "Aallonen"
+        ]
+      ],
+      "table_sha256": "a9b68fc5319d7a0ecb8236f2bc0a87ae41ea9a813d55496d26fdd29de6c31d9a",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 4,
+  "set_match": false,
+  "rows": 71548,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

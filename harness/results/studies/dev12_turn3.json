@@ -1,0 +1,103 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV12_TURN3",
+  "ticket": "af30d64e329741849f3c3b8af191cc61",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "4ccbeb26cc1f09d456b4997dc64c46914fd97b4757c1b0b1c89578dcc544c28f",
+  "case": "dev12_turn3",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT AVG(GNP) AS AverageGNP, SUM(Population) AS TotalPopulation FROM country WHERE GovernmentForm = 'US Territory' COLLATE NOCASE",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        },
+        {
+          "id": "dev12_turn2",
+          "user": "Hmm, I also want to know their GNP and population."
+        },
+        {
+          "id": "dev12_turn3",
+          "user": "Please find out the average GNP and total population of those nations."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "AverageGNP",
+        "TotalPopulation"
+      ],
+      "first_rows": [
+        [
+          510.3333333333333,
+          329000
+        ]
+      ],
+      "table_sha256": "689d8b395941ecf0e9fb37ad2eb28b6717a88ab9cb6891001c0d06ab1d9d296d",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT AVG(GNP) AS AverageGNP, SUM(Population) AS TotalPopulation FROM country WHERE GovernmentForm = 'US Territory';",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        },
+        {
+          "id": "dev12_turn2",
+          "user": "Hmm, I also want to know their GNP and population."
+        },
+        {
+          "id": "dev12_turn3",
+          "user": "Please find out the average GNP and total population of those nations."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "AverageGNP",
+        "TotalPopulation"
+      ],
+      "first_rows": [
+        [
+          510.3333333333333,
+          329000
+        ]
+      ],
+      "table_sha256": "689d8b395941ecf0e9fb37ad2eb28b6717a88ab9cb6891001c0d06ab1d9d296d",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

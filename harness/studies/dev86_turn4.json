@@ -1,0 +1,344 @@
+{
+  "id": "dev86_turn4",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 1 次",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT CountryCode) AS country_count FROM countrylanguage WHERE Language='Chinese'",
+      "references": [
+        "SELECT count ( distinct CountryCode )  FROM countrylanguage WHERE Language  =  \"Chinese\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "country_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            19
+          ]
+        ],
+        "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct CountryCode )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              19
+            ]
+          ],
+          "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 2 次",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT CountryCode) AS country_count FROM countrylanguage WHERE Language='Chinese'",
+      "references": [
+        "SELECT count ( distinct CountryCode )  FROM countrylanguage WHERE Language  =  \"Chinese\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "country_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            19
+          ]
+        ],
+        "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct CountryCode )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              19
+            ]
+          ],
+          "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 3 次",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT CountryCode) AS country_count FROM countrylanguage WHERE Language='Chinese'",
+      "references": [
+        "SELECT count ( distinct CountryCode )  FROM countrylanguage WHERE Language  =  \"Chinese\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "country_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            19
+          ]
+        ],
+        "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct CountryCode )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              19
+            ]
+          ],
+          "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT c.Code) AS country_count FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE TRIM(l.Language)='Chinese'",
+      "references": [
+        "SELECT count ( distinct CountryCode )  FROM countrylanguage WHERE Language  =  \"Chinese\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "country_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            19
+          ]
+        ],
+        "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct CountryCode )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              19
+            ]
+          ],
+          "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev86-1 · v3",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT CountryCode) AS country_count FROM countrylanguage WHERE Language = 'Chinese'",
+      "references": [
+        "SELECT count ( distinct CountryCode )  FROM countrylanguage WHERE Language  =  \"Chinese\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "country_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            19
+          ]
+        ],
+        "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct CountryCode )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              19
+            ]
+          ],
+          "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev86-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT CountryCode) AS country_count FROM countrylanguage WHERE Language='Chinese'",
+      "references": [
+        "SELECT count ( distinct CountryCode )  FROM countrylanguage WHERE Language  =  \"Chinese\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "country_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            19
+          ]
+        ],
+        "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct CountryCode )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              19
+            ]
+          ],
+          "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

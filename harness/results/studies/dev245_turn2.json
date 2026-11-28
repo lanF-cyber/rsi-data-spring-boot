@@ -1,0 +1,227 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV245_TURN2",
+  "ticket": "1d1f7fab1a594854b7875f6a28708d68",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "aac811938903124c4f7b238968019ffc144dceff467e6f1c42fab071710ab0ba",
+  "case": "dev245_turn2",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "visitor_count"
+      ],
+      "first_rows": [
+        [
+          2
+        ]
+      ],
+      "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "visitor_count"
+      ],
+      "first_rows": [
+        [
+          2
+        ]
+      ],
+      "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "visitor_count"
+      ],
+      "first_rows": [
+        [
+          2
+        ]
+      ],
+      "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership=1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "visitor_count"
+      ],
+      "first_rows": [
+        [
+          2
+        ]
+      ],
+      "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "visitor_count"
+      ],
+      "first_rows": [
+        [
+          2
+        ]
+      ],
+      "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "visitor_count"
+      ],
+      "first_rows": [
+        [
+          2
+        ]
+      ],
+      "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 6,
+  "graded": 6,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

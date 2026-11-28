@@ -1,0 +1,168 @@
+{
+  "id": "dev178_turn3",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev178_turn1",
+          "user": "list the name of the teachers and the courses assigned for them to teach"
+        },
+        {
+          "id": "dev178_turn2",
+          "user": "arrange this list with the teachers name in ascending order"
+        },
+        {
+          "id": "dev178_turn3",
+          "user": "include teachers id in tha same list"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Teacher_ID, t.Name, c.Course FROM course_arrange AS a JOIN teacher AS t ON t.Teacher_ID = a.Teacher_ID JOIN course AS c ON c.Course_ID = a.Course_ID ORDER BY t.Name ASC",
+      "references": [
+        "SELECT T3.Name ,  T2.Course, T1.teacher_ID FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID ORDER BY T3.Name"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Teacher_ID",
+          "Name",
+          "Course"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            6,
+            "Anne Walker",
+            "History"
+          ],
+          [
+            6,
+            "Anne Walker",
+            "Bible"
+          ],
+          [
+            2,
+            "Gustaaf Deloor",
+            "Science"
+          ]
+        ],
+        "table_sha256": "7b433ab52179b772a25b52e6f8e2e4b9fe49dae75370d82d7a8e5934766bf125",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "Course",
+            "Teacher_ID"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "Anne Walker",
+              "History",
+              6
+            ],
+            [
+              "Anne Walker",
+              "Bible",
+              6
+            ],
+            [
+              "Gustaaf Deloor",
+              "Science",
+              2
+            ]
+          ],
+          "table_sha256": "1e7777f2806948e3a6dbf102801bee2e3ae456ec016e3f8d4dac021b1f5d8950"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev178_turn1",
+          "user": "list the name of the teachers and the courses assigned for them to teach"
+        },
+        {
+          "id": "dev178_turn2",
+          "user": "arrange this list with the teachers name in ascending order"
+        },
+        {
+          "id": "dev178_turn3",
+          "user": "include teachers id in tha same list"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Teacher_ID, t.Name AS Teacher, c.Course FROM course_arrange AS a JOIN teacher AS t ON t.Teacher_ID = a.Teacher_ID JOIN course AS c ON c.Course_ID = a.Course_ID ORDER BY t.Name ASC, a.Course_ID ASC",
+      "references": [
+        "SELECT T3.Name ,  T2.Course, T1.teacher_ID FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID ORDER BY T3.Name"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Teacher_ID",
+          "Teacher",
+          "Course"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            6,
+            "Anne Walker",
+            "History"
+          ],
+          [
+            6,
+            "Anne Walker",
+            "Bible"
+          ],
+          [
+            2,
+            "Gustaaf Deloor",
+            "Science"
+          ]
+        ],
+        "table_sha256": "7b433ab52179b772a25b52e6f8e2e4b9fe49dae75370d82d7a8e5934766bf125",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "Course",
+            "Teacher_ID"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "Anne Walker",
+              "History",
+              6
+            ],
+            [
+              "Anne Walker",
+              "Bible",
+              6
+            ],
+            [
+              "Gustaaf Deloor",
+              "Science",
+              2
+            ]
+          ],
+          "table_sha256": "1e7777f2806948e3a6dbf102801bee2e3ae456ec016e3f8d4dac021b1f5d8950"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

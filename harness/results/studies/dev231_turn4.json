@@ -1,0 +1,107 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV231_TURN4",
+  "ticket": "3b3b96b97c724ae18acf12d11bccd9f9",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "3582dad370c5c7cf621cc3adc8aec6f59cabf1c887af196fb90aa99a867003ee",
+  "case": "dev231_turn4",
+  "database": "poker_player",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT p.Name FROM poker_player AS pp JOIN people AS p ON p.People_ID = pp.People_ID WHERE pp.Earnings = (SELECT MIN(Earnings) FROM poker_player)",
+      "questions": [
+        {
+          "id": "dev231_turn1",
+          "user": "Can you list all the names of the poker players ordered by the final tables in ascending order please?"
+        },
+        {
+          "id": "dev231_turn2",
+          "user": "What are the nationalities of the poker players ordered by the final tables in ascending order?"
+        },
+        {
+          "id": "dev231_turn3",
+          "user": "What is the name of the poker player with the highest earnings?"
+        },
+        {
+          "id": "dev231_turn4",
+          "user": "What about the poker player with the lowest earnings?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Yevgeni Sivozhelez"
+        ]
+      ],
+      "table_sha256": "0e15572b2d5c6b7ee83ece2aa9fc26d9314714a52592966716e031ac62f7de19",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT p.Name FROM poker_player pp JOIN people p ON p.People_ID = pp.People_ID WHERE pp.Earnings = (SELECT MIN(Earnings) FROM poker_player)",
+      "questions": [
+        {
+          "id": "dev231_turn1",
+          "user": "Can you list all the names of the poker players ordered by the final tables in ascending order please?"
+        },
+        {
+          "id": "dev231_turn2",
+          "user": "What are the nationalities of the poker players ordered by the final tables in ascending order?"
+        },
+        {
+          "id": "dev231_turn3",
+          "user": "What is the name of the poker player with the highest earnings?"
+        },
+        {
+          "id": "dev231_turn4",
+          "user": "What about the poker player with the lowest earnings?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Yevgeni Sivozhelez"
+        ]
+      ],
+      "table_sha256": "0e15572b2d5c6b7ee83ece2aa9fc26d9314714a52592966716e031ac62f7de19",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

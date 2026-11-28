@@ -1,0 +1,57 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV268_TURN2",
+  "ticket": "f8bdef14eb4045a4a8913c3b4e72d007",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "ba1861bd40c53ac7252b53987dbea102269798c5a10318248d37910f72f4ae56",
+  "case": "dev268_turn2",
+  "database": "network_1",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT b.name FROM Friend f JOIN Highschooler a ON a.ID=f.student_id JOIN Highschooler b ON b.ID=f.friend_id WHERE trim(a.name)='Kyle'",
+      "questions": [
+        {
+          "id": "dev268_turn1",
+          "user": "Show the names of all of the high schoolers."
+        },
+        {
+          "id": "dev268_turn2",
+          "user": "From the directed Friend records, who does Kyle list as a friend? Return the listed names."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Jordan"
+        ]
+      ],
+      "table_sha256": "ba8a4ecf0cb6187bc6bb5f2e35237f5f240df2d8e8e1a251d3c88678d87051ca",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

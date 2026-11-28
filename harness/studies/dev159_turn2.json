@@ -1,0 +1,56 @@
+{
+  "id": "dev159_turn2",
+  "database": "dog_kennels",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev159_turn1",
+          "user": "Show every column of the records for professionals who live in Indiana."
+        },
+        {
+          "id": "dev159_turn2",
+          "user": "ok, I need to know the cell number of taryn"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT cell_number FROM Professionals WHERE professional_id = 1",
+      "references": [
+        "SELECT cell_number FROM Professionals WHERE first_name  =  \"Taryn\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "cell_number"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "(275)939-2435x80863"
+          ]
+        ],
+        "table_sha256": "8d2f573b0bc2a46f4c0fdd6098d7cb0b64705b1ac61e12764ac6b52e11d55e9c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "cell_number"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "(275)939-2435x80863"
+            ]
+          ],
+          "table_sha256": "8d2f573b0bc2a46f4c0fdd6098d7cb0b64705b1ac61e12764ac6b52e11d55e9c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "dev154_turn1",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev154_turn1",
+          "user": "For each incident caused by a ship with tonnage code t, list the recorded number of people killed."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT d.killed FROM death AS d JOIN ship AS s ON d.caused_by_ship_id = s.id WHERE TRIM(s.tonnage) = 't' ORDER BY d.id",
+      "references": [
+        "SELECT T1.killed FROM death AS T1 JOIN ship AS t2 ON T1.caused_by_ship_id  =  T2.id WHERE T2.tonnage  =  't'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "killed"
+        ],
+        "rows": 11,
+        "first_rows": [
+          [
+            8
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "table_sha256": "8409879585efcce1029da2ace2b968e038d53e9d0981e01345f9773b09b5b953",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "killed"
+          ],
+          "rows": 11,
+          "first_rows": [
+            [
+              8
+            ],
+            [
+              3
+            ],
+            [
+              25
+            ]
+          ],
+          "table_sha256": "34f09fc9403fb78aa7ed5eb9a9ec87ecc8d926c098bba4a4f80a132e6ef3195c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

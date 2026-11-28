@@ -1,0 +1,152 @@
+{
+  "id": "dev229_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Country FROM airlines WHERE TRIM(Airline) = 'United Airlines' COLLATE NOCASE",
+      "references": [
+        "SELECT COUNTRY FROM AIRLINES WHERE AIRLINE   =   \"United Airlines\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Country"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "USA"
+          ]
+        ],
+        "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Country"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "USA"
+            ]
+          ],
+          "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Country FROM airlines WHERE TRIM(Airline) = 'United Airlines' COLLATE NOCASE",
+      "references": [
+        "SELECT COUNTRY FROM AIRLINES WHERE AIRLINE   =   \"United Airlines\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Country"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "USA"
+          ]
+        ],
+        "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Country"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "USA"
+            ]
+          ],
+          "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Country FROM airlines WHERE TRIM(Airline) = 'United Airlines'",
+      "references": [
+        "SELECT COUNTRY FROM AIRLINES WHERE AIRLINE   =   \"United Airlines\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Country"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "USA"
+          ]
+        ],
+        "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Country"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "USA"
+            ]
+          ],
+          "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

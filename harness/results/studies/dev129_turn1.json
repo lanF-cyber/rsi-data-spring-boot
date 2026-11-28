@@ -1,0 +1,95 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV129_TURN1",
+  "ticket": "9074da92b23845bab59100e8846a3bd8",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "684091fa74c8bc633da0c0014a6810babaa9d20aca9b4f86b25fd249b86a4c55",
+  "case": "dev129_turn1",
+  "database": "battle_death",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT b.name FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND trim(s.location) = 'English Channel')",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Battle of Adrianople"
+        ],
+        [
+          "Battle of Serres"
+        ],
+        [
+          "Battle of Rusion"
+        ]
+      ],
+      "table_sha256": "8587e2b65f454a3b2c9ea0a63bea50f2c0168b4ae7f3925a10fe941d8a3293e8",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT b.name FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.name",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Battle of Adrianople"
+        ],
+        [
+          "Battle of Rusion"
+        ],
+        [
+          "Battle of Serres"
+        ]
+      ],
+      "table_sha256": "40e46e85cd25a0baf6f4b0c8a2069349f4b3700db58b0b2d64178bf80dd2c5df",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

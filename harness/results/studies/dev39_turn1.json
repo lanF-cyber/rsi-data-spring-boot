@@ -1,0 +1,89 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV39_TURN1",
+  "ticket": "6f76859a9d0a45378ea9be8c518ebb9b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "3a2417b9fae539a5e8a88e7c0dc935c261ae55b83150e19f53eb2f0ef65ad4df",
+  "case": "dev39_turn1",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 6d21e4602bdd50989fa0a19118bfb7f9",
+      "action": "submit_answer",
+      "sql": "SELECT t.Name FROM course c JOIN course_arrange a ON a.Course_ID=c.Course_ID JOIN teacher t ON t.Teacher_ID=a.Teacher_ID WHERE c.Course = 'math' COLLATE NOCASE",
+      "questions": [
+        {
+          "id": "dev39_turn1",
+          "user": "Show the name of the teacher for the math course please?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Kearsley Brown"
+        ],
+        [
+          "Vicente Carretero"
+        ]
+      ],
+      "table_sha256": "1a8a7120822e4caa1153c50150397aee5b9ffe9e174f2f44f6f1e6b65eb01f80",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 6ea4dac2b2d350c2aaa30e23abf7e9a8",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT t.Name FROM course c JOIN course_arrange a ON a.Course_ID=c.Course_ID JOIN teacher t ON t.Teacher_ID=a.Teacher_ID WHERE trim(c.Course) COLLATE NOCASE IN ('math','mathematics');",
+      "questions": [
+        {
+          "id": "dev39_turn1",
+          "user": "Show the name of the teacher for the math course please?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Kearsley Brown"
+        ],
+        [
+          "Vicente Carretero"
+        ]
+      ],
+      "table_sha256": "1a8a7120822e4caa1153c50150397aee5b9ffe9e174f2f44f6f1e6b65eb01f80",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,87 @@
+{
+  "case": 11,
+  "question_id": "dev28_turn1",
+  "database": "flight_2",
+  "questions": [
+    {
+      "id": "dev28_turn1",
+      "user": "how many flights are landing in the city of aberdeen or abilene"
+    }
+  ],
+  "before": {
+    "ticket": "d80d30944532508c8bb4f9129fea229b",
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights AS f JOIN airports AS a ON f.DestAirport = a.AirportCode WHERE LOWER(a.City) IN ('aberdeen', 'abilene')",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，使用对应 CoSQL 原始 SQLite 数据库。",
+    "sql": [
+      "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) IN ('aberdeen', 'abilene')"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": true,
+    "after_passed": false
+  },
+  "title": "统计抵达 Aberdeen 或 Abilene 的航班",
+  "reason": "先从机场表确定两个城市的机场，再以目的机场统计航班。旧查询在两张表间直接比较机场代码，带空格的代码未能匹配。修正查询在关联两侧去除首尾空格。",
+  "result_summary": "抵达两座城市的航班合计由 0 班变为 47 班。",
+  "flow": "@training.cosql/FLOW_CASE11",
+  "live": {
+    "mode": "live",
+    "ticket": "72a9acf0f0fe4ad59607c190acefe0c6",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND LOWER(TRIM(a.City)) IN ('aberdeen','abilene'))",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        47
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "how many flights"
+    },
+    "output_span": ""
+  },
+  "replay": {
+    "mode": "replay",
+    "ticket": "f5d843b3a533433b996eabcb5cd6cb0a",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND LOWER(TRIM(a.City)) IN ('aberdeen','abilene'))",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        47
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "how many flights"
+    },
+    "output_span": ""
+  }
+}

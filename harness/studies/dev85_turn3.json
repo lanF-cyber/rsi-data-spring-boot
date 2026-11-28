@@ -1,0 +1,114 @@
+{
+  "id": "dev85_turn3",
+  "database": "museum_visit",
+  "runs": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership > 5",
+      "references": [
+        "SELECT count ( * )  FROM visitor WHERE Level_of_membership>5"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "visitor_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            2
+          ]
+        ],
+        "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              2
+            ]
+          ],
+          "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership > 5",
+      "references": [
+        "SELECT count ( * )  FROM visitor WHERE Level_of_membership>5"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "visitor_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            2
+          ]
+        ],
+        "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              2
+            ]
+          ],
+          "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

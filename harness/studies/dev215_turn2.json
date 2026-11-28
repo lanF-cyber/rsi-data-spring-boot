@@ -1,0 +1,56 @@
+{
+  "id": "dev215_turn2",
+  "database": "concert_singer",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev215_turn1",
+          "user": "what is the age of Joe sharp"
+        },
+        {
+          "id": "dev215_turn2",
+          "user": "How many US Singers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS us_singers FROM singer WHERE trim(Country) = 'United States'",
+      "references": [
+        "select count ( * )  from singer where country  =  \"United States\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "us_singers"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

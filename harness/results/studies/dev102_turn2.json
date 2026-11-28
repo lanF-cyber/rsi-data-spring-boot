@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV102_TURN2",
+  "ticket": "e4092ccbde89405e92f2df5f56426304",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "48e8eeec290610d19db3bea4c4e0a206748d2612ace96c4f6b341bd03020a77d",
+  "case": "dev102_turn2",
+  "database": "orchestra",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS orchestras_with_no_performances FROM orchestra AS o WHERE NOT EXISTS (SELECT 1 FROM performance AS p WHERE p.Orchestra_ID = o.Orchestra_ID)",
+      "questions": [
+        {
+          "id": "dev102_turn1",
+          "user": "How many orchestras are there?"
+        },
+        {
+          "id": "dev102_turn2",
+          "user": "How many of them are there have no performance?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "orchestras_with_no_performances"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS orchestra_count FROM orchestra o WHERE NOT EXISTS (SELECT 1 FROM performance p WHERE p.Orchestra_ID = o.Orchestra_ID)",
+      "questions": [
+        {
+          "id": "dev102_turn1",
+          "user": "How many orchestras are there?"
+        },
+        {
+          "id": "dev102_turn2",
+          "user": "How many of them are there have no performance?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "orchestra_count"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

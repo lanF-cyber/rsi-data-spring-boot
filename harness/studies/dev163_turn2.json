@@ -1,0 +1,128 @@
+{
+  "id": "dev163_turn2",
+  "database": "cre_Doc_Template_Mgt",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev163_turn1",
+          "user": "what are all of the template ids?"
+        },
+        {
+          "id": "dev163_turn2",
+          "user": "which of those is not used in a document"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Template_ID FROM Templates t WHERE NOT EXISTS (SELECT 1 FROM Documents d WHERE d.Template_ID = t.Template_ID)",
+      "references": [
+        "SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Template_ID"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            0
+          ],
+          [
+            9
+          ],
+          [
+            15
+          ]
+        ],
+        "table_sha256": "85d702c2bd7de0eb493ffba6e2d824bd4ce54960e685363d75254b40bc8eefe5",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              0
+            ],
+            [
+              9
+            ],
+            [
+              15
+            ]
+          ],
+          "table_sha256": "85d702c2bd7de0eb493ffba6e2d824bd4ce54960e685363d75254b40bc8eefe5"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev163_turn1",
+          "user": "what are all of the template ids?"
+        },
+        {
+          "id": "dev163_turn2",
+          "user": "which of those is not used in a document"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Template_ID FROM Templates t WHERE NOT EXISTS (SELECT 1 FROM Documents d WHERE d.Template_ID = t.Template_ID) ORDER BY t.Template_ID",
+      "references": [
+        "SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Template_ID"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            0
+          ],
+          [
+            9
+          ],
+          [
+            15
+          ]
+        ],
+        "table_sha256": "85d702c2bd7de0eb493ffba6e2d824bd4ce54960e685363d75254b40bc8eefe5",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              0
+            ],
+            [
+              9
+            ],
+            [
+              15
+            ]
+          ],
+          "table_sha256": "85d702c2bd7de0eb493ffba6e2d824bd4ce54960e685363d75254b40bc8eefe5"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -1,0 +1,105 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV22_TURN2",
+  "ticket": "79bbc75d284f46d4ad829214333ebae6",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0540b3450e7a5c86a08c0eaa7a606d534ee1aa5406e7ec9379761cb68e076de3",
+  "case": "dev22_turn2",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev22-1 · v3",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT c.course_id,c.course_name,COUNT(*) AS n FROM Courses c JOIN Student_Enrolment_Courses e ON e.course_id=c.course_id GROUP BY c.course_id,c.course_name) SELECT course_name FROM counts WHERE n=(SELECT MIN(n) FROM counts) ORDER BY course_name",
+      "questions": [
+        {
+          "id": "dev22_turn1",
+          "user": "How many courses in this table?",
+          "follow": "Count distinct course IDs."
+        },
+        {
+          "id": "dev22_turn2",
+          "user": "Among courses with at least one enrollment record, which course names have the fewest enrollments? Include ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "course_name"
+      ],
+      "first_rows": [
+        [
+          "ai"
+        ],
+        [
+          "db"
+        ],
+        [
+          "en"
+        ]
+      ],
+      "table_sha256": "c6454eed2cec57aa656428035a30b16e9a8240824a2ab12be3f19d673ec088bd",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev22-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH n AS (SELECT c.course_id,c.course_name,COUNT(*) AS enrollments FROM Courses c JOIN Student_Enrolment_Courses e ON e.course_id=c.course_id GROUP BY c.course_id,c.course_name) SELECT course_name FROM n WHERE enrollments=(SELECT MIN(enrollments) FROM n) ORDER BY course_name",
+      "questions": [
+        {
+          "id": "dev22_turn1",
+          "user": "How many courses in this table?",
+          "follow": "Count distinct course IDs."
+        },
+        {
+          "id": "dev22_turn2",
+          "user": "Among courses with at least one enrollment record, which course names have the fewest enrollments? Include ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "course_name"
+      ],
+      "first_rows": [
+        [
+          "ai"
+        ],
+        [
+          "db"
+        ],
+        [
+          "en"
+        ]
+      ],
+      "table_sha256": "c6454eed2cec57aa656428035a30b16e9a8240824a2ab12be3f19d673ec088bd",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 10,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

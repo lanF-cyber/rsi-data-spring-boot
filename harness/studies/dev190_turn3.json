@@ -1,0 +1,168 @@
+{
+  "id": "dev190_turn3",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev190_turn1",
+          "user": "Hi there!  Can you show me a list of all of the battle ids and the corresponding battle names?"
+        },
+        {
+          "id": "dev190_turn2",
+          "user": "Great!  Can you filter this list to show just the battle IDs and battle names of the battles that had more than 10 deaths associated with them?"
+        },
+        {
+          "id": "dev190_turn3",
+          "user": "Wonderful!  Can you update this list to include the date of each of these three battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT id AS battle_id, name AS battle_name, date AS battle_date FROM battle WHERE id IN (5, 6, 8) ORDER BY id",
+      "references": [
+        "SELECT T1.id ,  T1.name ,T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle JOIN death AS T3 ON T2.id   =   T3.caused_by_ship_id GROUP BY T1.id HAVING sum ( T3.killed )   >  10"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "battle_id",
+          "battle_name",
+          "battle_date"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            5,
+            "Battle of Messinopolis",
+            "4 September 1207"
+          ],
+          [
+            6,
+            "Battle of Boruy",
+            "June 1205"
+          ],
+          [
+            8,
+            "Siege of Constantinople",
+            "1235"
+          ]
+        ],
+        "table_sha256": "9cc68fc254f635c805a47fa76d6c052e934f9629587341352d019741ff5f4331",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "id",
+            "name",
+            "date"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              5,
+              "Battle of Messinopolis",
+              "4 September 1207"
+            ],
+            [
+              6,
+              "Battle of Boruy",
+              "June 1205"
+            ],
+            [
+              8,
+              "Siege of Constantinople",
+              "1235"
+            ]
+          ],
+          "table_sha256": "9cc68fc254f635c805a47fa76d6c052e934f9629587341352d019741ff5f4331"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev190_turn1",
+          "user": "Hi there!  Can you show me a list of all of the battle ids and the corresponding battle names?"
+        },
+        {
+          "id": "dev190_turn2",
+          "user": "Great!  Can you filter this list to show just the battle IDs and battle names of the battles that had more than 10 deaths associated with them?"
+        },
+        {
+          "id": "dev190_turn3",
+          "user": "Wonderful!  Can you update this list to include the date of each of these three battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT id AS battle_id, name AS battle_name, date FROM battle WHERE id IN (5,6,8) ORDER BY id",
+      "references": [
+        "SELECT T1.id ,  T1.name ,T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle JOIN death AS T3 ON T2.id   =   T3.caused_by_ship_id GROUP BY T1.id HAVING sum ( T3.killed )   >  10"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "battle_id",
+          "battle_name",
+          "date"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            5,
+            "Battle of Messinopolis",
+            "4 September 1207"
+          ],
+          [
+            6,
+            "Battle of Boruy",
+            "June 1205"
+          ],
+          [
+            8,
+            "Siege of Constantinople",
+            "1235"
+          ]
+        ],
+        "table_sha256": "9cc68fc254f635c805a47fa76d6c052e934f9629587341352d019741ff5f4331",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "id",
+            "name",
+            "date"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              5,
+              "Battle of Messinopolis",
+              "4 September 1207"
+            ],
+            [
+              6,
+              "Battle of Boruy",
+              "June 1205"
+            ],
+            [
+              8,
+              "Siege of Constantinople",
+              "1235"
+            ]
+          ],
+          "table_sha256": "9cc68fc254f635c805a47fa76d6c052e934f9629587341352d019741ff5f4331"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

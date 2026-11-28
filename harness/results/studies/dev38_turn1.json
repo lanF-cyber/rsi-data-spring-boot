@@ -1,0 +1,143 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV38_TURN1",
+  "ticket": "ab5627de8ee5493cacfc54fe1429632f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "5d21f3e74ce9f09f75976a6edbb7fef38205a871445dbb99df1210ae636d970b",
+  "case": "dev38_turn1",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 8716eec9d80c5c10bd59110ee6fc7175",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports d ON d.AirportCode=f.DestAirport WHERE a.Airline='United Airlines' AND d.City='Aberdeen'",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 082dcc56f85952069aad08b1d1547d92",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE TRIM(a.Airline)='United Airlines' AND TRIM(p.City)='Aberdeen'",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON p.AirportCode=f.DestAirport WHERE a.Airline='United Airlines' COLLATE NOCASE AND p.City='Aberdeen' COLLATE NOCASE",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airlines a WHERE a.uid=f.Airline AND a.Airline='United Airlines') AND EXISTS (SELECT 1 FROM airports p WHERE TRIM(p.AirportCode)=TRIM(f.DestAirport) AND p.City='Aberdeen ')",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 4,
+  "set_match": false,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

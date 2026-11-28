@@ -1,0 +1,130 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_TEACHERS_COUNT",
+  "ticket": "2f174d7b79074a7d9f6cc8d2dc6f89da",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "4400db51da8a0a3f49554eca89457ad9350c2fcdb1763fd415fc183ac5c74ac8",
+  "action": "add_column",
+  "method": "count",
+  "database": "course_teach",
+  "previous_rows": 7,
+  "columns": [
+    "teacher_name",
+    "number_of_courses"
+  ],
+  "rows": 7,
+  "first_rows": [
+    [
+      "Joseph Huts",
+      0
+    ],
+    [
+      "Gustaaf Deloor",
+      1
+    ],
+    [
+      "Vicente Carretero",
+      1
+    ],
+    [
+      "John Deloor",
+      0
+    ],
+    [
+      "Kearsley Brown",
+      1
+    ],
+    [
+      "Anne Walker",
+      2
+    ],
+    [
+      "Lucy Wong",
+      1
+    ]
+  ],
+  "table_sha256": "baa65142bd11526f44a68868435152ef5fa5a4029616cb57d344913ff6e8f621",
+  "set_match": true,
+  "clarification": "",
+  "evidence": {
+    "turn": 2,
+    "quote": "number of different courses"
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "grain": "One row per teacher",
+  "keys_unchanged": true,
+  "rows_without_source": 2,
+  "sql": "SELECT DISTINCT Teacher_ID AS teacher_id, Course_ID AS metric_value, Course_ID AS source_id, NULL AS observed_at FROM course_arrange",
+  "case": "teachers-count",
+  "steps": [
+    {
+      "case": "teachers-count",
+      "action": "add_column",
+      "rows": 7,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "a2f174098f0b491483b23e868eca6151",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "action": "add_column",
+    "method": "count",
+    "columns": [
+      "teacher_name",
+      "Number of distinct assigned courses"
+    ],
+    "rows": 7,
+    "first_rows": [
+      [
+        "Joseph Huts",
+        0
+      ],
+      [
+        "Gustaaf Deloor",
+        1
+      ],
+      [
+        "Vicente Carretero",
+        1
+      ],
+      [
+        "John Deloor",
+        0
+      ],
+      [
+        "Kearsley Brown",
+        1
+      ],
+      [
+        "Anne Walker",
+        2
+      ],
+      [
+        "Lucy Wong",
+        1
+      ]
+    ],
+    "table_sha256": "baa65142bd11526f44a68868435152ef5fa5a4029616cb57d344913ff6e8f621",
+    "steps": [
+      {
+        "case": "teachers-count",
+        "action": "add_column",
+        "rows": 7,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

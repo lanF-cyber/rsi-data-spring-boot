@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV286_TURN3",
+  "ticket": "1f817441d8984a5797efdae0d6f0eb88",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "7ffffdfacb3933848e5df15365e3392e86da13efe2d771715d49f15cdaabf9cb",
+  "case": "dev286_turn3",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName, co.CountryName FROM car_makers m JOIN countries co ON m.Country = co.CountryId JOIN continents c ON co.Continent = c.ContId WHERE c.Continent = 'europe' ORDER BY m.FullName",
+      "questions": [
+        {
+          "id": "dev286_turn1",
+          "user": "Can you list how many car makers are on each continent please?"
+        },
+        {
+          "id": "dev286_turn2",
+          "user": "Can you list the full name and country of every car maker from asia?"
+        },
+        {
+          "id": "dev286_turn3",
+          "user": "What about from Europe?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        11
+      ],
+      "rows": 11,
+      "columns": [
+        "FullName",
+        "CountryName"
+      ],
+      "first_rows": [
+        [
+          "BMW",
+          "germany"
+        ],
+        [
+          "Citroen",
+          "france"
+        ],
+        [
+          "Daimler Benz",
+          "germany"
+        ]
+      ],
+      "table_sha256": "8bed51a03c24157b6fb7c423c3655fc5945c48acc68026c3fe45ca0a7b5d16ed",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName, co.CountryName FROM car_makers AS m JOIN countries AS co ON CAST(m.Country AS INTEGER) = co.CountryId JOIN continents AS c ON co.Continent = c.ContId WHERE c.Continent = 'europe' ORDER BY m.FullName, m.Id",
+      "questions": [
+        {
+          "id": "dev286_turn1",
+          "user": "Can you list how many car makers are on each continent please?"
+        },
+        {
+          "id": "dev286_turn2",
+          "user": "Can you list the full name and country of every car maker from asia?"
+        },
+        {
+          "id": "dev286_turn3",
+          "user": "What about from Europe?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        11
+      ],
+      "rows": 11,
+      "columns": [
+        "FullName",
+        "CountryName"
+      ],
+      "first_rows": [
+        [
+          "BMW",
+          "germany"
+        ],
+        [
+          "Citroen",
+          "france"
+        ],
+        [
+          "Daimler Benz",
+          "germany"
+        ]
+      ],
+      "table_sha256": "8bed51a03c24157b6fb7c423c3655fc5945c48acc68026c3fe45ca0a7b5d16ed",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 22,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,112 @@
+{
+  "id": "dev87_turn2",
+  "database": "pets_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev87_turn1",
+          "user": "How many students have more than one pet?"
+        },
+        {
+          "id": "dev87_turn2",
+          "user": "What are their names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Fname, LName FROM Student WHERE StuID IN (SELECT StuID FROM Has_Pet GROUP BY StuID HAVING COUNT(DISTINCT PetID) > 1)",
+      "references": [
+        "SELECT T1.lname, T1.fname  FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid GROUP BY T1.stuid HAVING count ( * )   >  1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Fname",
+          "LName"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Tracy",
+            "Kim"
+          ]
+        ],
+        "table_sha256": "09ad5bc8bc97c63034f25a7bcfc3b9b28cc645f0a11646201afd6907b7d490f7",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "LName",
+            "Fname"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Kim",
+              "Tracy"
+            ]
+          ],
+          "table_sha256": "cf57e77bdd61cb90db0204b60a67414ea3acb5c8babfcf338d4e716390bd5ab6"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev87_turn1",
+          "user": "How many students have more than one pet?"
+        },
+        {
+          "id": "dev87_turn2",
+          "user": "What are their names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.Fname, s.LName FROM Student s JOIN Has_Pet h ON h.StuID = s.StuID JOIN Pets p ON p.PetID = h.PetID GROUP BY s.StuID HAVING COUNT(DISTINCT p.PetID) > 1",
+      "references": [
+        "SELECT T1.lname, T1.fname  FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid GROUP BY T1.stuid HAVING count ( * )   >  1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Fname",
+          "LName"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Tracy",
+            "Kim"
+          ]
+        ],
+        "table_sha256": "09ad5bc8bc97c63034f25a7bcfc3b9b28cc645f0a11646201afd6907b7d490f7",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "LName",
+            "Fname"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Kim",
+              "Tracy"
+            ]
+          ],
+          "table_sha256": "cf57e77bdd61cb90db0204b60a67414ea3acb5c8babfcf338d4e716390bd5ab6"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

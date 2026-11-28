@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE6",
   "name": "FLOW_CASE6",
   "type": "flow",
-  "title": "航司编号与目的地",
+  "title": "统计飞往 ASY 的指定航司",
   "description": "dev137_turn3 · flight_2",
   "params": [
     {

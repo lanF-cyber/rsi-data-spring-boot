@@ -1,0 +1,281 @@
+{
+  "id": "dev122_turn2",
+  "database": "cre_Doc_Template_Mgt",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev122-1 · v3",
+      "questions": [
+        {
+          "id": "dev122_turn1",
+          "user": "List all template IDs and the document ID of each associated document. Keep unused templates, with a blank document ID."
+        },
+        {
+          "id": "dev122_turn2",
+          "user": "Keep that full template list and show the associated document ID beside each template ID, including blank IDs for unused templates."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Template_ID, COALESCE(d.Document_ID, '') AS Document_ID FROM Templates t LEFT JOIN Documents d ON t.Template_ID = d.Template_ID ORDER BY t.Template_ID, d.Document_ID",
+      "references": [
+        "SELECT t.Template_ID, d.Document_ID\nFROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Template_ID",
+          "Document_ID"
+        ],
+        "rows": 23,
+        "first_rows": [
+          [
+            0,
+            ""
+          ],
+          [
+            1,
+            33930
+          ],
+          [
+            4,
+            801801
+          ]
+        ],
+        "table_sha256": "f876666ae1953ce10fbfe3b4e547be22f5560cd7636211cc7f24f8cf797e7df0",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID",
+            "Document_ID"
+          ],
+          "rows": 23,
+          "first_rows": [
+            [
+              0,
+              null
+            ],
+            [
+              1,
+              33930
+            ],
+            [
+              4,
+              801801
+            ]
+          ],
+          "table_sha256": "b9d44750f66dfd760ea8d04074f982f2067748ef5fbf33042beeffa60477210f"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev122-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev122_turn1",
+          "user": "List all template IDs and the document ID of each associated document. Keep unused templates, with a blank document ID."
+        },
+        {
+          "id": "dev122_turn2",
+          "user": "Keep that full template list and show the associated document ID beside each template ID, including blank IDs for unused templates."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Template_ID, d.Document_ID FROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID ORDER BY t.Template_ID, d.Document_ID",
+      "references": [
+        "SELECT t.Template_ID, d.Document_ID\nFROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID"
+      ],
+      "historical_match": true,
+      "note": "Unused templates have a blank (NULL) document ID.",
+      "verified": {
+        "columns": [
+          "Template_ID",
+          "Document_ID"
+        ],
+        "rows": 23,
+        "first_rows": [
+          [
+            0,
+            null
+          ],
+          [
+            1,
+            33930
+          ],
+          [
+            4,
+            801801
+          ]
+        ],
+        "table_sha256": "b9d44750f66dfd760ea8d04074f982f2067748ef5fbf33042beeffa60477210f",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID",
+            "Document_ID"
+          ],
+          "rows": 23,
+          "first_rows": [
+            [
+              0,
+              null
+            ],
+            [
+              1,
+              33930
+            ],
+            [
+              4,
+              801801
+            ]
+          ],
+          "table_sha256": "b9d44750f66dfd760ea8d04074f982f2067748ef5fbf33042beeffa60477210f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev122-1 · v3",
+      "questions": [
+        {
+          "id": "dev122_turn1",
+          "user": "List all template IDs and the document ID of each associated document. Keep unused templates, with a blank document ID."
+        },
+        {
+          "id": "dev122_turn2",
+          "user": "Keep that full template list and show the associated document ID beside each template ID, including blank IDs for unused templates."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Template_ID, COALESCE(d.Document_ID, '') AS Document_ID FROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID ORDER BY t.Template_ID, d.Document_ID",
+      "references": [
+        "SELECT t.Template_ID, d.Document_ID\nFROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Template_ID",
+          "Document_ID"
+        ],
+        "rows": 23,
+        "first_rows": [
+          [
+            0,
+            ""
+          ],
+          [
+            1,
+            33930
+          ],
+          [
+            4,
+            801801
+          ]
+        ],
+        "table_sha256": "f876666ae1953ce10fbfe3b4e547be22f5560cd7636211cc7f24f8cf797e7df0",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID",
+            "Document_ID"
+          ],
+          "rows": 23,
+          "first_rows": [
+            [
+              0,
+              null
+            ],
+            [
+              1,
+              33930
+            ],
+            [
+              4,
+              801801
+            ]
+          ],
+          "table_sha256": "b9d44750f66dfd760ea8d04074f982f2067748ef5fbf33042beeffa60477210f"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev122-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev122_turn1",
+          "user": "List all template IDs and the document ID of each associated document. Keep unused templates, with a blank document ID."
+        },
+        {
+          "id": "dev122_turn2",
+          "user": "Keep that full template list and show the associated document ID beside each template ID, including blank IDs for unused templates."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Template_ID, COALESCE(d.Document_ID, '') AS Document_ID FROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID ORDER BY t.Template_ID, d.Document_ID",
+      "references": [
+        "SELECT t.Template_ID, d.Document_ID\nFROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Template_ID",
+          "Document_ID"
+        ],
+        "rows": 23,
+        "first_rows": [
+          [
+            0,
+            ""
+          ],
+          [
+            1,
+            33930
+          ],
+          [
+            4,
+            801801
+          ]
+        ],
+        "table_sha256": "f876666ae1953ce10fbfe3b4e547be22f5560cd7636211cc7f24f8cf797e7df0",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID",
+            "Document_ID"
+          ],
+          "rows": 23,
+          "first_rows": [
+            [
+              0,
+              null
+            ],
+            [
+              1,
+              33930
+            ],
+            [
+              4,
+              801801
+            ]
+          ],
+          "table_sha256": "b9d44750f66dfd760ea8d04074f982f2067748ef5fbf33042beeffa60477210f"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

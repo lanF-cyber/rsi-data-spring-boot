@@ -1,0 +1,247 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV106_TURN3",
+  "ticket": "1b8dbc7868d24025aca3bf8b8aaa4a4a",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "79b6d3a6520aaa435afb25423f65644b3ceceb44883917477fd9a0ff5a9df70f",
+  "case": "dev106_turn3",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · ee66af08814252a29fa3a57a87c0efaf",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, SUM(Population) AS TotalPopulation FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        17
+      ],
+      "rows": 17,
+      "columns": [
+        "GovernmentForm",
+        "TotalPopulation"
+      ],
+      "first_rows": [
+        [
+          "Commonwealth of the US",
+          3947000
+        ],
+        [
+          "Constitutional Monarchy (Emirate)",
+          1972000
+        ],
+        [
+          "Constitutional Monarchy, Federation",
+          82516000
+        ]
+      ],
+      "table_sha256": "c12731de070433db26ee8893972db27b6b0110c640293bdc55577632133c9f81",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 5dbdec85085b5a3c8722a65866d7762f",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, SUM(Population) AS TotalPopulation FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        17
+      ],
+      "rows": 17,
+      "columns": [
+        "GovernmentForm",
+        "TotalPopulation"
+      ],
+      "first_rows": [
+        [
+          "Commonwealth of the US",
+          3947000
+        ],
+        [
+          "Constitutional Monarchy (Emirate)",
+          1972000
+        ],
+        [
+          "Constitutional Monarchy, Federation",
+          82516000
+        ]
+      ],
+      "table_sha256": "c12731de070433db26ee8893972db27b6b0110c640293bdc55577632133c9f81",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, SUM(Population) AS TotalPopulation FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "note": "Population is summed across all countries and territories in each qualifying government form.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        17
+      ],
+      "rows": 17,
+      "columns": [
+        "GovernmentForm",
+        "TotalPopulation"
+      ],
+      "first_rows": [
+        [
+          "Commonwealth of the US",
+          3947000
+        ],
+        [
+          "Constitutional Monarchy (Emirate)",
+          1972000
+        ],
+        [
+          "Constitutional Monarchy, Federation",
+          82516000
+        ]
+      ],
+      "table_sha256": "c12731de070433db26ee8893972db27b6b0110c640293bdc55577632133c9f81",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, SUM(Population) AS TotalPopulation FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "note": "Total population of all countries and territories in each qualifying government form.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        17
+      ],
+      "rows": 17,
+      "columns": [
+        "GovernmentForm",
+        "TotalPopulation"
+      ],
+      "first_rows": [
+        [
+          "Commonwealth of the US",
+          3947000
+        ],
+        [
+          "Constitutional Monarchy (Emirate)",
+          1972000
+        ],
+        [
+          "Constitutional Monarchy, Federation",
+          82516000
+        ]
+      ],
+      "table_sha256": "c12731de070433db26ee8893972db27b6b0110c640293bdc55577632133c9f81",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "ask_user",
+      "sql": "",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "note": "Do you want the total population for each of those government forms, or the population of each country under those forms?",
+      "prior_answer": null,
+      "analysis": "历史动作为 ask_user，没有提交查询表。",
+      "reference_rows": [
+        17
+      ],
+      "rows": 0,
+      "columns": [],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 4,
+  "graded": 5,
+  "set_match": false,
+  "rows": 68,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

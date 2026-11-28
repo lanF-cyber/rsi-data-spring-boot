@@ -1,0 +1,120 @@
+{
+  "id": "dev231_turn4",
+  "database": "poker_player",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev231_turn1",
+          "user": "Can you list all the names of the poker players ordered by the final tables in ascending order please?"
+        },
+        {
+          "id": "dev231_turn2",
+          "user": "What are the nationalities of the poker players ordered by the final tables in ascending order?"
+        },
+        {
+          "id": "dev231_turn3",
+          "user": "What is the name of the poker player with the highest earnings?"
+        },
+        {
+          "id": "dev231_turn4",
+          "user": "What about the poker player with the lowest earnings?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT p.Name FROM poker_player AS pp JOIN people AS p ON p.People_ID = pp.People_ID WHERE pp.Earnings = (SELECT MIN(Earnings) FROM poker_player)",
+      "references": [
+        "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Earnings limit 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Yevgeni Sivozhelez"
+          ]
+        ],
+        "table_sha256": "0e15572b2d5c6b7ee83ece2aa9fc26d9314714a52592966716e031ac62f7de19",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Yevgeni Sivozhelez"
+            ]
+          ],
+          "table_sha256": "0e15572b2d5c6b7ee83ece2aa9fc26d9314714a52592966716e031ac62f7de19"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev231_turn1",
+          "user": "Can you list all the names of the poker players ordered by the final tables in ascending order please?"
+        },
+        {
+          "id": "dev231_turn2",
+          "user": "What are the nationalities of the poker players ordered by the final tables in ascending order?"
+        },
+        {
+          "id": "dev231_turn3",
+          "user": "What is the name of the poker player with the highest earnings?"
+        },
+        {
+          "id": "dev231_turn4",
+          "user": "What about the poker player with the lowest earnings?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT p.Name FROM poker_player pp JOIN people p ON p.People_ID = pp.People_ID WHERE pp.Earnings = (SELECT MIN(Earnings) FROM poker_player)",
+      "references": [
+        "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Earnings limit 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Yevgeni Sivozhelez"
+          ]
+        ],
+        "table_sha256": "0e15572b2d5c6b7ee83ece2aa9fc26d9314714a52592966716e031ac62f7de19",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Yevgeni Sivozhelez"
+            ]
+          ],
+          "table_sha256": "0e15572b2d5c6b7ee83ece2aa9fc26d9314714a52592966716e031ac62f7de19"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

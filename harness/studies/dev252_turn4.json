@@ -1,0 +1,144 @@
+{
+  "id": "dev252_turn4",
+  "database": "wta_1",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · v3",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        },
+        {
+          "id": "dev252_turn4",
+          "user": "Could you just show their last names, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(last_name) AS last_name FROM players WHERE hand = 'L' ORDER BY last_name, player_id",
+      "references": [
+        "SELECT T1.last_name FROM players AS T1 where t1.hand  =  \"L\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "last_name"
+        ],
+        "rows": 487,
+        "first_rows": [
+          [
+            "Ababii"
+          ],
+          [
+            "Abaeva"
+          ],
+          [
+            "Able"
+          ]
+        ],
+        "table_sha256": "8bb37bb6fb5e9638832bca2737c14050ac58372bc31ca1f571b15c3c141bc2df",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "last_name"
+          ],
+          "rows": 487,
+          "first_rows": [
+            [
+              "Labat"
+            ],
+            [
+              "Serna"
+            ],
+            [
+              "Grahame"
+            ]
+          ],
+          "table_sha256": "4f28834d69b547495d1dafbff7a0c98a7e52f0965235658b23d5a389a9299b46"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        },
+        {
+          "id": "dev252_turn4",
+          "user": "Could you just show their last names, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT last_name FROM players WHERE TRIM(hand) = 'L' ORDER BY first_name, last_name, player_id",
+      "references": [
+        "SELECT T1.last_name FROM players AS T1 where t1.hand  =  \"L\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "last_name"
+        ],
+        "rows": 487,
+        "first_rows": [
+          [
+            "Chouhan"
+          ],
+          [
+            "Eskenazi"
+          ],
+          [
+            "Chen"
+          ]
+        ],
+        "table_sha256": "57c3296095189aca93f7360187074b0dfe1d0a943a3f5dd7f92ec56b1cd9d49a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "last_name"
+          ],
+          "rows": 487,
+          "first_rows": [
+            [
+              "Labat"
+            ],
+            [
+              "Serna"
+            ],
+            [
+              "Grahame"
+            ]
+          ],
+          "table_sha256": "4f28834d69b547495d1dafbff7a0c98a7e52f0965235658b23d5a389a9299b46"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

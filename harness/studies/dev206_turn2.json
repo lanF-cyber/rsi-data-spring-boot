@@ -1,0 +1,104 @@
+{
+  "id": "dev206_turn2",
+  "database": "wta_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        },
+        {
+          "id": "dev206_turn2",
+          "user": "What about the oldest?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MIN(birth_date) FROM players)",
+      "references": [
+        "SELECT player_id FROM players ORDER BY birth_date LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "player_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            216626
+          ]
+        ],
+        "table_sha256": "506a0fd090344a0ed3a77d8ad58a5eb2abca75965d4434506f37732866c4a440",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "player_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              216626
+            ]
+          ],
+          "table_sha256": "506a0fd090344a0ed3a77d8ad58a5eb2abca75965d4434506f37732866c4a440"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        },
+        {
+          "id": "dev206_turn2",
+          "user": "What about the oldest?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MIN(birth_date) FROM players WHERE typeof(birth_date) = 'integer') ORDER BY player_id",
+      "references": [
+        "SELECT player_id FROM players ORDER BY birth_date LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "player_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            216626
+          ]
+        ],
+        "table_sha256": "506a0fd090344a0ed3a77d8ad58a5eb2abca75965d4434506f37732866c4a440",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "player_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              216626
+            ]
+          ],
+          "table_sha256": "506a0fd090344a0ed3a77d8ad58a5eb2abca75965d4434506f37732866c4a440"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -2,7 +2,7 @@
   "case": 3,
   "question_id": "dev92_turn3",
   "database": "flight_2",
-  "title": "续问改查抵达 ASY",
+  "title": "统计抵达 ASY 的航班",
   "questions": [
     {
       "id": "dev92_turn1",
@@ -17,7 +17,7 @@
       "user": "How many will arrive in ASY?"
     }
   ],
-  "reason": "本轮改查到 ASY 的航班。旧查询用 ASY 精确比较，得到 0。按原库存值处理两端空格后，得到 19 班。",
+  "reason": "继上一问统计始发机场后，本轮改为统计抵达 ASY 的航班。目的地字段包含带空格的机场代码，直接比较 ASY 会漏计。修正查询在目的地列去除首尾空格。",
   "before": {
     "ticket": "dd58d28f4401596a922bc6d06e147875",
     "sql": "SELECT COUNT(*) AS arriving_flight_count FROM flights WHERE DestAirport = 'ASY'",
@@ -45,7 +45,7 @@
   "flow": "@training.cosql/FLOW_CASE3",
   "replay": {
     "mode": "replay",
-    "ticket": "1e5885c8374341fea74ad696154cdc9b",
+    "ticket": "709ab28ee69a4bd582bb9a975949bb4c",
     "receipt_checked": true,
     "model": null,
     "model_calls": 0,
@@ -69,13 +69,13 @@
   },
   "live": {
     "mode": "live",
-    "ticket": "644e1bd2a59e4960b3971cb3b0c68314",
+    "ticket": "64796390c3bb4be48b1d5b247535eb92",
     "receipt_checked": true,
     "model": "gpt-6.2-sol",
     "model_calls": 3,
-    "sql": "SELECT COUNT(*) AS flight_count FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+    "sql": "SELECT COUNT(*) AS arrivals FROM flights WHERE TRIM(DestAirport) = 'ASY'",
     "columns": [
-      "flight_count"
+      "arrivals"
     ],
     "rows": [
       [
@@ -90,5 +90,6 @@
       "requested": "How many"
     },
     "output_span": ""
-  }
+  },
+  "result_summary": "抵达 ASY 的航班数由 0 班变为 19 班。"
 }

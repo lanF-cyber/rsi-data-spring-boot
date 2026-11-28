@@ -1,0 +1,251 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV245_TURN3",
+  "ticket": "b50fb6d5afb948ba9d0eb90b47818eac",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "5073d064ab333e698cb969fa0074976c252a4fda662f4dbb8057f542804e4037",
+  "case": "dev245_turn3",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Level_of_membership) AS membership_level_count FROM visitor",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "membership_level_count"
+      ],
+      "first_rows": [
+        [
+          5
+        ]
+      ],
+      "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Level_of_membership) AS membership_level_count FROM visitor",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "membership_level_count"
+      ],
+      "first_rows": [
+        [
+          5
+        ]
+      ],
+      "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Level_of_membership) AS membership_level_count FROM visitor",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "membership_level_count"
+      ],
+      "first_rows": [
+        [
+          5
+        ]
+      ],
+      "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Level_of_membership) AS membership_level_count FROM visitor",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "membership_level_count"
+      ],
+      "first_rows": [
+        [
+          5
+        ]
+      ],
+      "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Level_of_membership) AS membership_level_count FROM visitor",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "membership_level_count"
+      ],
+      "first_rows": [
+        [
+          5
+        ]
+      ],
+      "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Level_of_membership) AS membership_level_count FROM visitor",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "membership_level_count"
+      ],
+      "first_rows": [
+        [
+          5
+        ]
+      ],
+      "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 6,
+  "graded": 6,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

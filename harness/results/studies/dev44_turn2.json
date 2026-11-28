@@ -1,0 +1,63 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV44_TURN2",
+  "ticket": "c30534f5f1d642ceac66913627be1655",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "2c66f1fc881ce63ff5d40564764f59835dcce6ae5806be140f33c07a475dcb2e",
+  "case": "dev44_turn2",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT Package_Option FROM TV_Channel WHERE Country IN (SELECT Country FROM TV_Channel GROUP BY Country HAVING COUNT(*) > 2) ORDER BY id",
+      "questions": [
+        {
+          "id": "dev44_turn1",
+          "user": "find id of the tv channels that are from countries with more than two tv channels"
+        },
+        {
+          "id": "dev44_turn2",
+          "user": "For all the channels in the previous result, list only the package option of each channel, one row per channel."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        12
+      ],
+      "rows": 12,
+      "columns": [
+        "Package_Option"
+      ],
+      "first_rows": [
+        [
+          "Sky Famiglia"
+        ],
+        [
+          "Sky Famiglia"
+        ],
+        [
+          "Sky Famiglia"
+        ]
+      ],
+      "table_sha256": "deea05e2b42e5c5fa3269fa7786653c3baa3b9e6813a3a78596d62ea4184292e",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

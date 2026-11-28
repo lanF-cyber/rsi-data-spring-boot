@@ -1,0 +1,76 @@
+{
+  "id": "dev24_turn2",
+  "database": "dog_kennels",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev24_turn1",
+          "user": "How many different treatments are there?"
+        },
+        {
+          "id": "dev24_turn2",
+          "user": "Show the complete record for the treatment with the highest recorded cost. Include all treatments tied at that cost."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT * FROM Treatments WHERE cost_of_treatment = (SELECT MAX(cost_of_treatment) FROM Treatments) ORDER BY treatment_id",
+      "references": [
+        "SELECT * FROM Treatments WHERE Cost_Of_Treatment = (SELECT MAX(Cost_Of_Treatment) FROM Treatments)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "treatment_id",
+          "dog_id",
+          "professional_id",
+          "treatment_type_code",
+          "date_of_treatment",
+          "cost_of_treatment"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            13,
+            7,
+            8,
+            "VAC",
+            "2018-02-26 09:08:53",
+            945
+          ]
+        ],
+        "table_sha256": "a617863c580e51a792e2076df6051b907f8de1295ca683bee84fd4b89c62eb13",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "treatment_id",
+            "dog_id",
+            "professional_id",
+            "treatment_type_code",
+            "date_of_treatment",
+            "cost_of_treatment"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              13,
+              7,
+              8,
+              "VAC",
+              "2018-02-26 09:08:53",
+              945
+            ]
+          ],
+          "table_sha256": "a617863c580e51a792e2076df6051b907f8de1295ca683bee84fd4b89c62eb13"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

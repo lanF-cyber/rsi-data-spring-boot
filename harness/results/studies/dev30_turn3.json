@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV30_TURN3",
+  "ticket": "d8de98bf312a41ffa2c8e0aed5286af3",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "8a87f8bf1ae2793fd3322a87adad5849c84020604411a0ed93076b618e104846",
+  "case": "dev30_turn3",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Title, Written_by FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+      "questions": [
+        {
+          "id": "dev30_turn1",
+          "user": "Which titles were directed by Ben Jones or Brandon Vietti?"
+        },
+        {
+          "id": "dev30_turn2",
+          "user": "What are their original air dates?"
+        },
+        {
+          "id": "dev30_turn3",
+          "user": "Who are the writers of these cartoons?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        8
+      ],
+      "rows": 8,
+      "columns": [
+        "Title",
+        "Written_by"
+      ],
+      "first_rows": [
+        [
+          "The Rise of the Blue Beetle!",
+          "Michael Jelenic"
+        ],
+        [
+          "Terror on Dinosaur Island!",
+          "Steven Melching"
+        ],
+        [
+          "Day of the Dark Knight!",
+          "J. M. DeMatteis"
+        ]
+      ],
+      "table_sha256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Title, Written_by FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+      "questions": [
+        {
+          "id": "dev30_turn1",
+          "user": "Which titles were directed by Ben Jones or Brandon Vietti?"
+        },
+        {
+          "id": "dev30_turn2",
+          "user": "What are their original air dates?"
+        },
+        {
+          "id": "dev30_turn3",
+          "user": "Who are the writers of these cartoons?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        8
+      ],
+      "rows": 8,
+      "columns": [
+        "Title",
+        "Written_by"
+      ],
+      "first_rows": [
+        [
+          "The Rise of the Blue Beetle!",
+          "Michael Jelenic"
+        ],
+        [
+          "Terror on Dinosaur Island!",
+          "Steven Melching"
+        ],
+        [
+          "Day of the Dark Knight!",
+          "J. M. DeMatteis"
+        ]
+      ],
+      "table_sha256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 16,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

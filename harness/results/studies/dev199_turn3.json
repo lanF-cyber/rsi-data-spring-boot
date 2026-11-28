@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV199_TURN3",
+  "ticket": "8b69ab202dcf4aa78b6b52a6730ba1d2",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "fa2e0401cb14d51a9a9f9e851027e9ca7d16565ca7df8e35e0753ce972dcad82",
+  "case": "dev199_turn3",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT transcript_date FROM Transcripts WHERE transcript_id IN (5,6,8,15) ORDER BY transcript_id",
+      "questions": [
+        {
+          "id": "dev199_turn1",
+          "user": "Show me the date and id of the transcript with at least 2 course results."
+        },
+        {
+          "id": "dev199_turn2",
+          "user": "Show me other details of those transcripts"
+        },
+        {
+          "id": "dev199_turn3",
+          "user": "Show me transcript dates of those transcripts"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "transcript_date"
+      ],
+      "first_rows": [
+        [
+          "2013-06-30 13:01:40"
+        ],
+        [
+          "2010-12-13 10:55:15"
+        ],
+        [
+          "1975-05-06 12:04:47"
+        ]
+      ],
+      "table_sha256": "875d5282968020bd1458d3089290cf0fa07f33b1e9d43a1b4af0275da3c90a52",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT transcript_date FROM Transcripts WHERE transcript_id IN (5, 6, 8, 15) ORDER BY transcript_id",
+      "questions": [
+        {
+          "id": "dev199_turn1",
+          "user": "Show me the date and id of the transcript with at least 2 course results."
+        },
+        {
+          "id": "dev199_turn2",
+          "user": "Show me other details of those transcripts"
+        },
+        {
+          "id": "dev199_turn3",
+          "user": "Show me transcript dates of those transcripts"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "transcript_date"
+      ],
+      "first_rows": [
+        [
+          "2013-06-30 13:01:40"
+        ],
+        [
+          "2010-12-13 10:55:15"
+        ],
+        [
+          "1975-05-06 12:04:47"
+        ]
+      ],
+      "table_sha256": "875d5282968020bd1458d3089290cf0fa07f33b1e9d43a1b4af0275da3c90a52",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV85_TURN4",
+  "ticket": "5ce5f947a77b4bb58b56097cc6c92d7c",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0431a5563a92ff8677dce48465b1fb1a0b8522f7d9bede8f36e998aff9a1d7e7",
+  "case": "dev85_turn4",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name, Age FROM visitor WHERE Level_of_membership = 8",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        },
+        {
+          "id": "dev85_turn4",
+          "user": "What is the age of membership level 8?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name",
+        "Age"
+      ],
+      "first_rows": [
+        [
+          "Gonzalo Higuaín",
+          35
+        ]
+      ],
+      "table_sha256": "70d07cfddaf386dcaa67307cf68d2a24fab0c1722eb112c37559d73cff38f7f7",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name, Age FROM visitor WHERE Level_of_membership = 8",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        },
+        {
+          "id": "dev85_turn4",
+          "user": "What is the age of membership level 8?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name",
+        "Age"
+      ],
+      "first_rows": [
+        [
+          "Gonzalo Higuaín",
+          35
+        ]
+      ],
+      "table_sha256": "70d07cfddaf386dcaa67307cf68d2a24fab0c1722eb112c37559d73cff38f7f7",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 2,
+  "set_match": false,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

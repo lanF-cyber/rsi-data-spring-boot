@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV32_TURN2",
+  "ticket": "7c58ef6621574722bae0919cfd48eca4",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "163a122a6be39de179c7620b3adf0108a42b7e1b220e64ec7c9029f13aa3cd18",
+  "case": "dev32_turn2",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT AVG(winner_age) AS average_winner_age FROM matches",
+      "questions": [
+        {
+          "id": "dev32_turn1",
+          "user": "What is the average age of the losers from all matches?"
+        },
+        {
+          "id": "dev32_turn2",
+          "user": "What about the average age of the winners from all matches?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "average_winner_age"
+      ],
+      "first_rows": [
+        [
+          27.062177773183812
+        ]
+      ],
+      "table_sha256": "18a4f669ffb7abb5538eef7a08c3153f5de5d50aff22b70e1674fd897ec597b2",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT AVG(NULLIF(winner_age, '')) AS average_winner_age FROM matches",
+      "questions": [
+        {
+          "id": "dev32_turn1",
+          "user": "What is the average age of the losers from all matches?"
+        },
+        {
+          "id": "dev32_turn2",
+          "user": "What about the average age of the winners from all matches?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "average_winner_age"
+      ],
+      "first_rows": [
+        [
+          27.062177773183812
+        ]
+      ],
+      "table_sha256": "18a4f669ffb7abb5538eef7a08c3153f5de5d50aff22b70e1674fd897ec597b2",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

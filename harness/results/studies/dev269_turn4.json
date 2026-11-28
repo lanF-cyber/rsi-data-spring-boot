@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV269_TURN4",
+  "ticket": "e6250c1381a147628b4d43c55ea5ec78",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "45972d20fa9ae24d3e78362ec44c7f2d97d784bf25f951ad697cb6ce84d7ec0d",
+  "case": "dev269_turn4",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent=t.ContId JOIN car_makers m ON m.Country=c.CountryId WHERE t.Continent='Europe' COLLATE NOCASE GROUP BY c.CountryId,c.CountryName HAVING COUNT(m.Id)>=3 ORDER BY c.CountryName",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "CountryName",
+        "ManufacturerCount"
+      ],
+      "first_rows": [
+        [
+          "france",
+          3
+        ],
+        [
+          "germany",
+          4
+        ]
+      ],
+      "table_sha256": "327eb1380ca50fcaca28ddce691b0663460a22d0089d8c486a25b1e17cd43fd0",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent = t.ContId JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE t.Continent = 'europe' GROUP BY c.CountryId, c.CountryName HAVING COUNT(m.Id) >= 3 ORDER BY c.CountryName",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "CountryName",
+        "ManufacturerCount"
+      ],
+      "first_rows": [
+        [
+          "france",
+          3
+        ],
+        [
+          "germany",
+          4
+        ]
+      ],
+      "table_sha256": "327eb1380ca50fcaca28ddce691b0663460a22d0089d8c486a25b1e17cd43fd0",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,68 @@
+{
+  "id": "dev268_turn5",
+  "database": "network_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev268_turn1",
+          "user": "Show the names of all of the high schoolers."
+        },
+        {
+          "id": "dev268_turn2",
+          "user": "From the directed Friend records, who does Kyle list as a friend? Return the listed names."
+        },
+        {
+          "id": "dev268_turn3",
+          "user": "What is Kyle's ID?"
+        },
+        {
+          "id": "dev268_turn4",
+          "user": "Who has the ID 1709?"
+        },
+        {
+          "id": "dev268_turn5",
+          "user": "For the Jordan that Kyle listed as a friend, who does Jordan list as friends other than Kyle? Return their names."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT h.name FROM Friend k JOIN Highschooler j ON j.ID=k.friend_id JOIN Friend f ON f.student_id=j.ID JOIN Highschooler h ON h.ID=f.friend_id WHERE k.student_id=1934 AND trim(j.name)='Jordan' AND h.ID<>1934",
+      "references": [
+        "WITH kyle AS (\n    SELECT ID FROM Highschooler WHERE Name = 'Kyle'\n), kyles_jordan AS (\n    SELECT j.ID\n    FROM Friend AS f JOIN Highschooler AS j ON j.ID = f.Friend_ID\n    WHERE f.Student_ID IN (SELECT ID FROM kyle) AND j.Name = 'Jordan'\n)\nSELECT h.Name\nFROM Friend AS f JOIN Highschooler AS h ON h.ID = f.Friend_ID\nWHERE f.Student_ID IN (SELECT ID FROM kyles_jordan) AND h.ID NOT IN (SELECT ID FROM kyle)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Logan"
+          ]
+        ],
+        "table_sha256": "ca72e7f5df56c9f9be35843908314aea3cc8153a777eb271ef2b54b15abf794e",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Logan"
+            ]
+          ],
+          "table_sha256": "ca72e7f5df56c9f9be35843908314aea3cc8153a777eb271ef2b54b15abf794e"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

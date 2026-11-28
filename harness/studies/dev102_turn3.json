@@ -1,0 +1,120 @@
+{
+  "id": "dev102_turn3",
+  "database": "orchestra",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev102_turn1",
+          "user": "How many orchestras are there?"
+        },
+        {
+          "id": "dev102_turn2",
+          "user": "How many of them are there have no performance?"
+        },
+        {
+          "id": "dev102_turn3",
+          "user": "Can you show me its id and its name please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT o.Orchestra_ID, o.Orchestra FROM orchestra AS o WHERE NOT EXISTS (SELECT 1 FROM performance AS p WHERE p.Orchestra_ID = o.Orchestra_ID)",
+      "references": [
+        "SELECT Orchestra_ID, Orchestra FROM orchestra WHERE Orchestra_ID NOT IN  ( SELECT Orchestra_ID FROM performance ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Orchestra_ID",
+          "Orchestra"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            12,
+            "San Francisco Symphony Orchestra"
+          ]
+        ],
+        "table_sha256": "e88e89f86d702910c476fa3b7595fb27f7ec194408c56e9f60f7a125b34ce3e4",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Orchestra_ID",
+            "Orchestra"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              12,
+              "San Francisco Symphony Orchestra"
+            ]
+          ],
+          "table_sha256": "e88e89f86d702910c476fa3b7595fb27f7ec194408c56e9f60f7a125b34ce3e4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev102_turn1",
+          "user": "How many orchestras are there?"
+        },
+        {
+          "id": "dev102_turn2",
+          "user": "How many of them are there have no performance?"
+        },
+        {
+          "id": "dev102_turn3",
+          "user": "Can you show me its id and its name please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT o.Orchestra_ID, o.Orchestra FROM orchestra o WHERE NOT EXISTS (SELECT 1 FROM performance p WHERE p.Orchestra_ID = o.Orchestra_ID)",
+      "references": [
+        "SELECT Orchestra_ID, Orchestra FROM orchestra WHERE Orchestra_ID NOT IN  ( SELECT Orchestra_ID FROM performance ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Orchestra_ID",
+          "Orchestra"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            12,
+            "San Francisco Symphony Orchestra"
+          ]
+        ],
+        "table_sha256": "e88e89f86d702910c476fa3b7595fb27f7ec194408c56e9f60f7a125b34ce3e4",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Orchestra_ID",
+            "Orchestra"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              12,
+              "San Francisco Symphony Orchestra"
+            ]
+          ],
+          "table_sha256": "e88e89f86d702910c476fa3b7595fb27f7ec194408c56e9f60f7a125b34ce3e4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

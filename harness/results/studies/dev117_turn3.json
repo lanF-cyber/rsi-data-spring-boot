@@ -1,0 +1,97 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV117_TURN3",
+  "ticket": "0a6022bee9ab467cbfb1ef8863913e17",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "f36a7cd8507a6d879ae598eecde18ac600b66980f957e27b275c18e1f53a0251",
+  "case": "dev117_turn3",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = 'APG' OR DestAirport = 'APG'",
+      "questions": [
+        {
+          "id": "dev117_turn1",
+          "user": "How many flights in this table?"
+        },
+        {
+          "id": "dev117_turn2",
+          "user": "Which city has least number of departing flights?"
+        },
+        {
+          "id": "dev117_turn3",
+          "user": "Find the flight number of APG?"
+        }
+      ],
+      "note": "No flights in the table depart from or arrive at APG.",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外",
+      "reference_rows": [],
+      "rows": 0,
+      "columns": [
+        "FlightNo"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = ' APG' ORDER BY FlightNo",
+      "questions": [
+        {
+          "id": "dev117_turn1",
+          "user": "How many flights in this table?"
+        },
+        {
+          "id": "dev117_turn2",
+          "user": "Which city has least number of departing flights?"
+        },
+        {
+          "id": "dev117_turn3",
+          "user": "Find the flight number of APG?"
+        }
+      ],
+      "note": "Flight numbers departing from APG.",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外",
+      "reference_rows": [],
+      "rows": 11,
+      "columns": [
+        "FlightNo"
+      ],
+      "first_rows": [
+        [
+          28
+        ],
+        [
+          29
+        ],
+        [
+          101
+        ]
+      ],
+      "table_sha256": "9c99fe93bce9abbd2af7aa797050c897825901030dd1b2868245c9d8319919ba",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 0,
+  "set_match": false,
+  "rows": 11,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

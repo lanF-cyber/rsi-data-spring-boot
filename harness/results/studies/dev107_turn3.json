@@ -1,0 +1,67 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV107_TURN3",
+  "ticket": "f46a36847abe4251a9f0c90920714c5b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "848d1d3454a1359ecc0472c1d4dcae5d2382068e40249fd360cdb0cc20e87d25",
+  "case": "dev107_turn3",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT c.Title FROM Cartoon c JOIN TV_Channel t ON c.Channel=t.id WHERE t.id IN ('700','704','707','728') AND trim(c.Directed_by)='Ben Jones'",
+      "questions": [
+        {
+          "id": "dev107_turn1",
+          "user": "Which TV channels do not play any cartoons by Ben Jones?  List the ids."
+        },
+        {
+          "id": "dev107_turn2",
+          "user": "And which channels play Ben Jones's cartoons?"
+        },
+        {
+          "id": "dev107_turn3",
+          "user": "What are the titles of the Ben Jones cartoons that those channels play?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Title"
+      ],
+      "first_rows": [
+        [
+          "The Rise of the Blue Beetle!"
+        ],
+        [
+          "Day of the Dark Knight!"
+        ],
+        [
+          "Dawn of the Dead Man!"
+        ]
+      ],
+      "table_sha256": "1d5566b7edd30e944d6fb6291f83748d5a4a93a21a13e24af6189cfb2986aa81",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

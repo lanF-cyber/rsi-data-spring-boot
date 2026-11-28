@@ -1,0 +1,175 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV137_TURN3",
+  "ticket": "7a19b3c8d616454bb357bd1567a0f698",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "1189d1e97dc70e5ac5b0390adaaa7cb1ccf37d916ac3e961b415cc884d9f9904",
+  "case": "dev137_turn3",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 4611001922cf59e394dc34a47e2bc0a3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Airline) AS airline_count FROM flights WHERE Airline = 1 AND DestAirport = 'ASY'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        },
+        {
+          "id": "dev137_turn2",
+          "user": "What is the airline ID of United Airlines?"
+        },
+        {
+          "id": "dev137_turn3",
+          "user": "How many airlines with airline id 1 go to the destination airport ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airline_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · a6b4f68267e45fb19b029839ae428016",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT a.uid) AS airline_count FROM airlines a JOIN flights f ON f.Airline=a.uid WHERE a.uid=1 AND TRIM(f.DestAirport)='ASY'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        },
+        {
+          "id": "dev137_turn2",
+          "user": "What is the airline ID of United Airlines?"
+        },
+        {
+          "id": "dev137_turn3",
+          "user": "How many airlines with airline id 1 go to the destination airport ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airline_count"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Airline) AS airline_count FROM flights WHERE Airline = 1 AND DestAirport = 'ASY'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        },
+        {
+          "id": "dev137_turn2",
+          "user": "What is the airline ID of United Airlines?"
+        },
+        {
+          "id": "dev137_turn3",
+          "user": "How many airlines with airline id 1 go to the destination airport ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airline_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT a.uid) AS airline_count FROM airlines a JOIN flights f ON f.Airline = a.uid WHERE a.uid = 1 AND f.DestAirport = ' ASY'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        },
+        {
+          "id": "dev137_turn2",
+          "user": "What is the airline ID of United Airlines?"
+        },
+        {
+          "id": "dev137_turn3",
+          "user": "How many airlines with airline id 1 go to the destination airport ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airline_count"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 4,
+  "set_match": false,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,61 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV249_TURN3",
+  "ticket": "5b8d5ffcd0194076a740c7b1e1cd21f4",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "bf546bbede775437a41505f8b8f818ee78398ac9cce790671c3c82f19e1480a8",
+  "case": "dev249_turn3",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Asia' ORDER BY Population DESC LIMIT 1",
+      "questions": [
+        {
+          "id": "dev249_turn1",
+          "user": "What African country has the largest population?"
+        },
+        {
+          "id": "dev249_turn2",
+          "user": "And what is the population of Nigeria?"
+        },
+        {
+          "id": "dev249_turn3",
+          "user": "What Asian country has the largest population?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "China"
+        ]
+      ],
+      "table_sha256": "604373f8ab2bb8367018edd1cb9a09c834d5c1d960df1ea3ce26fd4633a98e3d",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

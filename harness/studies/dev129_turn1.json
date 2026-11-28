@@ -1,0 +1,120 @@
+{
+  "id": "dev129_turn1",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · v3",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND trim(s.location) = 'English Channel')",
+      "references": [
+        "SELECT name FROM battle EXCEPT SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople"
+          ],
+          [
+            "Battle of Serres"
+          ],
+          [
+            "Battle of Rusion"
+          ]
+        ],
+        "table_sha256": "8587e2b65f454a3b2c9ea0a63bea50f2c0168b4ae7f3925a10fe941d8a3293e8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Battle of Adrianople"
+            ],
+            [
+              "Battle of Rusion"
+            ],
+            [
+              "Battle of Serres"
+            ]
+          ],
+          "table_sha256": "40e46e85cd25a0baf6f4b0c8a2069349f4b3700db58b0b2d64178bf80dd2c5df"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.name",
+      "references": [
+        "SELECT name FROM battle EXCEPT SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople"
+          ],
+          [
+            "Battle of Rusion"
+          ],
+          [
+            "Battle of Serres"
+          ]
+        ],
+        "table_sha256": "40e46e85cd25a0baf6f4b0c8a2069349f4b3700db58b0b2d64178bf80dd2c5df",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Battle of Adrianople"
+            ],
+            [
+              "Battle of Rusion"
+            ],
+            [
+              "Battle of Serres"
+            ]
+          ],
+          "table_sha256": "40e46e85cd25a0baf6f4b0c8a2069349f4b3700db58b0b2d64178bf80dd2c5df"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

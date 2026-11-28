@@ -1,0 +1,347 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV245_TURN5",
+  "ticket": "284869bc1bec4abb93fd8f2f2fb6ad5e",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "2b7eb220b23d3876e43fa988edf2da16bc71589f6914719cf1ce376e99d7ca76",
+  "case": "dev245_turn5",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT p.Level_of_membership AS membership_level, ROUND(COALESCE(SUM(v.Total_spent), 0), 2) AS total_spent FROM visitor p LEFT JOIN visit v ON CAST(v.visitor_ID AS INTEGER) = p.ID GROUP BY p.Level_of_membership ORDER BY p.Level_of_membership",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        },
+        {
+          "id": "dev245_turn5",
+          "user": "I'd like to know how much was spent on tickets at each membership level, can you show me?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 5 行、2 列，参考结果为 2 行、2 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 5,
+      "columns": [
+        "membership_level",
+        "total_spent"
+      ],
+      "first_rows": [
+        [
+          1,
+          570.84
+        ],
+        [
+          2,
+          0.0
+        ],
+        [
+          5,
+          0.0
+        ]
+      ],
+      "table_sha256": "1e871c0d816386dc7821cac5cffd315fbb6a71e3b33a396950d6114d71f8ac17",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT p.Level_of_membership AS membership_level, SUM(v.Total_spent) AS total_ticket_spending FROM visitor p LEFT JOIN visit v ON CAST(v.visitor_ID AS INTEGER)=p.ID WHERE p.Level_of_membership IS NOT NULL GROUP BY p.Level_of_membership ORDER BY p.Level_of_membership",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        },
+        {
+          "id": "dev245_turn5",
+          "user": "I'd like to know how much was spent on tickets at each membership level, can you show me?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 5 行、2 列，参考结果为 2 行、2 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 5,
+      "columns": [
+        "membership_level",
+        "total_ticket_spending"
+      ],
+      "first_rows": [
+        [
+          1,
+          570.84
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          5,
+          null
+        ]
+      ],
+      "table_sha256": "a950804cf8aaedf6449c1e346086d9c14e83ce5de9190a597d6fd72ca49afc15",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT p.Level_of_membership AS membership_level, ROUND(COALESCE(SUM(v.Total_spent), 0), 2) AS total_spent FROM visitor p LEFT JOIN visit v ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership IS NOT NULL GROUP BY p.Level_of_membership ORDER BY p.Level_of_membership",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        },
+        {
+          "id": "dev245_turn5",
+          "user": "I'd like to know how much was spent on tickets at each membership level, can you show me?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 5 行、2 列，参考结果为 2 行、2 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 5,
+      "columns": [
+        "membership_level",
+        "total_spent"
+      ],
+      "first_rows": [
+        [
+          1,
+          570.84
+        ],
+        [
+          2,
+          0.0
+        ],
+        [
+          5,
+          0.0
+        ]
+      ],
+      "table_sha256": "1e871c0d816386dc7821cac5cffd315fbb6a71e3b33a396950d6114d71f8ac17",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT v.Level_of_membership AS membership_level, ROUND(SUM(t.Total_spent),2) AS total_spent FROM visitor v JOIN visit t ON CAST(t.visitor_ID AS INTEGER)=v.ID WHERE v.Level_of_membership IS NOT NULL GROUP BY v.Level_of_membership HAVING COUNT(t.Total_spent)>0 ORDER BY membership_level",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        },
+        {
+          "id": "dev245_turn5",
+          "user": "I'd like to know how much was spent on tickets at each membership level, can you show me?"
+        }
+      ],
+      "note": "Only membership levels with recorded ticket spending are shown. Of 5 entities in scope, 3 had no matching record and 0 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "membership_level",
+        "total_spent"
+      ],
+      "first_rows": [
+        [
+          1,
+          570.84
+        ],
+        [
+          6,
+          410.12
+        ]
+      ],
+      "table_sha256": "ec9860d6e547dfcbc87602ffe3d2ec86766089cb2d8a2b10231b30a108fda61c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT p.Level_of_membership AS membership_level, ROUND(SUM(v.Total_spent), 2) AS total_ticket_spending FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID GROUP BY p.Level_of_membership ORDER BY p.Level_of_membership",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        },
+        {
+          "id": "dev245_turn5",
+          "user": "For each membership level with recorded visits, show the level and total recorded ticket spending."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "membership_level",
+        "total_ticket_spending"
+      ],
+      "first_rows": [
+        [
+          1,
+          570.84
+        ],
+        [
+          6,
+          410.12
+        ]
+      ],
+      "table_sha256": "ec9860d6e547dfcbc87602ffe3d2ec86766089cb2d8a2b10231b30a108fda61c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT p.Level_of_membership AS membership_level, ROUND(SUM(v.Total_spent), 2) AS total_ticket_spending FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER)=p.ID GROUP BY p.Level_of_membership ORDER BY p.Level_of_membership",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        },
+        {
+          "id": "dev245_turn5",
+          "user": "For each membership level with recorded visits, show the level and total recorded ticket spending."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "membership_level",
+        "total_ticket_spending"
+      ],
+      "first_rows": [
+        [
+          1,
+          570.84
+        ],
+        [
+          6,
+          410.12
+        ]
+      ],
+      "table_sha256": "ec9860d6e547dfcbc87602ffe3d2ec86766089cb2d8a2b10231b30a108fda61c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 6,
+  "set_match": false,
+  "rows": 21,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

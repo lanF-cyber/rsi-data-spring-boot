@@ -1,0 +1,112 @@
+{
+  "id": "dev5_turn2",
+  "database": "dog_kennels",
+  "runs": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        },
+        {
+          "id": "dev5_turn2",
+          "user": "what are their ages"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT d.age FROM Dogs d WHERE lower(trim(d.gender)) IN ('f','female') AND EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id)",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "现行题单外",
+      "verified": {
+        "columns": [
+          "age"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        },
+        {
+          "id": "dev5_turn2",
+          "user": "what are their ages"
+        }
+      ],
+      "action": "ask_user",
+      "sql": "",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "现行题单外",
+      "note": "To look up the ages of treated female dogs, should I use gender code `0` or `1` for female?",
+      "verified": {
+        "columns": [],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "答后补问",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        },
+        {
+          "id": "dev5_turn2",
+          "user": "what are their ages"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT gender AS gender_code, age FROM Dogs d WHERE EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id) ORDER BY gender, CAST(age AS INTEGER), dog_id",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "现行题单外",
+      "note": "Stored ages for dogs with at least one treatment, grouped by gender code because the female code is unconfirmed.",
+      "verified": {
+        "columns": [
+          "gender_code",
+          "age"
+        ],
+        "rows": 9,
+        "first_rows": [
+          [
+            "0",
+            "2"
+          ],
+          [
+            "0",
+            "4"
+          ],
+          [
+            "0",
+            "5"
+          ]
+        ],
+        "table_sha256": "cfd7dfa85ff07634622c4067dbcbc2fffec2918c423162f932383893b641085c",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

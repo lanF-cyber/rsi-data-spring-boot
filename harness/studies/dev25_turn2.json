@@ -1,0 +1,74 @@
+{
+  "id": "dev25_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev25_turn1",
+          "user": "Find all airlines that have fewer than 200 flights."
+        },
+        {
+          "id": "dev25_turn2",
+          "user": "what country is their destination of the first three?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline, p.Country AS DestinationCountry FROM airlines a JOIN flights f ON f.Airline=a.uid JOIN airports p ON p.AirportCode=f.DestAirport WHERE a.Airline IN ('United Airlines','US Airways','Delta Airlines') ORDER BY CASE a.Airline WHEN 'United Airlines' THEN 1 WHEN 'US Airways' THEN 2 ELSE 3 END, p.Country",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "现行题单外",
+      "note": "No destination countries were found in the database for the first three airlines: United Airlines, US Airways, and Delta Airlines.",
+      "verified": {
+        "columns": [
+          "Airline",
+          "DestinationCountry"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev25_turn1",
+          "user": "Find all airlines that have fewer than 200 flights."
+        },
+        {
+          "id": "dev25_turn2",
+          "user": "what country is their destination of the first three?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH first_three AS (SELECT uid, Airline FROM airlines WHERE Airline IN ('United Airlines','US Airways','Delta Airlines')) SELECT DISTINCT TRIM(p.Country) AS DestinationCountry FROM first_three a JOIN flights f ON f.Airline=a.uid JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) ORDER BY DestinationCountry",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "现行题单外",
+      "verified": {
+        "columns": [
+          "DestinationCountry"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "United States"
+          ]
+        ],
+        "table_sha256": "4605feb3ef4700750973ec306e5e3e9cbea6a7c4ff670218989ccb04d4625dc6",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

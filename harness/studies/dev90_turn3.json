@@ -1,0 +1,216 @@
+{
+  "id": "dev90_turn3",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT MIN(n) AS min_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS n FROM Transcript_Contents WHERE transcript_id IS NOT NULL GROUP BY student_course_id)",
+      "references": [
+        "WITH appearances AS (\n    SELECT Student_Course_ID, COUNT(DISTINCT Transcript_ID) AS transcript_count\n    FROM Transcript_Contents WHERE Student_Course_ID IS NOT NULL\n    GROUP BY Student_Course_ID\n)\nSELECT MIN(transcript_count) FROM appearances"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "min_distinct_transcripts"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "MIN(transcript_count)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT MIN(n) AS min_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS n FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id) > 0)",
+      "references": [
+        "WITH appearances AS (\n    SELECT Student_Course_ID, COUNT(DISTINCT Transcript_ID) AS transcript_count\n    FROM Transcript_Contents WHERE Student_Course_ID IS NOT NULL\n    GROUP BY Student_Course_ID\n)\nSELECT MIN(transcript_count) FROM appearances"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "min_distinct_transcripts"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "MIN(transcript_count)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · v3",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT MIN(n) AS min_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS n FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id)>0)",
+      "references": [
+        "WITH appearances AS (\n    SELECT Student_Course_ID, COUNT(DISTINCT Transcript_ID) AS transcript_count\n    FROM Transcript_Contents WHERE Student_Course_ID IS NOT NULL\n    GROUP BY Student_Course_ID\n)\nSELECT MIN(transcript_count) FROM appearances"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "min_distinct_transcripts"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "MIN(transcript_count)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT MIN(n) AS min_transcripts FROM (SELECT student_course_id, COUNT(DISTINCT transcript_id) AS n FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id) > 0)",
+      "references": [
+        "WITH appearances AS (\n    SELECT Student_Course_ID, COUNT(DISTINCT Transcript_ID) AS transcript_count\n    FROM Transcript_Contents WHERE Student_Course_ID IS NOT NULL\n    GROUP BY Student_Course_ID\n)\nSELECT MIN(transcript_count) FROM appearances"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "min_transcripts"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "MIN(transcript_count)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

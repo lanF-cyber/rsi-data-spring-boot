@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV72_TURN3",
+  "ticket": "059b8b1ca79149f895e771df063a4f45",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "02552dff502fe36805e6335c3fea3f7089ed384e2301b1f613631a4e76350af7",
+  "case": "dev72_turn3",
+  "database": "pets_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Fname, LName, Major, Age FROM Student AS s WHERE s.StuID IN (1001,1002) AND EXISTS (SELECT 1 FROM Has_Pet AS h JOIN Pets AS p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND p.PetType COLLATE NOCASE <> 'cat') ORDER BY s.StuID",
+      "questions": [
+        {
+          "id": "dev72_turn1",
+          "user": "Hello!  Can you show me a list of all of the student IDs for students who have pets?"
+        },
+        {
+          "id": "dev72_turn2",
+          "user": "Great!  Can you show me the name (first and last), major and age of those two students?"
+        },
+        {
+          "id": "dev72_turn3",
+          "user": "Great!  Now can you filter this list to show me which student(s) have a pet other than a cat?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Fname",
+        "LName",
+        "Major",
+        "Age"
+      ],
+      "first_rows": [
+        [
+          "Tracy",
+          "Kim",
+          600,
+          19
+        ]
+      ],
+      "table_sha256": "4e61c5e4aa2b22a2847107f49cd33ac477f50e8468cf695ecf7eb2226ea4ce1e",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT s.Fname, s.LName, s.Major, s.Age FROM Student s WHERE s.StuID IN (1001, 1002) AND EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND p.PetType <> 'cat') ORDER BY s.StuID",
+      "questions": [
+        {
+          "id": "dev72_turn1",
+          "user": "Hello!  Can you show me a list of all of the student IDs for students who have pets?"
+        },
+        {
+          "id": "dev72_turn2",
+          "user": "Great!  Can you show me the name (first and last), major and age of those two students?"
+        },
+        {
+          "id": "dev72_turn3",
+          "user": "Great!  Now can you filter this list to show me which student(s) have a pet other than a cat?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Fname",
+        "LName",
+        "Major",
+        "Age"
+      ],
+      "first_rows": [
+        [
+          "Tracy",
+          "Kim",
+          600,
+          19
+        ]
+      ],
+      "table_sha256": "4e61c5e4aa2b22a2847107f49cd33ac477f50e8468cf695ecf7eb2226ea4ce1e",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

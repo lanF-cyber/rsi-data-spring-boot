@@ -1,0 +1,122 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV228_TURN2",
+  "ticket": "430b7e8748334cd3b18c6822eb84aa8f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "9daf94f3e6f0333b871448a88361608444a80823bf4cfbd7cb6dbcd96fe8b0b6",
+  "case": "dev228_turn2",
+  "database": "network_1",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT h.name FROM Highschooler h JOIN Likes l ON l.liked_id=h.ID GROUP BY h.ID,h.name HAVING COUNT(*)=1 ORDER BY h.name",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        8,
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Alexis"
+        ],
+        [
+          "Gabriel"
+        ],
+        [
+          "Haley"
+        ]
+      ],
+      "table_sha256": "c48ff36a9726afeae70317848c98df2f6412a6ab8183427e9e007e48c895e250",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "ask_user",
+      "sql": "",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        }
+      ],
+      "note": "Do you mean students who received exactly 1 like, or students who received at least 1 like?",
+      "prior_answer": null,
+      "analysis": "历史动作为 ask_user，没有提交查询表。",
+      "reference_rows": [
+        8,
+        6
+      ],
+      "rows": 0,
+      "columns": [],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "ask_user",
+      "sql": "",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        }
+      ],
+      "note": "Do you want students who received exactly one like, or students who received at least one like?",
+      "prior_answer": null,
+      "analysis": "历史动作为 ask_user，没有提交查询表。",
+      "reference_rows": [
+        8,
+        6
+      ],
+      "rows": 0,
+      "columns": [],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 3,
+  "set_match": false,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

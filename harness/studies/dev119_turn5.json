@@ -1,0 +1,88 @@
+{
+  "id": "dev119_turn5",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev119_turn1",
+          "user": "What are the populations of every country in Africa?"
+        },
+        {
+          "id": "dev119_turn2",
+          "user": "What are the names and populations of every country in Asia?"
+        },
+        {
+          "id": "dev119_turn3",
+          "user": "List the Asian countries whose population is larger than that of at least one African country."
+        },
+        {
+          "id": "dev119_turn4",
+          "user": "For those countries, list each country name and its population."
+        },
+        {
+          "id": "dev119_turn5",
+          "user": "For those same countries, list each country name and its form of government."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT a.Name AS Country, a.GovernmentForm AS \"Form of government\" FROM country AS a WHERE a.Continent = 'Asia' AND EXISTS (SELECT 1 FROM country AS f WHERE f.Continent = 'Africa' AND f.Population < a.Population) ORDER BY a.Name",
+      "references": [
+        "SELECT Name,GovernmentForm FROM country WHERE Continent   =   \"Asia\"  AND population  >   ( SELECT min ( population )  FROM country WHERE Continent   =   \"Africa\" ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Country",
+          "Form of government"
+        ],
+        "rows": 51,
+        "first_rows": [
+          [
+            "Afghanistan",
+            "Islamic Emirate"
+          ],
+          [
+            "Armenia",
+            "Republic"
+          ],
+          [
+            "Azerbaijan",
+            "Federal Republic"
+          ]
+        ],
+        "table_sha256": "b355061a38c8c4665f6e4f7a07d682c823595e1fb3529b843fb16796e1f47899",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "GovernmentForm"
+          ],
+          "rows": 51,
+          "first_rows": [
+            [
+              "Afghanistan",
+              "Islamic Emirate"
+            ],
+            [
+              "United Arab Emirates",
+              "Emirate Federation"
+            ],
+            [
+              "Armenia",
+              "Republic"
+            ]
+          ],
+          "table_sha256": "bc157b7ca34b3c25af2dbe002a5c199dd05e0802b49f7c2adcc317cd8fc9b35b"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

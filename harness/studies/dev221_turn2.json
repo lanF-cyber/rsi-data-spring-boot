@@ -1,0 +1,104 @@
+{
+  "id": "dev221_turn2",
+  "database": "pets_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev221_turn1",
+          "user": "How many students in the \"Student\" table are over the age of 20?"
+        },
+        {
+          "id": "dev221_turn2",
+          "user": "How many of those students own pets?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student AS s WHERE s.Age > 20 AND EXISTS (SELECT 1 FROM Has_Pet AS h WHERE h.StuID = s.StuID)",
+      "references": [
+        "SELECT count ( * )  FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid WHERE T1.age  >  20"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev221_turn1",
+          "user": "How many students in the \"Student\" table are over the age of 20?"
+        },
+        {
+          "id": "dev221_turn2",
+          "user": "How many of those students own pets?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student s WHERE s.Age > 20 AND EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID)",
+      "references": [
+        "SELECT count ( * )  FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid WHERE T1.age  >  20"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

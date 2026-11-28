@@ -1,0 +1,152 @@
+{
+  "id": "dev89_turn3",
+  "database": "cre_Doc_Template_Mgt",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev89_turn1",
+          "user": "Hello!  How many template IDs have the description of \"Presentation\"?"
+        },
+        {
+          "id": "dev89_turn2",
+          "user": "Thank you!  Can you please provide me with the list of the template ids with the template type description of \"Presentation\"?"
+        },
+        {
+          "id": "dev89_turn3",
+          "user": "Can you provide me with the template type code for these three Temple ids?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Template_ID, Template_Type_Code FROM Templates WHERE Template_ID IN (6, 7, 10) ORDER BY Template_ID",
+      "references": [
+        "SELECT T2.template_id, T2.Template_Type_Code FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code   =  T2.template_type_code WHERE T1.template_type_description   =   \"Presentation\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Template_ID",
+          "Template_Type_Code"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            6,
+            "PPT"
+          ],
+          [
+            7,
+            "PPT"
+          ],
+          [
+            10,
+            "PPT"
+          ]
+        ],
+        "table_sha256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID",
+            "Template_Type_Code"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              6,
+              "PPT"
+            ],
+            [
+              7,
+              "PPT"
+            ],
+            [
+              10,
+              "PPT"
+            ]
+          ],
+          "table_sha256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev89_turn1",
+          "user": "Hello!  How many template IDs have the description of \"Presentation\"?"
+        },
+        {
+          "id": "dev89_turn2",
+          "user": "Thank you!  Can you please provide me with the list of the template ids with the template type description of \"Presentation\"?"
+        },
+        {
+          "id": "dev89_turn3",
+          "user": "Can you provide me with the template type code for these three Temple ids?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Template_ID, Template_Type_Code FROM Templates WHERE Template_ID IN (6, 7, 10) ORDER BY Template_ID",
+      "references": [
+        "SELECT T2.template_id, T2.Template_Type_Code FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code   =  T2.template_type_code WHERE T1.template_type_description   =   \"Presentation\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Template_ID",
+          "Template_Type_Code"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            6,
+            "PPT"
+          ],
+          [
+            7,
+            "PPT"
+          ],
+          [
+            10,
+            "PPT"
+          ]
+        ],
+        "table_sha256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID",
+            "Template_Type_Code"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              6,
+              "PPT"
+            ],
+            [
+              7,
+              "PPT"
+            ],
+            [
+              10,
+              "PPT"
+            ]
+          ],
+          "table_sha256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -1,0 +1,127 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV275_TURN4",
+  "ticket": "39493b1f7e6e4e67b8bcf78f9c2b9c3f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "552c603c2b7b0961716bf0f4c4662d3bcaa725e5c36d91d45cfff7c80f4561b7",
+  "case": "dev275_turn4",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Continent, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72 ORDER BY Continent",
+      "questions": [
+        {
+          "id": "dev275_turn1",
+          "user": "Hi, what is the population of the Caribbean?"
+        },
+        {
+          "id": "dev275_turn2",
+          "user": "What continents have an average life expectancy shorter than 72?"
+        },
+        {
+          "id": "dev275_turn3",
+          "user": "Can you give me the total population for each of those continents?"
+        },
+        {
+          "id": "dev275_turn4",
+          "user": "What is the average life expectancy of those continents?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Continent",
+        "AverageLifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Africa",
+          52.5719298245614
+        ],
+        [
+          "Asia",
+          67.44117647058823
+        ],
+        [
+          "Oceania",
+          69.715
+        ]
+      ],
+      "table_sha256": "8adefbaecc189f16ea8677d6f07c3cfe55633223989aece956986053096b2404",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Continent, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72 ORDER BY Continent",
+      "questions": [
+        {
+          "id": "dev275_turn1",
+          "user": "Hi, what is the population of the Caribbean?"
+        },
+        {
+          "id": "dev275_turn2",
+          "user": "What continents have an average life expectancy shorter than 72?"
+        },
+        {
+          "id": "dev275_turn3",
+          "user": "Can you give me the total population for each of those continents?"
+        },
+        {
+          "id": "dev275_turn4",
+          "user": "What is the average life expectancy of those continents?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Continent",
+        "AverageLifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Africa",
+          52.5719298245614
+        ],
+        [
+          "Asia",
+          67.44117647058823
+        ],
+        [
+          "Oceania",
+          69.715
+        ]
+      ],
+      "table_sha256": "8adefbaecc189f16ea8677d6f07c3cfe55633223989aece956986053096b2404",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

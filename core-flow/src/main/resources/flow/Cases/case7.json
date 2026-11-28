@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE7",
   "name": "FLOW_CASE7",
   "type": "flow",
-  "title": "AHD 的始发航班号",
+  "title": "列出从 AHD 起飞的航班号",
   "description": "dev235_turn1 · flight_2",
   "params": [
     {

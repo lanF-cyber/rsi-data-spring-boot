@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV89_TURN3",
+  "ticket": "616da2d5c50645e480975dda1891692c",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "40c904d017a258302c90fa85310a25defb4adbd4fce29adeda7612be845516cf",
+  "case": "dev89_turn3",
+  "database": "cre_Doc_Template_Mgt",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Template_ID, Template_Type_Code FROM Templates WHERE Template_ID IN (6, 7, 10) ORDER BY Template_ID",
+      "questions": [
+        {
+          "id": "dev89_turn1",
+          "user": "Hello!  How many template IDs have the description of \"Presentation\"?"
+        },
+        {
+          "id": "dev89_turn2",
+          "user": "Thank you!  Can you please provide me with the list of the template ids with the template type description of \"Presentation\"?"
+        },
+        {
+          "id": "dev89_turn3",
+          "user": "Can you provide me with the template type code for these three Temple ids?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "Template_ID",
+        "Template_Type_Code"
+      ],
+      "first_rows": [
+        [
+          6,
+          "PPT"
+        ],
+        [
+          7,
+          "PPT"
+        ],
+        [
+          10,
+          "PPT"
+        ]
+      ],
+      "table_sha256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Template_ID, Template_Type_Code FROM Templates WHERE Template_ID IN (6, 7, 10) ORDER BY Template_ID",
+      "questions": [
+        {
+          "id": "dev89_turn1",
+          "user": "Hello!  How many template IDs have the description of \"Presentation\"?"
+        },
+        {
+          "id": "dev89_turn2",
+          "user": "Thank you!  Can you please provide me with the list of the template ids with the template type description of \"Presentation\"?"
+        },
+        {
+          "id": "dev89_turn3",
+          "user": "Can you provide me with the template type code for these three Temple ids?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "Template_ID",
+        "Template_Type_Code"
+      ],
+      "first_rows": [
+        [
+          6,
+          "PPT"
+        ],
+        [
+          7,
+          "PPT"
+        ],
+        [
+          10,
+          "PPT"
+        ]
+      ],
+      "table_sha256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,107 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV247_TURN3",
+  "ticket": "af71b624a0354066821da3238f3af10b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "59546403294a710db5fb408e765a4a3e1a905136b3bacf386e3f244b4109ced9",
+  "case": "dev247_turn3",
+  "database": "cre_Doc_Template_Mgt",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Paragraph_ID FROM Paragraphs WHERE Document_ID = 80 ORDER BY Paragraph_ID",
+      "questions": [
+        {
+          "id": "dev247_turn1",
+          "user": "How many ids are in document 'Welcome to NY'?",
+          "follow": "Count the paragraphs associated with the document Welcome to NY."
+        },
+        {
+          "id": "dev247_turn2",
+          "user": "What are their texts?"
+        },
+        {
+          "id": "dev247_turn3",
+          "user": "What are their id numbers?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Paragraph_ID"
+      ],
+      "first_rows": [
+        [
+          16615
+        ],
+        [
+          608931827
+        ]
+      ],
+      "table_sha256": "0c6346bd8296316acf29442c735b536f34174a5c397fcba76dd800329f85e643",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT p.Paragraph_ID FROM Paragraphs AS p JOIN Documents AS d ON p.Document_ID = d.Document_ID WHERE d.Document_Name = 'Welcome to NY'",
+      "questions": [
+        {
+          "id": "dev247_turn1",
+          "user": "How many ids are in document 'Welcome to NY'?",
+          "follow": "Count the paragraphs associated with the document Welcome to NY."
+        },
+        {
+          "id": "dev247_turn2",
+          "user": "What are their texts?"
+        },
+        {
+          "id": "dev247_turn3",
+          "user": "What are their id numbers?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Paragraph_ID"
+      ],
+      "first_rows": [
+        [
+          16615
+        ],
+        [
+          608931827
+        ]
+      ],
+      "table_sha256": "0c6346bd8296316acf29442c735b536f34174a5c397fcba76dd800329f85e643",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

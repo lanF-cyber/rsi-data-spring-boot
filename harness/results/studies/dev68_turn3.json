@@ -1,0 +1,105 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV68_TURN3",
+  "ticket": "164be9b2556b407e879b1876e79c4229",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "ec92b17edcc244ec0d1c37dce8f136e0f7e07e444af53da889e213cd4c53c71d",
+  "case": "dev68_turn3",
+  "database": "poker_player",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT p.Name FROM poker_player AS pp JOIN people AS p ON p.People_ID = pp.People_ID WHERE pp.Earnings > 300000",
+      "questions": [
+        {
+          "id": "dev68_turn1",
+          "user": "How many poker players are there ?"
+        },
+        {
+          "id": "dev68_turn2",
+          "user": "How many of them earning more than 300000"
+        },
+        {
+          "id": "dev68_turn3",
+          "user": "May i get the name detail of both players"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Aleksey Ostapenko"
+        ],
+        [
+          "Maksim Botin"
+        ]
+      ],
+      "table_sha256": "b0ea845d408b49801b0771b9c61a9a88fab1d62fef2e6e3e27cccb309e682ba9",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT pe.Name FROM poker_player AS pp JOIN people AS pe ON pp.People_ID = pe.People_ID WHERE pp.Earnings > 300000",
+      "questions": [
+        {
+          "id": "dev68_turn1",
+          "user": "How many poker players are there ?"
+        },
+        {
+          "id": "dev68_turn2",
+          "user": "How many of them earning more than 300000"
+        },
+        {
+          "id": "dev68_turn3",
+          "user": "May i get the name detail of both players"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Aleksey Ostapenko"
+        ],
+        [
+          "Maksim Botin"
+        ]
+      ],
+      "table_sha256": "b0ea845d408b49801b0771b9c61a9a88fab1d62fef2e6e3e27cccb309e682ba9",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

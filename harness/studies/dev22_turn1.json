@@ -1,0 +1,98 @@
+{
+  "id": "dev22_turn1",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev22-1 · v3",
+      "questions": [
+        {
+          "id": "dev22_turn1",
+          "user": "How many courses in this table?",
+          "follow": "Count distinct course IDs."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT course_id) AS distinct_course_count FROM Courses",
+      "references": [
+        "SELECT  count ( distinct course_id )  from courses"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "distinct_course_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            15
+          ]
+        ],
+        "table_sha256": "bc54a496c58cd6946984014c34865e5dcc1443494b29dce0c089e80f4690c9c7",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct course_id )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              15
+            ]
+          ],
+          "table_sha256": "bc54a496c58cd6946984014c34865e5dcc1443494b29dce0c089e80f4690c9c7"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev22-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev22_turn1",
+          "user": "How many courses in this table?",
+          "follow": "Count distinct course IDs."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT course_id) AS distinct_course_count FROM Courses",
+      "references": [
+        "SELECT  count ( distinct course_id )  from courses"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "distinct_course_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            15
+          ]
+        ],
+        "table_sha256": "bc54a496c58cd6946984014c34865e5dcc1443494b29dce0c089e80f4690c9c7",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct course_id )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              15
+            ]
+          ],
+          "table_sha256": "bc54a496c58cd6946984014c34865e5dcc1443494b29dce0c089e80f4690c9c7"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

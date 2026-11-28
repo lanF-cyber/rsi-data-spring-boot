@@ -1,0 +1,143 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV137_TURN1",
+  "ticket": "ea568c145748414bbdeb2a1cc2ae1574",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "2e8e33084971dcf18efd8784453099eeb005cdee3ad293dd50e0df81a28dd1ce",
+  "case": "dev137_turn1",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 4611001922cf59e394dc34a47e2bc0a3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights AS f JOIN airlines AS a ON a.uid = f.Airline WHERE a.Airline = 'United Airlines' AND f.DestAirport = 'ASY'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · a6b4f68267e45fb19b029839ae428016",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights AS f JOIN airlines AS a ON f.Airline = a.uid WHERE a.Airline = 'United Airlines' AND f.DestAirport = 'ASY'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE a.Airline = 'United Airlines' AND f.DestAirport = ' ASY'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 4,
+  "set_match": false,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

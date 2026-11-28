@@ -1,0 +1,53 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV195_TURN1",
+  "ticket": "0785d404fcd248bab93ba766f34dfff2",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0912c7ea1e52415d16f2be0ebec7bc93ec7dcad38b7e042bf523ecf4217b5cc3",
+  "case": "dev195_turn1",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM teacher WHERE CAST(Age AS INTEGER) = (SELECT MIN(CAST(Age AS INTEGER)) FROM teacher)",
+      "questions": [
+        {
+          "id": "dev195_turn1",
+          "user": "Who is the youngest teacher?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Vicente Carretero"
+        ]
+      ],
+      "table_sha256": "2da0e571649cbcfd0f97273be1feec07bdd8f093e5e52e1a44d95e45540a134b",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

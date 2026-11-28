@@ -1,0 +1,76 @@
+{
+  "id": "dev119_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev119_turn1",
+          "user": "What are the populations of every country in Africa?"
+        },
+        {
+          "id": "dev119_turn2",
+          "user": "What are the names and populations of every country in Asia?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name AS Country, Population FROM country WHERE Continent = 'Asia' ORDER BY Name",
+      "references": [
+        "SELECT name,population FROM country WHERE Continent   =   \"Asia\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Country",
+          "Population"
+        ],
+        "rows": 51,
+        "first_rows": [
+          [
+            "Afghanistan",
+            22720000
+          ],
+          [
+            "Armenia",
+            3520000
+          ],
+          [
+            "Azerbaijan",
+            7734000
+          ]
+        ],
+        "table_sha256": "92beaae18e4966fe3dceba4ff23580a0dcf55c39e06078dc7af1661c563dd264",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "Population"
+          ],
+          "rows": 51,
+          "first_rows": [
+            [
+              "Afghanistan",
+              22720000
+            ],
+            [
+              "United Arab Emirates",
+              2441000
+            ],
+            [
+              "Armenia",
+              3520000
+            ]
+          ],
+          "table_sha256": "8fc4c3c9cde5f7cffb4eda3ac737d6883235c63a252ec33f661d7683314efb14"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV240_TURN2",
+  "ticket": "1cc69e30d55040c48026a54802cce66b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "75edd949a8368daef6946a92208829f8691738c1a983f71ac22b46247a454b0f",
+  "case": "dev240_turn2",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · v3",
+      "action": "submit_answer",
+      "sql": "WITH c AS (SELECT degree_program_id, COUNT(*) AS n FROM Student_Enrolment GROUP BY degree_program_id) SELECT degree_program_id FROM c WHERE n = (SELECT MAX(n) FROM c) ORDER BY degree_program_id",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "degree_program_id"
+      ],
+      "first_rows": [
+        [
+          9
+        ]
+      ],
+      "table_sha256": "cdeb7c05a0964529754c21cc14bac320ed1d761e3db3f47050a402bd8a32b883",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH n AS (SELECT p.degree_program_id, COUNT(*) AS c FROM Degree_Programs p JOIN Student_Enrolment e ON e.degree_program_id=p.degree_program_id GROUP BY p.degree_program_id) SELECT degree_program_id FROM n WHERE c=(SELECT MAX(c) FROM n) ORDER BY degree_program_id",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "degree_program_id"
+      ],
+      "first_rows": [
+        [
+          9
+        ]
+      ],
+      "table_sha256": "cdeb7c05a0964529754c21cc14bac320ed1d761e3db3f47050a402bd8a32b883",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,273 @@
+{
+  "id": "dev129_turn3",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · v3",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.bulgarian_commander FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.id",
+      "references": [
+        "SELECT bulgarian_commander FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "bulgarian_commander"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Kaloyan"
+          ],
+          [
+            "Kaloyan"
+          ],
+          [
+            "Kaloyan"
+          ]
+        ],
+        "table_sha256": "49e8e991513c9d574599067775f9f45b59bf8701ea0f1e214be951a7564f11bf",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "bulgarian_commander"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Kaloyan"
+            ],
+            [
+              "Kaloyan"
+            ],
+            [
+              "Kaloyan"
+            ]
+          ],
+          "table_sha256": "49e8e991513c9d574599067775f9f45b59bf8701ea0f1e214be951a7564f11bf"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.bulgarian_commander FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.name",
+      "references": [
+        "SELECT bulgarian_commander FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": true,
+      "note": "Commanders are listed in the same battle order as before.",
+      "verified": {
+        "columns": [
+          "bulgarian_commander"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Kaloyan"
+          ],
+          [
+            "Kaloyan"
+          ],
+          [
+            "Kaloyan"
+          ]
+        ],
+        "table_sha256": "49e8e991513c9d574599067775f9f45b59bf8701ea0f1e214be951a7564f11bf",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "bulgarian_commander"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Kaloyan"
+            ],
+            [
+              "Kaloyan"
+            ],
+            [
+              "Kaloyan"
+            ]
+          ],
+          "table_sha256": "49e8e991513c9d574599067775f9f45b59bf8701ea0f1e214be951a7564f11bf"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.bulgarian_commander FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "references": [
+        "SELECT bulgarian_commander FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "name",
+          "bulgarian_commander"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "Kaloyan"
+          ],
+          [
+            "Battle of Serres",
+            "Kaloyan"
+          ],
+          [
+            "Battle of Rusion",
+            "Kaloyan"
+          ]
+        ],
+        "table_sha256": "879866f8d0da7c18b2059c269bbe3213d521bb16ae55c40f65f4bdc917439457",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "bulgarian_commander"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Kaloyan"
+            ],
+            [
+              "Kaloyan"
+            ],
+            [
+              "Kaloyan"
+            ]
+          ],
+          "table_sha256": "49e8e991513c9d574599067775f9f45b59bf8701ea0f1e214be951a7564f11bf"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.bulgarian_commander FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "references": [
+        "SELECT bulgarian_commander FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "name",
+          "bulgarian_commander"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "Kaloyan"
+          ],
+          [
+            "Battle of Serres",
+            "Kaloyan"
+          ],
+          [
+            "Battle of Rusion",
+            "Kaloyan"
+          ]
+        ],
+        "table_sha256": "879866f8d0da7c18b2059c269bbe3213d521bb16ae55c40f65f4bdc917439457",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "bulgarian_commander"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Kaloyan"
+            ],
+            [
+              "Kaloyan"
+            ],
+            [
+              "Kaloyan"
+            ]
+          ],
+          "table_sha256": "49e8e991513c9d574599067775f9f45b59bf8701ea0f1e214be951a7564f11bf"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

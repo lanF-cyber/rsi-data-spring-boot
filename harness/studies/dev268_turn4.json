@@ -1,0 +1,64 @@
+{
+  "id": "dev268_turn4",
+  "database": "network_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev268_turn1",
+          "user": "Show the names of all of the high schoolers."
+        },
+        {
+          "id": "dev268_turn2",
+          "user": "From the directed Friend records, who does Kyle list as a friend? Return the listed names."
+        },
+        {
+          "id": "dev268_turn3",
+          "user": "What is Kyle's ID?"
+        },
+        {
+          "id": "dev268_turn4",
+          "user": "Who has the ID 1709?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT name FROM Highschooler WHERE ID=1709",
+      "references": [
+        "SELECT name FROM highschooler where id  =  1709"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Cassandra"
+          ]
+        ],
+        "table_sha256": "19130f4366df6f4b6064999f7394f93b80b45add25e7fa93bd36cebbad902457",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Cassandra"
+            ]
+          ],
+          "table_sha256": "19130f4366df6f4b6064999f7394f93b80b45add25e7fa93bd36cebbad902457"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,190 @@
+{
+  "id": "dev158_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Code FROM country c WHERE TRIM(GovernmentForm) <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode = c.Code AND TRIM(l.Language) = 'English') ORDER BY Code",
+      "references": [
+        "SELECT Code FROM country WHERE GovernmentForm !=  \"Republic\" EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE   =   \"English\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Code"
+        ],
+        "rows": 69,
+        "first_rows": [
+          [
+            "AFG"
+          ],
+          [
+            "AND"
+          ],
+          [
+            "ARE"
+          ]
+        ],
+        "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 69,
+          "first_rows": [
+            [
+              "AFG"
+            ],
+            [
+              "AND"
+            ],
+            [
+              "ARE"
+            ]
+          ],
+          "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev158-1 · v3",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.Code FROM country c WHERE TRIM(c.GovernmentForm) <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode = c.Code AND TRIM(l.Language) = 'English') ORDER BY c.Code",
+      "references": [
+        "SELECT Code FROM country WHERE GovernmentForm !=  \"Republic\" EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE   =   \"English\""
+      ],
+      "historical_match": true,
+      "note": "These are the three-letter codes for countries where English is not listed as a spoken language and the government form is not recorded as exactly 'Republic'.",
+      "verified": {
+        "columns": [
+          "Code"
+        ],
+        "rows": 69,
+        "first_rows": [
+          [
+            "AFG"
+          ],
+          [
+            "AND"
+          ],
+          [
+            "ARE"
+          ]
+        ],
+        "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 69,
+          "first_rows": [
+            [
+              "AFG"
+            ],
+            [
+              "AND"
+            ],
+            [
+              "ARE"
+            ]
+          ],
+          "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev158-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.Code FROM country c WHERE c.GovernmentForm <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND l.Language='English') ORDER BY c.Code",
+      "references": [
+        "SELECT Code FROM country WHERE GovernmentForm !=  \"Republic\" EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE   =   \"English\""
+      ],
+      "historical_match": true,
+      "note": "English is not listed as a spoken language for these countries, and their government form is not exactly 'Republic'.",
+      "verified": {
+        "columns": [
+          "Code"
+        ],
+        "rows": 69,
+        "first_rows": [
+          [
+            "AFG"
+          ],
+          [
+            "AND"
+          ],
+          [
+            "ARE"
+          ]
+        ],
+        "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 69,
+          "first_rows": [
+            [
+              "AFG"
+            ],
+            [
+              "AND"
+            ],
+            [
+              "ARE"
+            ]
+          ],
+          "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

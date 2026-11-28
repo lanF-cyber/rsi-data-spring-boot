@@ -1,0 +1,177 @@
+{
+  "id": "dev17_turn1",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+      "references": [
+        "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model   =   T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId   =   T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker   =   T4.Id WHERE T3.weight  <  3500"
+      ],
+      "historical_match": null,
+      "note": "Models with at least one vehicle weighing less than 3,500.",
+      "verified": {
+        "columns": [
+          "Model"
+        ],
+        "rows": 29,
+        "first_rows": [
+          [
+            "amc"
+          ],
+          [
+            "audi"
+          ],
+          [
+            "bmw"
+          ]
+        ],
+        "table_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Model"
+          ],
+          "rows": 29,
+          "first_rows": [
+            [
+              "plymouth"
+            ],
+            [
+              "amc"
+            ],
+            [
+              "ford"
+            ]
+          ],
+          "table_sha256": "e8bdf2a65bfc8c4096bf40e036272c2d6b8ea9b1487b298279ee16f05996ba65"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+      "references": [
+        "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model   =   T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId   =   T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker   =   T4.Id WHERE T3.weight  <  3500"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Model"
+        ],
+        "rows": 29,
+        "first_rows": [
+          [
+            "amc"
+          ],
+          [
+            "audi"
+          ],
+          [
+            "bmw"
+          ]
+        ],
+        "table_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Model"
+          ],
+          "rows": 29,
+          "first_rows": [
+            [
+              "plymouth"
+            ],
+            [
+              "amc"
+            ],
+            [
+              "ford"
+            ]
+          ],
+          "table_sha256": "e8bdf2a65bfc8c4096bf40e036272c2d6b8ea9b1487b298279ee16f05996ba65"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+      "references": [
+        "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model   =   T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId   =   T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker   =   T4.Id WHERE T3.weight  <  3500"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Model"
+        ],
+        "rows": 29,
+        "first_rows": [
+          [
+            "amc"
+          ],
+          [
+            "audi"
+          ],
+          [
+            "bmw"
+          ]
+        ],
+        "table_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Model"
+          ],
+          "rows": 29,
+          "first_rows": [
+            [
+              "plymouth"
+            ],
+            [
+              "amc"
+            ],
+            [
+              "ford"
+            ]
+          ],
+          "table_sha256": "e8bdf2a65bfc8c4096bf40e036272c2d6b8ea9b1487b298279ee16f05996ba65"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

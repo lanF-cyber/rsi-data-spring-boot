@@ -1,0 +1,141 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV13_TURN3",
+  "ticket": "f2d7e64df6bc477d9342f076c7c0721b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "2e16514ebb644e2108a467012731e3fab50e90827664b265d946eccfa9367925",
+  "case": "dev13_turn3",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT Code FROM country WHERE Name = 'Aruba'",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        },
+        {
+          "id": "dev13_turn3",
+          "user": "What is Aruba's code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Code"
+      ],
+      "first_rows": [
+        [
+          "ABW"
+        ]
+      ],
+      "table_sha256": "2ea164934404d78906764e7c55c29b4220a779d57003843fdc3b4c25e7e06675",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT Code AS ThreeLetterCode, Code2 AS TwoLetterCode FROM country WHERE Name = 'Aruba'",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        },
+        {
+          "id": "dev13_turn3",
+          "user": "What is Aruba's code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "ThreeLetterCode",
+        "TwoLetterCode"
+      ],
+      "first_rows": [
+        [
+          "ABW",
+          "AW"
+        ]
+      ],
+      "table_sha256": "d81324b99866e9d7665db5b8e997847c593bdef3f5cb1ddfbdcd631b5004d90b",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT Code AS three_letter_code, Code2 AS two_letter_code FROM country WHERE Name = 'Aruba'",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        },
+        {
+          "id": "dev13_turn3",
+          "user": "What is Aruba's code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "three_letter_code",
+        "two_letter_code"
+      ],
+      "first_rows": [
+        [
+          "ABW",
+          "AW"
+        ]
+      ],
+      "table_sha256": "d81324b99866e9d7665db5b8e997847c593bdef3f5cb1ddfbdcd631b5004d90b",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 3,
+  "set_match": false,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

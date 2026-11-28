@@ -1,0 +1,293 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV2_TURN2",
+  "ticket": "1c7fee1a6a374f449a2352958ff8dbe8",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "bacfddf6e65f7d708a0c12eacc44814f5f4c91c9f05d6791586e5ce0c3fef6d4",
+  "case": "dev2_turn2",
+  "database": "cre_Doc_Template_Mgt",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 60a9c509288554de81593e7a9061e9f1",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS template_ids_used_by_multiple_documents FROM (SELECT Template_ID FROM Documents WHERE Template_ID IS NOT NULL GROUP BY Template_ID HAVING COUNT(*) > 1)",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "template_ids_used_by_multiple_documents"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 3a09b3fea95554228761aabebcd8a7ed",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS Template_IDs_Used_By_Multiple_Documents FROM (SELECT Template_ID FROM Documents WHERE Template_ID IS NOT NULL GROUP BY Template_ID HAVING COUNT(*) > 1)",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Template_IDs_Used_By_Multiple_Documents"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS template_ids_used_by_multiple_documents FROM (SELECT Template_ID FROM Documents WHERE Template_ID IS NOT NULL GROUP BY Template_ID HAVING COUNT(*) > 1)",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "template_ids_used_by_multiple_documents"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT (SELECT COUNT(*) FROM Templates) AS total_template_ids, COUNT(*) AS template_ids_used_by_documents, COUNT(CASE WHEN document_count > 1 THEN 1 END) AS template_ids_used_by_multiple_documents FROM (SELECT t.Template_ID, COUNT(*) AS document_count FROM Templates t JOIN Documents d ON d.Template_ID = t.Template_ID GROUP BY t.Template_ID)",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、3 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_template_ids",
+        "template_ids_used_by_documents",
+        "template_ids_used_by_multiple_documents"
+      ],
+      "first_rows": [
+        [
+          20,
+          12,
+          3
+        ]
+      ],
+      "table_sha256": "19760cbde67bd8ac249c7c76e5a77f7bb01823b636f0de7fc771ff1e5a887c33",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS template_count FROM (SELECT Template_ID FROM Documents WHERE Template_ID IS NOT NULL GROUP BY Template_ID HAVING COUNT(*) > 1)",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "template_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS template_ids_used_by_multiple_documents FROM (SELECT Template_ID FROM Documents WHERE Template_ID IS NOT NULL GROUP BY Template_ID HAVING COUNT(*) > 1)",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "template_ids_used_by_multiple_documents"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS template_ids_used_by_multiple_documents FROM (SELECT Template_ID FROM Documents WHERE Template_ID IN (SELECT Template_ID FROM Templates) GROUP BY Template_ID HAVING COUNT(*) > 1);",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "template_ids_used_by_multiple_documents"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "ask_user",
+      "sql": "",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        }
+      ],
+      "note": "The previous query found 20 unique template IDs. Should I check all 20, or did you mean a specific subset of 12?",
+      "prior_answer": null,
+      "analysis": "历史动作为 ask_user，没有提交查询表。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 0,
+      "columns": [],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 6,
+  "graded": 8,
+  "set_match": false,
+  "rows": 7,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

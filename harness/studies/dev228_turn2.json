@@ -1,0 +1,223 @@
+{
+  "id": "dev228_turn2",
+  "database": "network_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT h.name FROM Highschooler h JOIN Likes l ON l.liked_id=h.ID GROUP BY h.ID,h.name HAVING COUNT(*)=1 ORDER BY h.name",
+      "references": [
+        "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) >= 1",
+        "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) = 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            "Alexis"
+          ],
+          [
+            "Gabriel"
+          ],
+          [
+            "Haley"
+          ]
+        ],
+        "table_sha256": "c48ff36a9726afeae70317848c98df2f6412a6ab8183427e9e007e48c895e250",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "Haley"
+            ],
+            [
+              "Alexis"
+            ],
+            [
+              "Jordan"
+            ]
+          ],
+          "table_sha256": "3288af34e2dfd47e5e684d7b7c451059e76b794050b4d139a2f509d1426bc295"
+        },
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "Haley"
+            ],
+            [
+              "Alexis"
+            ],
+            [
+              "Jordan"
+            ]
+          ],
+          "table_sha256": "668b03a2afb5ebb0be60f1916857f91ea9a70fdd113357acbfa435653da2d046"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        }
+      ],
+      "action": "ask_user",
+      "sql": "",
+      "references": [
+        "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) >= 1",
+        "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) = 1"
+      ],
+      "historical_match": false,
+      "note": "Do you mean students who received exactly 1 like, or students who received at least 1 like?",
+      "verified": {
+        "columns": [],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "Haley"
+            ],
+            [
+              "Alexis"
+            ],
+            [
+              "Jordan"
+            ]
+          ],
+          "table_sha256": "3288af34e2dfd47e5e684d7b7c451059e76b794050b4d139a2f509d1426bc295"
+        },
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "Haley"
+            ],
+            [
+              "Alexis"
+            ],
+            [
+              "Jordan"
+            ]
+          ],
+          "table_sha256": "668b03a2afb5ebb0be60f1916857f91ea9a70fdd113357acbfa435653da2d046"
+        }
+      ],
+      "analysis": "历史动作为 ask_user，没有提交查询表。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        }
+      ],
+      "action": "ask_user",
+      "sql": "",
+      "references": [
+        "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) >= 1",
+        "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) = 1"
+      ],
+      "historical_match": false,
+      "note": "Do you want students who received exactly one like, or students who received at least one like?",
+      "verified": {
+        "columns": [],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "Haley"
+            ],
+            [
+              "Alexis"
+            ],
+            [
+              "Jordan"
+            ]
+          ],
+          "table_sha256": "3288af34e2dfd47e5e684d7b7c451059e76b794050b4d139a2f509d1426bc295"
+        },
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "Haley"
+            ],
+            [
+              "Alexis"
+            ],
+            [
+              "Jordan"
+            ]
+          ],
+          "table_sha256": "668b03a2afb5ebb0be60f1916857f91ea9a70fdd113357acbfa435653da2d046"
+        }
+      ],
+      "analysis": "历史动作为 ask_user，没有提交查询表。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

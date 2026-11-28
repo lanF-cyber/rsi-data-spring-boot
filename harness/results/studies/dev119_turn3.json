@@ -1,0 +1,67 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV119_TURN3",
+  "ticket": "76fdc40c785b4177a2e1e5c308481aaa",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "b7f54d070207759d7f0a7b457a24ce2894e42624cad15efb8022ae55540c3a56",
+  "case": "dev119_turn3",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT a.Name AS Country FROM country a WHERE a.Continent='Asia' AND EXISTS (SELECT 1 FROM country f WHERE f.Continent='Africa' AND f.Population<a.Population) ORDER BY a.Name",
+      "questions": [
+        {
+          "id": "dev119_turn1",
+          "user": "What are the populations of every country in Africa?"
+        },
+        {
+          "id": "dev119_turn2",
+          "user": "What are the names and populations of every country in Asia?"
+        },
+        {
+          "id": "dev119_turn3",
+          "user": "List the Asian countries whose population is larger than that of at least one African country."
+        }
+      ],
+      "note": "The database classifies the British Indian Ocean Territory as part of Africa and records its population as 0, so every Asian country with a positive recorded population qualifies.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        51
+      ],
+      "rows": 51,
+      "columns": [
+        "Country"
+      ],
+      "first_rows": [
+        [
+          "Afghanistan"
+        ],
+        [
+          "Armenia"
+        ],
+        [
+          "Azerbaijan"
+        ]
+      ],
+      "table_sha256": "7824c6ea8a6f74eb01754d2e18c815952203c7e428837f659ac4b18558fa92a8",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 51,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

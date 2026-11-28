@@ -1,0 +1,103 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV206_TURN3",
+  "ticket": "85652a46e22647b199c97843197f261d",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "8df5adc7d680b2102754943a8b8dbd8f5a3525eadc7874273ffa500bac7d8dd0",
+  "case": "dev206_turn3",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, country_code FROM players WHERE player_id = 216626",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        },
+        {
+          "id": "dev206_turn2",
+          "user": "What about the oldest?"
+        },
+        {
+          "id": "dev206_turn3",
+          "user": "What is their first name and country code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "first_name",
+        "country_code"
+      ],
+      "first_rows": [
+        [
+          "Thelma",
+          "AUS"
+        ]
+      ],
+      "table_sha256": "030aab2addb570c57b357d7404823f69f3ea7d7030bbac92f865935d262162fd",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, country_code FROM players WHERE player_id = 216626",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        },
+        {
+          "id": "dev206_turn2",
+          "user": "What about the oldest?"
+        },
+        {
+          "id": "dev206_turn3",
+          "user": "What is their first name and country code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "first_name",
+        "country_code"
+      ],
+      "first_rows": [
+        [
+          "Thelma",
+          "AUS"
+        ]
+      ],
+      "table_sha256": "030aab2addb570c57b357d7404823f69f3ea7d7030bbac92f865935d262162fd",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

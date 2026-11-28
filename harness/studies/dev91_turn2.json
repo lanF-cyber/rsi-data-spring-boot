@@ -1,0 +1,68 @@
+{
+  "id": "dev91_turn2",
+  "database": "real_estate_properties",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev91_turn1",
+          "user": "What are the names of the properties with more that one room?"
+        },
+        {
+          "id": "dev91_turn2",
+          "user": "List the property names of all houses, plus apartments that have more than one room. Apply the room-count condition only to apartments."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT property_name FROM Properties WHERE TRIM(property_type_code) = 'House' OR (TRIM(property_type_code) = 'Apartment' AND CAST(room_count AS NUMERIC) > 1)",
+      "references": [
+        "SELECT property_name FROM Properties WHERE property_type_code   =   \"House\" UNION SELECT property_name FROM Properties WHERE property_type_code   =   \"Apartment\" AND room_count  >  1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "property_name"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "park"
+          ],
+          [
+            "the cole"
+          ],
+          [
+            "parc east"
+          ]
+        ],
+        "table_sha256": "bfa2e088a924ae76c9d54c0a2fe6643ea81aa65b211e980b7c2f854793d982eb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "property_name"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "longacre"
+            ],
+            [
+              "parc coliseum"
+            ],
+            [
+              "parc east"
+            ]
+          ],
+          "table_sha256": "95067339b539cb5c3fd206ff624bb726fa276269d53b070789ddff5c7c82d084"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

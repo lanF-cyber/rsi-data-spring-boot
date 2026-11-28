@@ -1,0 +1,85 @@
+{
+  "id": "dev104_turn3",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev104_turn1",
+          "user": "how many flights does United Airlines operate in USA?",
+          "follow": "how many flights does United Airlines have?"
+        },
+        {
+          "id": "dev104_turn2",
+          "user": "and how many destination airports do these flights have?"
+        },
+        {
+          "id": "dev104_turn3",
+          "user": "how many of those flights go to airport \"ASY\"?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights WHERE Airline = 1 AND DestAirport = 'ASY'",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "两版实际收到的用户消息不同",
+      "verified": {
+        "columns": [
+          "flight_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。两版实际收到的用户消息不同"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev104_turn1",
+          "user": "how many flights does United Airlines operate in USA?"
+        },
+        {
+          "id": "dev104_turn2",
+          "user": "and how many destination airports do these flights have?"
+        },
+        {
+          "id": "dev104_turn3",
+          "user": "how many of those flights go to airport \"ASY\"?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY' AND EXISTS (SELECT 1 FROM airports s WHERE TRIM(s.AirportCode)=TRIM(f.SourceAirport) AND TRIM(s.CountryAbbrev)='US') AND EXISTS (SELECT 1 FROM airports d WHERE TRIM(d.AirportCode)=TRIM(f.DestAirport) AND TRIM(d.CountryAbbrev)='US')",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "两版实际收到的用户消息不同",
+      "verified": {
+        "columns": [
+          "flight_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。两版实际收到的用户消息不同"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV203_TURN2",
+  "ticket": "258b99fe5930420da21ac61530fa6361",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "3bfef6b99d17f57e19546512a76771026746867d8d321861cc6a37712f89d8f3",
+  "case": "dev203_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, c.LifeExpectancy FROM country AS c WHERE NOT EXISTS (SELECT 1 FROM countrylanguage AS l WHERE l.CountryCode = c.Code AND l.Language = 'English' AND l.IsOfficial = 'T') ORDER BY c.Name",
+      "questions": [
+        {
+          "id": "dev203_turn1",
+          "user": "What are all of the countries where English isn't the official language?"
+        },
+        {
+          "id": "dev203_turn2",
+          "user": "What is the average life expectancy in each of those countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        195
+      ],
+      "rows": 195,
+      "columns": [
+        "Name",
+        "LifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Afghanistan",
+          45.9
+        ],
+        [
+          "Albania",
+          71.6
+        ],
+        [
+          "Algeria",
+          69.7
+        ]
+      ],
+      "table_sha256": "3a80cd3a6f91267efdf3abd05a647def204a5a7e328ee6b5dff6c4be9ca96bba",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, c.LifeExpectancy FROM country AS c WHERE NOT EXISTS (SELECT 1 FROM countrylanguage AS l WHERE l.CountryCode = c.Code AND l.Language = 'English' AND l.IsOfficial = 'T') ORDER BY c.Name",
+      "questions": [
+        {
+          "id": "dev203_turn1",
+          "user": "What are all of the countries where English isn't the official language?"
+        },
+        {
+          "id": "dev203_turn2",
+          "user": "What is the average life expectancy in each of those countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        195
+      ],
+      "rows": 195,
+      "columns": [
+        "Name",
+        "LifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Afghanistan",
+          45.9
+        ],
+        [
+          "Albania",
+          71.6
+        ],
+        [
+          "Algeria",
+          69.7
+        ]
+      ],
+      "table_sha256": "3a80cd3a6f91267efdf3abd05a647def204a5a7e328ee6b5dff6c4be9ca96bba",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 390,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

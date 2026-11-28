@@ -1,0 +1,63 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV107_TURN2",
+  "ticket": "573a8e53bb0c472abc158160f1f92b43",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "53ab70cdd339ecdb17d39f0f4e17f88f8f32d22340470b860babb9ab50068387",
+  "case": "dev107_turn2",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT t.id FROM TV_Channel AS t WHERE EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel=t.id AND trim(c.Directed_by)='Ben Jones')",
+      "questions": [
+        {
+          "id": "dev107_turn1",
+          "user": "Which TV channels do not play any cartoons by Ben Jones?  List the ids."
+        },
+        {
+          "id": "dev107_turn2",
+          "user": "And which channels play Ben Jones's cartoons?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "id"
+      ],
+      "first_rows": [
+        [
+          "700"
+        ],
+        [
+          "704"
+        ],
+        [
+          "707"
+        ]
+      ],
+      "table_sha256": "686f9352c5b2354856374b87e0ea009fc6bf7e891142fb7cd8bac41627d81831",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,112 @@
+{
+  "id": "dev101_turn3",
+  "database": "poker_player",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev101_turn1",
+          "user": "What is the money rank of the poker player with the highest earnings?"
+        },
+        {
+          "id": "dev101_turn2",
+          "user": "What is the highest earner's people ID?"
+        },
+        {
+          "id": "dev101_turn3",
+          "user": "What was their best finish?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Best_Finish FROM poker_player WHERE People_ID = 6 AND Earnings = (SELECT MAX(Earnings) FROM poker_player)",
+      "references": [
+        "SELECT Best_Finish FROM poker_player ORDER BY Earnings DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Best_Finish"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            2.0
+          ]
+        ],
+        "table_sha256": "04731fb5bb9b72ecb68d4f181e1cd7a6d49e5a18d686fb1826b6c3af4e087943",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Best_Finish"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              2.0
+            ]
+          ],
+          "table_sha256": "04731fb5bb9b72ecb68d4f181e1cd7a6d49e5a18d686fb1826b6c3af4e087943"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev101_turn1",
+          "user": "What is the money rank of the poker player with the highest earnings?"
+        },
+        {
+          "id": "dev101_turn2",
+          "user": "What is the highest earner's people ID?"
+        },
+        {
+          "id": "dev101_turn3",
+          "user": "What was their best finish?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Best_Finish FROM poker_player WHERE People_ID = 6 AND Earnings = (SELECT MAX(Earnings) FROM poker_player)",
+      "references": [
+        "SELECT Best_Finish FROM poker_player ORDER BY Earnings DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Best_Finish"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            2.0
+          ]
+        ],
+        "table_sha256": "04731fb5bb9b72ecb68d4f181e1cd7a6d49e5a18d686fb1826b6c3af4e087943",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Best_Finish"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              2.0
+            ]
+          ],
+          "table_sha256": "04731fb5bb9b72ecb68d4f181e1cd7a6d49e5a18d686fb1826b6c3af4e087943"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

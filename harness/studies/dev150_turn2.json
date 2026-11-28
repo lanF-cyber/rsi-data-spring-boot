@@ -1,0 +1,69 @@
+{
+  "id": "dev150_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev150_turn1",
+          "user": "What are the regions that use English, please?"
+        },
+        {
+          "id": "dev150_turn2",
+          "user": "What are the regions that use Dutch, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT c.Region FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE l.Language='Dutch' ORDER BY c.Region",
+      "references": [
+        "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"Dutch\""
+      ],
+      "historical_match": true,
+      "note": "Dutch is recorded as spoken in at least one country or territory in each region, whether or not it is official.",
+      "verified": {
+        "columns": [
+          "Region"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Caribbean"
+          ],
+          [
+            "North America"
+          ],
+          [
+            "Western Europe"
+          ]
+        ],
+        "table_sha256": "37cbc5018b624bf4022326f4f99319584fa1aea273608fca2bcb2d0993459e2b",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Region"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Caribbean"
+            ],
+            [
+              "Western Europe"
+            ],
+            [
+              "North America"
+            ]
+          ],
+          "table_sha256": "2e10fbacfbab8922a5c954a7978d1bd2ac35d2e627b0bd36140cedc590a0b23d"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

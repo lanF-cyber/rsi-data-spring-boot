@@ -1,0 +1,60 @@
+{
+  "id": "dev249_turn3",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev249_turn1",
+          "user": "What African country has the largest population?"
+        },
+        {
+          "id": "dev249_turn2",
+          "user": "And what is the population of Nigeria?"
+        },
+        {
+          "id": "dev249_turn3",
+          "user": "What Asian country has the largest population?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Asia' ORDER BY Population DESC LIMIT 1",
+      "references": [
+        "SELECT Name FROM country WHERE Continent   =   \"Asia\"  order by population desc limit 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "China"
+          ]
+        ],
+        "table_sha256": "604373f8ab2bb8367018edd1cb9a09c834d5c1d960df1ea3ce26fd4633a98e3d",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "China"
+            ]
+          ],
+          "table_sha256": "604373f8ab2bb8367018edd1cb9a09c834d5c1d960df1ea3ce26fd4633a98e3d"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

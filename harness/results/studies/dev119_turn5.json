@@ -1,0 +1,79 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV119_TURN5",
+  "ticket": "5548e0d0c9c1496480f519fe919ea615",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "f4ad8e0018deef8a24971d4a1723d30e0db331ed04b13a26da7a93fdde5eff0e",
+  "case": "dev119_turn5",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT a.Name AS Country, a.GovernmentForm AS \"Form of government\" FROM country AS a WHERE a.Continent = 'Asia' AND EXISTS (SELECT 1 FROM country AS f WHERE f.Continent = 'Africa' AND f.Population < a.Population) ORDER BY a.Name",
+      "questions": [
+        {
+          "id": "dev119_turn1",
+          "user": "What are the populations of every country in Africa?"
+        },
+        {
+          "id": "dev119_turn2",
+          "user": "What are the names and populations of every country in Asia?"
+        },
+        {
+          "id": "dev119_turn3",
+          "user": "List the Asian countries whose population is larger than that of at least one African country."
+        },
+        {
+          "id": "dev119_turn4",
+          "user": "For those countries, list each country name and its population."
+        },
+        {
+          "id": "dev119_turn5",
+          "user": "For those same countries, list each country name and its form of government."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        51
+      ],
+      "rows": 51,
+      "columns": [
+        "Country",
+        "Form of government"
+      ],
+      "first_rows": [
+        [
+          "Afghanistan",
+          "Islamic Emirate"
+        ],
+        [
+          "Armenia",
+          "Republic"
+        ],
+        [
+          "Azerbaijan",
+          "Federal Republic"
+        ]
+      ],
+      "table_sha256": "b355061a38c8c4665f6e4f7a07d682c823595e1fb3529b843fb16796e1f47899",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 51,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

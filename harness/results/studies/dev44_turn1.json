@@ -1,0 +1,59 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV44_TURN1",
+  "ticket": "b14ed452d1cd4c3dbf40a51e3d6e6c19",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a85278509be71569fb04b27b635172bd121d6294265e1c2f0da62e2c90f38e6b",
+  "case": "dev44_turn1",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT id FROM TV_Channel WHERE Country IN (SELECT Country FROM TV_Channel GROUP BY Country HAVING COUNT(*) > 2) ORDER BY id",
+      "questions": [
+        {
+          "id": "dev44_turn1",
+          "user": "find id of the tv channels that are from countries with more than two tv channels"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        12
+      ],
+      "rows": 12,
+      "columns": [
+        "id"
+      ],
+      "first_rows": [
+        [
+          "700"
+        ],
+        [
+          "701"
+        ],
+        [
+          "703"
+        ]
+      ],
+      "table_sha256": "535c5736ed5fa2e6cef94a56a52226ef811e095796e0c23278a5ed202a61e757",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

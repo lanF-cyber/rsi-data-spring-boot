@@ -1,0 +1,183 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV92_TURN4",
+  "ticket": "7f9775ba8e5b4bccb99cb70cf0fdfe9b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0c0a7c206f0863235582103da984bc064a93b4e558b756cb40eb463eb36bb445",
+  "case": "dev92_turn4",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights WHERE TRIM(DestAirport) = 'ASY' AND TRIM(SourceAirport) IN ('APG', 'ABR')",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        },
+        {
+          "id": "dev92_turn4",
+          "user": "Of those flights arriving in ASY, how many in total depart from either APG or ABR?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          2
+        ]
+      ],
+      "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights WHERE DestAirport = 'ASY' AND SourceAirport IN ('APG', 'ABR')",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        },
+        {
+          "id": "dev92_turn4",
+          "user": "Of those flights, how many come from APG and ABR?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "ask_user",
+      "sql": "",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        },
+        {
+          "id": "dev92_turn4",
+          "user": "Of those flights, how many come from APG and ABR?"
+        }
+      ],
+      "note": "Do you want separate counts for APG and ABR, or one combined count for flights from either airport to ASY?",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 0,
+      "columns": [],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "答后补问",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS total, COUNT(CASE WHEN TRIM(SourceAirport)='APG' THEN 1 END) AS from_APG, COUNT(CASE WHEN TRIM(SourceAirport)='ABR' THEN 1 END) AS from_ABR FROM flights WHERE TRIM(DestAirport)='ASY' AND TRIM(SourceAirport) IN ('APG','ABR')",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        },
+        {
+          "id": "dev92_turn4",
+          "user": "Of those flights, how many come from APG and ABR?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "total",
+        "from_APG",
+        "from_ABR"
+      ],
+      "first_rows": [
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "table_sha256": "3549684c9b884390534f880a63f159a497051b37579cbafa0e5e8a64ff38bb44",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

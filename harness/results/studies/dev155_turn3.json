@@ -1,0 +1,99 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV155_TURN3",
+  "ticket": "2847a166e98c4f27a3f66ee2d890ba94",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "d1d5f605026afc83fff8cd257170856dcc4376ce795c15ef4e27e375f0a4121e",
+  "case": "dev155_turn3",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(m.Id) AS car_maker_count FROM countries AS c JOIN car_makers AS m ON m.Country = c.CountryId WHERE c.CountryName = 'Germany' COLLATE NOCASE",
+      "questions": [
+        {
+          "id": "dev155_turn1",
+          "user": "Can you list the number of car makers on each continent?"
+        },
+        {
+          "id": "dev155_turn2",
+          "user": "What about the number of car makers in the country USA?"
+        },
+        {
+          "id": "dev155_turn3",
+          "user": "How about in the country Germany?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "car_maker_count"
+      ],
+      "first_rows": [
+        [
+          4
+        ]
+      ],
+      "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(m.Id) AS car_maker_count FROM countries c JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE c.CountryName = 'germany'",
+      "questions": [
+        {
+          "id": "dev155_turn1",
+          "user": "Can you list the number of car makers on each continent?"
+        },
+        {
+          "id": "dev155_turn2",
+          "user": "What about the number of car makers in the country USA?"
+        },
+        {
+          "id": "dev155_turn3",
+          "user": "How about in the country Germany?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "car_maker_count"
+      ],
+      "first_rows": [
+        [
+          4
+        ]
+      ],
+      "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

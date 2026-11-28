@@ -1,0 +1,268 @@
+{
+  "id": "dev85_turn1",
+  "database": "museum_visit",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · fe3de9d39367581aa4641180c2d1bd33",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Level_of_membership FROM visitor WHERE Name = 'Gonzalo Higuaín' COLLATE NOCASE",
+      "references": [
+        "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Level_of_membership"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Level_of_membership"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              8
+            ]
+          ],
+          "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4"
+        }
+      ],
+      "analysis": "查询返回 0 行、1 列，参考结果为 1 行、1 列。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 70dc93bd4f1154218477d2dcbb71a4d9",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+      "references": [
+        "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Level_of_membership"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            8
+          ]
+        ],
+        "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Level_of_membership"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              8
+            ]
+          ],
+          "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Level_of_membership FROM visitor WHERE Name = 'Gonzalo Higuaín' COLLATE NOCASE",
+      "references": [
+        "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+      ],
+      "historical_match": false,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "Level_of_membership"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Level_of_membership"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              8
+            ]
+          ],
+          "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4"
+        }
+      ],
+      "analysis": "查询返回 0 行、1 列，参考结果为 1 行、1 列。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+      "references": [
+        "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "Level_of_membership"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            8
+          ]
+        ],
+        "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Level_of_membership"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              8
+            ]
+          ],
+          "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+      "references": [
+        "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "Level_of_membership"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            8
+          ]
+        ],
+        "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Level_of_membership"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              8
+            ]
+          ],
+          "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+      "references": [
+        "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "Level_of_membership"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            8
+          ]
+        ],
+        "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Level_of_membership"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              8
+            ]
+          ],
+          "table_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": 1,
+  "category": "专项问次"
+}

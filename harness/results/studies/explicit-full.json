@@ -1,0 +1,199 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_EXPLICIT_FULL",
+  "ticket": "18c0f01df1454396ae7d545b59e39204",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "457626c828b0db318d338a6439a9816bcc044b304fd0113cde1ef8740da833da",
+  "case": "explicit-full",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · explicit-full · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, p.last_name, AVG(r.ranking) AS average_ranking FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id ORDER BY p.player_id",
+      "questions": [
+        {
+          "id": "explicit-full",
+          "user": "List every player's first name, last name and average ranking. Include players without ranking records, with NULL for their average ranking."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        20662
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "last_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Martina",
+          "Hingis",
+          null
+        ],
+        [
+          "Mirjana",
+          "Lucic",
+          186.76587795765877
+        ],
+        [
+          "Justine",
+          "Henin",
+          null
+        ]
+      ],
+      "table_sha256": "6d9c7339121c31c0624accc7c6cc5684e1d7f986e0ecad71330f8d51b20ab3ff",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · explicit-full · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT p.first_name, p.last_name, AVG(NULLIF(TRIM(r.ranking), '')) AS average_ranking FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id, p.first_name, p.last_name ORDER BY p.last_name, p.first_name, p.player_id",
+      "questions": [
+        {
+          "id": "explicit-full",
+          "user": "List every player's first name, last name and average ranking. Include players without ranking records, with NULL for their average ranking."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        20662
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "last_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Alaa",
+          "A A Ali",
+          null
+        ],
+        [
+          "Charlotte",
+          "Aagaard",
+          null
+        ],
+        [
+          "Anne",
+          "Aallonen",
+          null
+        ]
+      ],
+      "table_sha256": "4475e082fbaa1a0c51bcfaf792a7bbab05a21b8ea6239d7f8176f88adcdb4403",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · explicit-full · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, p.last_name, AVG(r.ranking) AS average_ranking FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id, p.first_name, p.last_name ORDER BY p.player_id",
+      "questions": [
+        {
+          "id": "explicit-full",
+          "user": "List every player's first name, last name and average ranking. Include players without ranking records, with NULL for their average ranking."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        20662
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "last_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Martina",
+          "Hingis",
+          null
+        ],
+        [
+          "Mirjana",
+          "Lucic",
+          186.76587795765877
+        ],
+        [
+          "Justine",
+          "Henin",
+          null
+        ]
+      ],
+      "table_sha256": "6d9c7339121c31c0624accc7c6cc5684e1d7f986e0ecad71330f8d51b20ab3ff",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · explicit-full · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, p.last_name, AVG(r.ranking) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id ORDER BY p.player_id",
+      "questions": [
+        {
+          "id": "explicit-full",
+          "user": "List every player's first name, last name and average ranking. Include players without ranking records, with NULL for their average ranking."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        20662
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "last_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Martina",
+          "Hingis",
+          null
+        ],
+        [
+          "Mirjana",
+          "Lucic",
+          186.76587795765877
+        ],
+        [
+          "Justine",
+          "Henin",
+          null
+        ]
+      ],
+      "table_sha256": "6d9c7339121c31c0624accc7c6cc5684e1d7f986e0ecad71330f8d51b20ab3ff",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 4,
+  "set_match": false,
+  "rows": 82648,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

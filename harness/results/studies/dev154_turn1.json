@@ -1,0 +1,59 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV154_TURN1",
+  "ticket": "3e797b71c7b44f53b7c44caa67ab95d7",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "23ab68a998a0b0fed01f61ae05909ea46335e137ef302ea056741ee70c682e2f",
+  "case": "dev154_turn1",
+  "database": "battle_death",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT d.killed FROM death AS d JOIN ship AS s ON d.caused_by_ship_id = s.id WHERE TRIM(s.tonnage) = 't' ORDER BY d.id",
+      "questions": [
+        {
+          "id": "dev154_turn1",
+          "user": "For each incident caused by a ship with tonnage code t, list the recorded number of people killed."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        11
+      ],
+      "rows": 11,
+      "columns": [
+        "killed"
+      ],
+      "first_rows": [
+        [
+          8
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "table_sha256": "8409879585efcce1029da2ace2b968e038d53e9d0981e01345f9773b09b5b953",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 11,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

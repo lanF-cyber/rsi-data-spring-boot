@@ -1,0 +1,531 @@
+{
+  "id": "dev172_turn2",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 8bf434e2afaa52449acd397ded565bf8",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        },
+        {
+          "id": "dev172_turn2",
+          "user": "What are their first and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+      "references": [
+        "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Warren",
+            "Gleichner"
+          ],
+          [
+            "Milton",
+            "Christiansen"
+          ],
+          [
+            "Deon",
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Warren",
+              "Gleichner"
+            ],
+            [
+              "Milton",
+              "Christiansen"
+            ],
+            [
+              "Deon",
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 57e67f8700045a7890b5ff8beaedb925",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        },
+        {
+          "id": "dev172_turn2",
+          "user": "What are their first and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name,s.last_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE lower(replace(trim(a.state_province_county),' ',''))='northcarolina'",
+      "references": [
+        "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Warren",
+            "Gleichner"
+          ],
+          [
+            "Milton",
+            "Christiansen"
+          ],
+          [
+            "Deon",
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Warren",
+              "Gleichner"
+            ],
+            [
+              "Milton",
+              "Christiansen"
+            ],
+            [
+              "Deon",
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        },
+        {
+          "id": "dev172_turn2",
+          "user": "What are their first and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE lower(trim(a.state_province_county)) IN ('north carolina','nc')",
+      "references": [
+        "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+      ],
+      "historical_match": false,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Warren",
+              "Gleichner"
+            ],
+            [
+              "Milton",
+              "Christiansen"
+            ],
+            [
+              "Deon",
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+        }
+      ],
+      "analysis": "查询返回 0 行、2 列，参考结果为 3 行、2 列。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        },
+        {
+          "id": "dev172_turn2",
+          "user": "What are their first and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+      "references": [
+        "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Warren",
+            "Gleichner"
+          ],
+          [
+            "Milton",
+            "Christiansen"
+          ],
+          [
+            "Deon",
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Warren",
+              "Gleichner"
+            ],
+            [
+              "Milton",
+              "Christiansen"
+            ],
+            [
+              "Deon",
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        },
+        {
+          "id": "dev172_turn2",
+          "user": "What are their first and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE a.state_province_county='NorthCarolina' ORDER BY s.last_name, s.first_name",
+      "references": [
+        "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Milton",
+            "Christiansen"
+          ],
+          [
+            "Warren",
+            "Gleichner"
+          ],
+          [
+            "Deon",
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "632b12fc3cb43c8a11a9f6e623f7c6d9c1ab5780e878005095fef19c32eb8e82",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Warren",
+              "Gleichner"
+            ],
+            [
+              "Milton",
+              "Christiansen"
+            ],
+            [
+              "Deon",
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        },
+        {
+          "id": "dev172_turn2",
+          "user": "What are their first and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON s.current_address_id = a.address_id WHERE a.state_province_county = 'NorthCarolina' ORDER BY s.last_name, s.first_name",
+      "references": [
+        "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "note": "Based on students’ current addresses.",
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Milton",
+            "Christiansen"
+          ],
+          [
+            "Warren",
+            "Gleichner"
+          ],
+          [
+            "Deon",
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "632b12fc3cb43c8a11a9f6e623f7c6d9c1ab5780e878005095fef19c32eb8e82",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Warren",
+              "Gleichner"
+            ],
+            [
+              "Milton",
+              "Christiansen"
+            ],
+            [
+              "Deon",
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        },
+        {
+          "id": "dev172_turn2",
+          "user": "What are their first and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE lower(trim(a.state_province_county)) IN ('north carolina','nc')",
+      "references": [
+        "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Warren",
+              "Gleichner"
+            ],
+            [
+              "Milton",
+              "Christiansen"
+            ],
+            [
+              "Deon",
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+        }
+      ],
+      "analysis": "查询返回 0 行、2 列，参考结果为 3 行、2 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        },
+        {
+          "id": "dev172_turn2",
+          "user": "What are their first and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+      "references": [
+        "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Warren",
+            "Gleichner"
+          ],
+          [
+            "Milton",
+            "Christiansen"
+          ],
+          [
+            "Deon",
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Warren",
+              "Gleichner"
+            ],
+            [
+              "Milton",
+              "Christiansen"
+            ],
+            [
+              "Deon",
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

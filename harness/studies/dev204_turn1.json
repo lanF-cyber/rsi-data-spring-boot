@@ -1,0 +1,86 @@
+{
+  "id": "dev204_turn1",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT FlightNo AS flight_number, Airline AS airline_id, TRIM(SourceAirport) AS origin, TRIM(DestAirport) AS destination FROM flights WHERE TRIM(SourceAirport)='CVO' AND TRIM(DestAirport)='SNA'",
+      "references": [
+        "SELECT FlightNo FROM flights where SourceAirport = \"CVO\" and DestAirport = \"SNA\""
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "flight_number",
+          "airline_id",
+          "origin",
+          "destination"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FlightNo"
+          ],
+          "rows": 0,
+          "first_rows": [],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "analysis": "查询返回 0 行、4 列，参考结果为 0 行、1 列。 历史评分接受了零行结果，本次还要求空表的列数符合参考。"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT FlightNo AS flight_number, Airline AS airline_id FROM flights WHERE TRIM(SourceAirport)='CVO' AND TRIM(DestAirport)='SNA' ORDER BY FlightNo",
+      "references": [
+        "SELECT FlightNo FROM flights where SourceAirport = \"CVO\" and DestAirport = \"SNA\""
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "flight_number",
+          "airline_id"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FlightNo"
+          ],
+          "rows": 0,
+          "first_rows": [],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "analysis": "查询返回 0 行、2 列，参考结果为 0 行、1 列。 历史评分接受了零行结果，本次还要求空表的列数符合参考。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

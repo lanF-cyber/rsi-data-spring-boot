@@ -1,0 +1,56 @@
+{
+  "id": "dev280_turn2",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev280_turn1",
+          "user": "Which countries have television channels but none of their channels airs a cartoon written by Todd Casey?"
+        },
+        {
+          "id": "dev280_turn2",
+          "user": "who directed the cartoon the rise of blue beetle  written by Michael Jelenic\t?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Directed_by FROM Cartoon WHERE lower(trim(Title,' !?.')) IN ('the rise of blue beetle','rise of the blue beetle','the rise of the blue beetle','rise of blue beetle') AND Written_by LIKE '%Michael Jelenic%'",
+      "references": [
+        "SELECT directed_by from cartoon where title  =  \"The Rise of the Blue Beetle!\" and written_by  =  \"Michael Jelenic\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Directed_by"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Ben Jones"
+          ]
+        ],
+        "table_sha256": "c1df904cd992a843214056239f2e1d8ef90a3b7afabdea785cc8f156b89cfc5f",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Directed_by"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Ben Jones"
+            ]
+          ],
+          "table_sha256": "c1df904cd992a843214056239f2e1d8ef90a3b7afabdea785cc8f156b89cfc5f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

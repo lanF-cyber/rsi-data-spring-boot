@@ -1,0 +1,59 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV150_TURN1",
+  "ticket": "54bdae60e52947618e282827d1be215b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "30b811f5f6cbc763f1885e85d53319cc6a7e9c71ecdd045dbd27a58402f59428",
+  "case": "dev150_turn1",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT c.Region FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE l.Language='English' ORDER BY c.Region",
+      "questions": [
+        {
+          "id": "dev150_turn1",
+          "user": "What are the regions that use English, please?"
+        }
+      ],
+      "note": "These regions have at least one country or territory where English is listed as a spoken language, whether or not it is official.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        20
+      ],
+      "rows": 20,
+      "columns": [
+        "Region"
+      ],
+      "first_rows": [
+        [
+          "Australia and New Zealand"
+        ],
+        [
+          "British Islands"
+        ],
+        [
+          "Caribbean"
+        ]
+      ],
+      "table_sha256": "b9da1ea72d016b7d255288fc772174ab9c116004d776d6509a07cbaf886263e5",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 20,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

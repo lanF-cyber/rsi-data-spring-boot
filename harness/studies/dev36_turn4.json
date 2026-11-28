@@ -1,0 +1,100 @@
+{
+  "id": "dev36_turn4",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        },
+        {
+          "id": "dev36_turn3",
+          "user": "Where is flight 28 going to?"
+        },
+        {
+          "id": "dev36_turn4",
+          "user": "What about flight 29?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(f.DestAirport) AS airport_code, TRIM(p.AirportName) AS airport_name, TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid LEFT JOIN airports p ON TRIM(f.DestAirport)=p.AirportCode WHERE TRIM(a.Airline)='United Airlines' AND f.FlightNo=29",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "airport_code",
+          "airport_name",
+          "city"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "APG",
+            "Phillips AAF",
+            "Aberdeen"
+          ]
+        ],
+        "table_sha256": "4fdc439027fc81a01bba301ba16183a2e10db39085b352b015666529e048cb2f",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        },
+        {
+          "id": "dev36_turn3",
+          "user": "Where is flight 28 going to?"
+        },
+        {
+          "id": "dev36_turn4",
+          "user": "What about flight 29?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(f.DestAirport) AS airport_code, TRIM(p.AirportName) AS airport_name, TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid LEFT JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE a.Airline='United Airlines' AND f.FlightNo=29",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "airport_code",
+          "airport_name",
+          "city"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "APG",
+            "Phillips AAF",
+            "Aberdeen"
+          ]
+        ],
+        "table_sha256": "4fdc439027fc81a01bba301ba16183a2e10db39085b352b015666529e048cb2f",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

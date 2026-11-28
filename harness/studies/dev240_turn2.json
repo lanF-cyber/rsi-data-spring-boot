@@ -1,0 +1,104 @@
+{
+  "id": "dev240_turn2",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · v3",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH c AS (SELECT degree_program_id, COUNT(*) AS n FROM Student_Enrolment GROUP BY degree_program_id) SELECT degree_program_id FROM c WHERE n = (SELECT MAX(n) FROM c) ORDER BY degree_program_id",
+      "references": [
+        "SELECT T1.degree_program_id  FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id   =   T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "degree_program_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            9
+          ]
+        ],
+        "table_sha256": "cdeb7c05a0964529754c21cc14bac320ed1d761e3db3f47050a402bd8a32b883",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "degree_program_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              9
+            ]
+          ],
+          "table_sha256": "cdeb7c05a0964529754c21cc14bac320ed1d761e3db3f47050a402bd8a32b883"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH n AS (SELECT p.degree_program_id, COUNT(*) AS c FROM Degree_Programs p JOIN Student_Enrolment e ON e.degree_program_id=p.degree_program_id GROUP BY p.degree_program_id) SELECT degree_program_id FROM n WHERE c=(SELECT MAX(c) FROM n) ORDER BY degree_program_id",
+      "references": [
+        "SELECT T1.degree_program_id  FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id   =   T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "degree_program_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            9
+          ]
+        ],
+        "table_sha256": "cdeb7c05a0964529754c21cc14bac320ed1d761e3db3f47050a402bd8a32b883",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "degree_program_id"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              9
+            ]
+          ],
+          "table_sha256": "cdeb7c05a0964529754c21cc14bac320ed1d761e3db3f47050a402bd8a32b883"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

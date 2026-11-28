@@ -1,0 +1,63 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV216_TURN3",
+  "ticket": "d4f6885a73f84a72bd84ae765a2e15a4",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "51f07ff1ecc0f72363904b7b499dbbff9dd46678560510cbb951fb53924799a9",
+  "case": "dev216_turn3",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "WITH gm AS (SELECT trim(m.Model) AS Model, c.Maker, CAST(trim(d.Horsepower) AS INTEGER) AS hp FROM cars_data d JOIN car_names n ON n.MakeId=d.Id JOIN model_list m ON trim(m.Model)=trim(n.Model) JOIN car_makers c ON c.Id=m.Maker WHERE trim(c.FullName)='General Motors' COLLATE NOCASE AND trim(d.Horsepower)<>'' AND trim(d.Horsepower) NOT GLOB '*[^0-9]*') SELECT Model, Maker FROM gm WHERE hp=(SELECT MAX(hp) FROM gm) ORDER BY Model, Maker",
+      "questions": [
+        {
+          "id": "dev216_turn1",
+          "user": "Which models are manufactured by the maker with the name \"General Motors\"?"
+        },
+        {
+          "id": "dev216_turn2",
+          "user": "Among the General Motors models from the previous question, which have at least one vehicle weighing more than 3500? List distinct model codes."
+        },
+        {
+          "id": "dev216_turn3",
+          "user": "Across all General Motors vehicle records, regardless of weight, return the model code and manufacturer abbreviation for the highest recorded numeric horsepower. Include any ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Model",
+        "Maker"
+      ],
+      "first_rows": [
+        [
+          "pontiac",
+          "gm"
+        ]
+      ],
+      "table_sha256": "ed5efa1a4876840b281be1ff1d9b225ebabc95d7fe1656459c1600ebff44a1c3",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

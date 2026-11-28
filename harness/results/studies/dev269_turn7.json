@@ -1,0 +1,143 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV269_TURN7",
+  "ticket": "bb1f7cbcb2794511a6781b72c330ff22",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "fbba44d1da267436119e2964120720ca92aedadc4e1d4877920918483c9d1243",
+  "case": "dev269_turn7",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName FROM car_makers m JOIN countries c ON m.Country=c.CountryId JOIN continents t ON c.Continent=t.ContId WHERE t.Continent='America' COLLATE NOCASE ORDER BY m.FullName",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        },
+        {
+          "id": "dev269_turn5",
+          "user": "how many total car manufacturers does europe have?"
+        },
+        {
+          "id": "dev269_turn6",
+          "user": "what about america?"
+        },
+        {
+          "id": "dev269_turn7",
+          "user": "what are those?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "FullName"
+      ],
+      "first_rows": [
+        [
+          "American Motor Company"
+        ],
+        [
+          "Chrysler"
+        ],
+        [
+          "Ford Motor Company"
+        ]
+      ],
+      "table_sha256": "876eea931aa31804d15df852731c4c7d68119afb2b7bdd28800eda7178ff5267",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName FROM car_makers m JOIN countries c ON CAST(m.Country AS INTEGER) = c.CountryId JOIN continents t ON c.Continent = t.ContId WHERE t.Continent = 'america' ORDER BY m.FullName",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        },
+        {
+          "id": "dev269_turn5",
+          "user": "how many total car manufacturers does europe have?"
+        },
+        {
+          "id": "dev269_turn6",
+          "user": "what about america?"
+        },
+        {
+          "id": "dev269_turn7",
+          "user": "what are those?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "FullName"
+      ],
+      "first_rows": [
+        [
+          "American Motor Company"
+        ],
+        [
+          "Chrysler"
+        ],
+        [
+          "Ford Motor Company"
+        ]
+      ],
+      "table_sha256": "876eea931aa31804d15df852731c4c7d68119afb2b7bdd28800eda7178ff5267",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

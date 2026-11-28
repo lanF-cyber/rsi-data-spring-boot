@@ -1,0 +1,118 @@
+{
+  "id": "dev247_turn2",
+  "database": "cre_Doc_Template_Mgt",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev247_turn1",
+          "user": "How many ids are in document 'Welcome to NY'?",
+          "follow": "Count the paragraphs associated with the document Welcome to NY."
+        },
+        {
+          "id": "dev247_turn2",
+          "user": "What are their texts?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Paragraph_Text FROM Paragraphs WHERE Document_ID = 80 ORDER BY Paragraph_ID",
+      "references": [
+        "SELECT T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id   =   T2.document_id WHERE T2.Document_Name   =   'Welcome to NY'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Paragraph_Text"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Japan"
+          ],
+          [
+            "Micronesia"
+          ]
+        ],
+        "table_sha256": "4ab25b6e250ad651f0b52a8e6b72a58de2474b71ab77cf7e581526077e344475",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Paragraph_Text"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Japan"
+            ],
+            [
+              "Micronesia"
+            ]
+          ],
+          "table_sha256": "4ab25b6e250ad651f0b52a8e6b72a58de2474b71ab77cf7e581526077e344475"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev247_turn1",
+          "user": "How many ids are in document 'Welcome to NY'?",
+          "follow": "Count the paragraphs associated with the document Welcome to NY."
+        },
+        {
+          "id": "dev247_turn2",
+          "user": "What are their texts?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT p.Paragraph_Text FROM Paragraphs AS p JOIN Documents AS d ON p.Document_ID = d.Document_ID WHERE d.Document_Name = 'Welcome to NY'",
+      "references": [
+        "SELECT T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id   =   T2.document_id WHERE T2.Document_Name   =   'Welcome to NY'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Paragraph_Text"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Japan"
+          ],
+          [
+            "Micronesia"
+          ]
+        ],
+        "table_sha256": "4ab25b6e250ad651f0b52a8e6b72a58de2474b71ab77cf7e581526077e344475",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Paragraph_Text"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Japan"
+            ],
+            [
+              "Micronesia"
+            ]
+          ],
+          "table_sha256": "4ab25b6e250ad651f0b52a8e6b72a58de2474b71ab77cf7e581526077e344475"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

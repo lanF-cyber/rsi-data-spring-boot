@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV191_TURN2",
+  "ticket": "dbca4e9b35a54d20834f38022f622756",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "827756771e590a232e42d0381f5ea05164922af6c8e68e5ebabd568c01fc96f3",
+  "case": "dev191_turn2",
+  "database": "pets_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT AVG(pet_age) AS average_age FROM Pets WHERE LOWER(PetType) IN ('dog', 'dogs')",
+      "questions": [
+        {
+          "id": "dev191_turn1",
+          "user": "Hey can you tell me the average age for cats?"
+        },
+        {
+          "id": "dev191_turn2",
+          "user": "What about for dogs?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "average_age"
+      ],
+      "first_rows": [
+        [
+          1.5
+        ]
+      ],
+      "table_sha256": "154067dcdb49937e96d33d8aba766aa056a43e78233bda143df62d691ff0a564",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT AVG(pet_age) AS average_age FROM Pets WHERE PetType = 'dog' AND NULLIF(TRIM(pet_age), '') IS NOT NULL",
+      "questions": [
+        {
+          "id": "dev191_turn1",
+          "user": "Hey can you tell me the average age for cats?"
+        },
+        {
+          "id": "dev191_turn2",
+          "user": "What about for dogs?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "average_age"
+      ],
+      "first_rows": [
+        [
+          1.5
+        ]
+      ],
+      "table_sha256": "154067dcdb49937e96d33d8aba766aa056a43e78233bda143df62d691ff0a564",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

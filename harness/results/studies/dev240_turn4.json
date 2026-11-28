@@ -1,0 +1,107 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV240_TURN4",
+  "ticket": "1895f80ee8954bfc8b00d3fbd53b00f9",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "7d08766059d717488357ff1cd669abf8db4e0ba360c223a96f9c14766d86aa26",
+  "case": "dev240_turn4",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT e.student_id) AS student_count FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id=e.degree_program_id WHERE p.degree_program_id=9 AND TRIM(p.degree_summary_name)='Master'",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        },
+        {
+          "id": "dev240_turn4",
+          "user": "In program ID 9, how many distinct students are enrolled in it as a Master's program?"
+        }
+      ],
+      "note": "Program 9 is classified as Bachelor, not Master.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT s.student_id) AS student_count FROM Degree_Programs p JOIN Student_Enrolment e ON e.degree_program_id=p.degree_program_id JOIN Students s ON s.student_id=e.student_id WHERE p.degree_program_id=9 AND TRIM(p.degree_summary_name)='Master'",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        },
+        {
+          "id": "dev240_turn4",
+          "user": "In program ID 9, how many distinct students are enrolled in it as a Master's program?"
+        }
+      ],
+      "note": "Program 9 is listed as Bachelor, not Master.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

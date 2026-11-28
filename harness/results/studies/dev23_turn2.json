@@ -1,0 +1,67 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV23_TURN2",
+  "ticket": "b99cdb5b1d5e4670affb1cecf3702e30",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "c6c44940a5dbc203edef3707f9c1ff614cfe298d9f28d9c6c9a5c70a9e30e87f",
+  "case": "dev23_turn2",
+  "database": "concert_singer",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT s.Name AS stadium_name, COUNT(c.concert_ID) AS concert_count FROM stadium s LEFT JOIN concert c ON CAST(TRIM(c.Stadium_ID) AS INTEGER)=s.Stadium_ID GROUP BY s.Stadium_ID,s.Name ORDER BY concert_count DESC,s.Name",
+      "questions": [
+        {
+          "id": "dev23_turn1",
+          "user": "how many concert are presented on the table"
+        },
+        {
+          "id": "dev23_turn2",
+          "user": "show the stadium name and the number of concerts in each stadium"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "stadium_name",
+        "concert_count"
+      ],
+      "first_rows": [
+        [
+          "Somerset Park",
+          2
+        ],
+        [
+          "Balmoor",
+          1
+        ],
+        [
+          "Glebe Park",
+          1
+        ]
+      ],
+      "table_sha256": "9a1fbc764d892420167c5b598db3f5ccbe5fb64a6a3fb95e368c71f2b317333e",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 9,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

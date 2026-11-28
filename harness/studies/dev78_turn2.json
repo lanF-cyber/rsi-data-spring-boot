@@ -1,0 +1,144 @@
+{
+  "id": "dev78_turn2",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev78_turn1",
+          "user": "Can you show me the names of teachers with the course id for the courses they teach?"
+        },
+        {
+          "id": "dev78_turn2",
+          "user": "Show me the teacher id with the number of courses they teach."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Teacher_ID, COUNT(Course_ID) AS course_count FROM course_arrange WHERE Teacher_ID IN (SELECT Teacher_ID FROM teacher) GROUP BY Teacher_ID",
+      "references": [
+        "SELECT a.Teacher_ID, COUNT(DISTINCT a.Course_ID) FROM Course_Arrange a GROUP BY a.Teacher_ID"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Teacher_ID",
+          "course_count"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "table_sha256": "54c99aadcb4a983c0dc863f1ccde7875c40a1b60894bfc5e680c88c6571f2e47",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Teacher_ID",
+            "COUNT(DISTINCT a.Course_ID)"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "table_sha256": "54c99aadcb4a983c0dc863f1ccde7875c40a1b60894bfc5e680c88c6571f2e47"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev78_turn1",
+          "user": "Can you show me the names of teachers with the course id for the courses they teach?"
+        },
+        {
+          "id": "dev78_turn2",
+          "user": "Show me the teacher id with the number of courses they teach."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Teacher_ID, COUNT(DISTINCT a.Course_ID) AS course_count FROM teacher AS t JOIN course_arrange AS a ON a.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID",
+      "references": [
+        "SELECT a.Teacher_ID, COUNT(DISTINCT a.Course_ID) FROM Course_Arrange a GROUP BY a.Teacher_ID"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Teacher_ID",
+          "course_count"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "table_sha256": "54c99aadcb4a983c0dc863f1ccde7875c40a1b60894bfc5e680c88c6571f2e47",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Teacher_ID",
+            "COUNT(DISTINCT a.Course_ID)"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "table_sha256": "54c99aadcb4a983c0dc863f1ccde7875c40a1b60894bfc5e680c88c6571f2e47"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

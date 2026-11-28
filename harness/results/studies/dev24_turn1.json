@@ -1,0 +1,53 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV24_TURN1",
+  "ticket": "93dd0a122718472aba1598ec6e4c08a2",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "be933893efc168dabfe96c155c338ff6ec0457be27b6a882b2d742c8888fd09d",
+  "case": "dev24_turn1",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS treatment_type_count FROM Treatment_Types",
+      "questions": [
+        {
+          "id": "dev24_turn1",
+          "user": "How many different treatments are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "treatment_type_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

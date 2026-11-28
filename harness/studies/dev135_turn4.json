@@ -1,0 +1,176 @@
+{
+  "id": "dev135_turn4",
+  "database": "dog_kennels",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        },
+        {
+          "id": "dev135_turn4",
+          "user": "What breed of dog is bessie?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Breeds b ON TRIM(d.breed_code)=TRIM(b.breed_code) WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA') AND LOWER(TRIM(d.name))='bessie'",
+      "references": [
+        "SELECT T2.breed_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T2.name  =  \"Bessie\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "breed_name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Bulldog"
+          ]
+        ],
+        "table_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "breed_code"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "BUL"
+            ]
+          ],
+          "table_sha256": "cf3fc80a6fbd0dfd970ed7d4959f6e8397b91332b3afa8470dcad853e9f1a940"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev135-1 · v3",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        },
+        {
+          "id": "dev135_turn4",
+          "user": "What breed of dog is bessie?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Breeds b ON TRIM(d.breed_code)=TRIM(b.breed_code) WHERE d.name='Bessie' AND o.first_name='Melisa' AND o.last_name='DuBuque' AND UPPER(TRIM(o.state)) IN ('VA','VIRGINIA')",
+      "references": [
+        "SELECT T2.breed_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T2.name  =  \"Bessie\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "breed_name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Bulldog"
+          ]
+        ],
+        "table_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "breed_code"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "BUL"
+            ]
+          ],
+          "table_sha256": "cf3fc80a6fbd0dfd970ed7d4959f6e8397b91332b3afa8470dcad853e9f1a940"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev135-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        },
+        {
+          "id": "dev135_turn4",
+          "user": "What breed of dog is bessie?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON o.owner_id=d.owner_id JOIN Breeds b ON b.breed_code=d.breed_code WHERE trim(o.state)='Virginia' COLLATE NOCASE AND d.name='Bessie' COLLATE NOCASE",
+      "references": [
+        "SELECT T2.breed_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T2.name  =  \"Bessie\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "breed_name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Bulldog"
+          ]
+        ],
+        "table_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "breed_code"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "BUL"
+            ]
+          ],
+          "table_sha256": "cf3fc80a6fbd0dfd970ed7d4959f6e8397b91332b3afa8470dcad853e9f1a940"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

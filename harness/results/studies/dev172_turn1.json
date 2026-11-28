@@ -1,0 +1,203 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV172_TURN1",
+  "ticket": "45da3d1a827d48e28a4b0da0787422e7",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "faeed419f1006f98d095f91f549abbd4a6dd169eb9e41d8062eaed7de32ba939",
+  "case": "dev172_turn1",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 8bf434e2afaa52449acd397ded565bf8",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON a.address_id=s.current_address_id WHERE a.state_province_county='NorthCarolina'",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 57e67f8700045a7890b5ff8beaedb925",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE lower(replace(trim(a.state_province_county),' ',''))='northcarolina'",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE lower(trim(a.state_province_county)) IN ('north carolina','nc')",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        }
+      ],
+      "note": "Based on students’ current addresses.",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE a.state_province_county='NorthCarolina'",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        }
+      ],
+      "note": "Based on students’ current addresses.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON s.current_address_id = a.address_id WHERE a.state_province_county = 'NorthCarolina'",
+      "questions": [
+        {
+          "id": "dev172_turn1",
+          "user": "how many students live in North Carolina?"
+        }
+      ],
+      "note": "Based on students’ current addresses.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 5,
+  "graded": 6,
+  "set_match": false,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

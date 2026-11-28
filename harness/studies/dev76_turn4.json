@@ -1,0 +1,200 @@
+{
+  "id": "dev76_turn4",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        },
+        {
+          "id": "dev76_turn4",
+          "user": "what about id 7?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students WHERE student_id = 7",
+      "references": [
+        "SELECT DISTINCT t1.first_name, t1.middle_name, t1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE t1.student_id  =  7"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "middle_name",
+          "last_name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Frida",
+            "Aisha",
+            "Huel"
+          ]
+        ],
+        "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "middle_name",
+            "last_name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Frida",
+              "Aisha",
+              "Huel"
+            ]
+          ],
+          "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        },
+        {
+          "id": "dev76_turn4",
+          "user": "what about id 7?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students WHERE student_id = 7",
+      "references": [
+        "SELECT DISTINCT t1.first_name, t1.middle_name, t1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE t1.student_id  =  7"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "middle_name",
+          "last_name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Frida",
+            "Aisha",
+            "Huel"
+          ]
+        ],
+        "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "middle_name",
+            "last_name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Frida",
+              "Aisha",
+              "Huel"
+            ]
+          ],
+          "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        },
+        {
+          "id": "dev76_turn4",
+          "user": "what about id 7?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students WHERE student_id = 7",
+      "references": [
+        "SELECT DISTINCT t1.first_name, t1.middle_name, t1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE t1.student_id  =  7"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "middle_name",
+          "last_name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Frida",
+            "Aisha",
+            "Huel"
+          ]
+        ],
+        "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "middle_name",
+            "last_name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Frida",
+              "Aisha",
+              "Huel"
+            ]
+          ],
+          "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

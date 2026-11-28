@@ -1,0 +1,113 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV71_TURN1",
+  "ticket": "8ab6a5d685e346ea8dc43d5151ed180e",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "628dc2b0e2d8fbfa8fe3afa6c84a7d2186971efceae3fefee01203027b0e8dea",
+  "case": "dev71_turn1",
+  "database": "pets_1",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          34
+        ]
+      ],
+      "table_sha256": "6c96017b4c58bc8ca8a4131843972b7ba1296c6d3b74dd564b55a83faef99f1d",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          34
+        ]
+      ],
+      "table_sha256": "6c96017b4c58bc8ca8a4131843972b7ba1296c6d3b74dd564b55a83faef99f1d",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          34
+        ]
+      ],
+      "table_sha256": "6c96017b4c58bc8ca8a4131843972b7ba1296c6d3b74dd564b55a83faef99f1d",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 3,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

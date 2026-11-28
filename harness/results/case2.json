@@ -2,7 +2,7 @@
   "case": 2,
   "question_id": "dev92_turn2",
   "database": "flight_2",
-  "title": "省略的主语是机场",
+  "title": "统计有始发航班的机场",
   "questions": [
     {
       "id": "dev92_turn1",
@@ -13,7 +13,7 @@
       "user": "How many have departing flights?"
     }
   ],
-  "reason": "上一问数机场，本轮省略了主语。两版都找对了对象，旧查询连接机场码时漏掉空格。对齐存值后，应计 100 个有始发航班的机场。",
+  "reason": "首轮查询机场总数，续问省略了主语。两版都以机场为计数对象。旧查询直接关联机场代码，遗漏了带空格的始发代码。对齐两个字段后，统计至少有一班航班从当地起飞的机场。",
   "before": {
     "ticket": "dd58d28f4401596a922bc6d06e147875",
     "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE f.SourceAirport = a.AirportCode)",
@@ -41,7 +41,7 @@
   "flow": "@training.cosql/FLOW_CASE2",
   "replay": {
     "mode": "replay",
-    "ticket": "115bbade55e841f89b586020a32df8ed",
+    "ticket": "b3eb22e8f4994370ae1e6cbf0e662a4d",
     "receipt_checked": true,
     "model": null,
     "model_calls": 0,
@@ -65,11 +65,11 @@
   },
   "live": {
     "mode": "live",
-    "ticket": "644916868b514064935b9a65d67fa7fe",
+    "ticket": "9e65b6b1f72440788cece3d15149a596",
     "receipt_checked": true,
     "model": "gpt-6.2-sol",
     "model_calls": 2,
-    "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport) = TRIM(a.AirportCode))",
+    "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
     "columns": [
       "airport_count"
     ],
@@ -86,5 +86,6 @@
       "requested": "How many"
     },
     "output_span": ""
-  }
+  },
+  "result_summary": "机场数由 0 个变为 100 个。"
 }

@@ -1,0 +1,121 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV226_TURN2",
+  "ticket": "8a5126b4b51d43eea153af502b5e934f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "ab48294b4227b54661b1f90930a2927239d109fba8febfac2ef3a1c60901233d",
+  "case": "dev226_turn2",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Airline) AS AirlineCount FROM flights WHERE TRIM(SourceAirport) = 'APG'",
+      "questions": [
+        {
+          "id": "dev226_turn1",
+          "user": "List the distinct destination airport codes of all United Airlines flights. Omit surrounding spaces from the codes."
+        },
+        {
+          "id": "dev226_turn2",
+          "user": "How many airlines have flights departing from APG?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "AirlineCount"
+      ],
+      "first_rows": [
+        [
+          7
+        ]
+      ],
+      "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Airline) AS airline_count FROM flights WHERE SourceAirport = 'APG'",
+      "questions": [
+        {
+          "id": "dev226_turn1",
+          "user": "What is the destination airport of  United Airlines?"
+        },
+        {
+          "id": "dev226_turn2",
+          "user": "How many airlines have flights departing from APG?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "airline_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Airline) AS airline_count FROM flights WHERE SourceAirport = ' APG'",
+      "questions": [
+        {
+          "id": "dev226_turn1",
+          "user": "What is the destination airport of  United Airlines?"
+        },
+        {
+          "id": "dev226_turn2",
+          "user": "How many airlines have flights departing from APG?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "airline_count"
+      ],
+      "first_rows": [
+        [
+          7
+        ]
+      ],
+      "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,148 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV17_TURN3",
+  "ticket": "e2312142175648d495181a71bede6643",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "f1ff18b9a802ed24b7383eba3d0954f389ad5ce9748fb6a770b1e3e1e59223b9",
+  "case": "dev17_turn3",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT 'Vehicle ID' AS ID_type, TRIM(Make) AS Name FROM car_names WHERE MakeId=2 UNION ALL SELECT 'Model ID', TRIM(Model) FROM model_list WHERE ModelId=2 UNION ALL SELECT 'Maker ID', FullName FROM car_makers WHERE Id=2",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        },
+        {
+          "id": "dev17_turn3",
+          "user": "what is the name of the id 2?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 3 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 3,
+      "columns": [
+        "ID_type",
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Vehicle ID",
+          "buick skylark 320"
+        ],
+        [
+          "Model ID",
+          "audi"
+        ],
+        [
+          "Maker ID",
+          "Volkswagen"
+        ]
+      ],
+      "table_sha256": "71d8984e785f13d4e91a3b99b3fc1f5ccd3ed428931c8c9930d851e3452205b0",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT Make FROM car_names WHERE MakeId=2",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        },
+        {
+          "id": "dev17_turn3",
+          "user": "what is the name of the id 2?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Make"
+      ],
+      "first_rows": [
+        [
+          "buick skylark 320"
+        ]
+      ],
+      "table_sha256": "bf7eb04be8438da8d1ffea40c538c989ec11a60b5a18ff1da8cb8b881e081557",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT FullName FROM car_makers WHERE Id = 2",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        },
+        {
+          "id": "dev17_turn3",
+          "user": "what is the name of the id 2?",
+          "follow": "carmaker?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "FullName"
+      ],
+      "first_rows": [
+        [
+          "Volkswagen"
+        ]
+      ],
+      "table_sha256": "37c93464bf1fd44b99dea13ae0ed890bff8362b84d540608b879c704e9440d7e",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 3,
+  "set_match": false,
+  "rows": 5,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

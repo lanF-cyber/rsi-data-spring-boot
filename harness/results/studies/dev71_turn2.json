@@ -1,0 +1,140 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV71_TURN2",
+  "ticket": "26e4c56ec9cf412bb5ed19f9e5fc1fc7",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "00a5d05502b48dde48e872b58c0d6690ee297e303ef81053b22c0bd218b518ec",
+  "case": "dev71_turn2",
+  "database": "pets_1",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT Age FROM Student WHERE LName = 'Smith'",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        },
+        {
+          "id": "dev71_turn2",
+          "user": "How old is the student whose last name is 'Smith’?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Age"
+      ],
+      "first_rows": [
+        [
+          18
+        ],
+        [
+          20
+        ]
+      ],
+      "table_sha256": "0d406274e87aeec0318921b14ddd8e29c08db9cab38c3861db5b1a446291ab3f",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT Fname || ' ' || LName AS candidate, Age FROM Student WHERE LName = 'Smith' ORDER BY Fname",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        },
+        {
+          "id": "dev71_turn2",
+          "user": "How old is the student whose last name is 'Smith’?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "candidate",
+        "Age"
+      ],
+      "first_rows": [
+        [
+          "Linda Smith",
+          18
+        ],
+        [
+          "Sarah Smith",
+          20
+        ]
+      ],
+      "table_sha256": "79c66d3ac8e25eeb4884b895015a768a842248c7ee71b2faa39d640388f45b39",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT Fname AS candidate, Age FROM Student WHERE trim(LName) COLLATE NOCASE = 'Smith'",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        },
+        {
+          "id": "dev71_turn2",
+          "user": "How old is the student whose last name is 'Smith’?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "candidate",
+        "Age"
+      ],
+      "first_rows": [
+        [
+          "Linda",
+          18
+        ],
+        [
+          "Sarah",
+          20
+        ]
+      ],
+      "table_sha256": "f52a18228c4ba68859c37352147cfa48613c13027b773c0dea9c122cd9742682",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 3,
+  "set_match": false,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

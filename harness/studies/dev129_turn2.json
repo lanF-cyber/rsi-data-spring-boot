@@ -1,0 +1,257 @@
+{
+  "id": "dev129_turn2",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · v3",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.result FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.id",
+      "references": [
+        "SELECT RESULT  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "result"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Bulgarian victory"
+          ],
+          [
+            "Bulgarian victory"
+          ],
+          [
+            "Bulgarian victory"
+          ]
+        ],
+        "table_sha256": "b7da92bbac121dc116fae66fd26d9051024a065d9626cf843c02603ad97fb71d",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "result"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Bulgarian victory"
+            ],
+            [
+              "Bulgarian victory"
+            ],
+            [
+              "Bulgarian victory"
+            ]
+          ],
+          "table_sha256": "b7da92bbac121dc116fae66fd26d9051024a065d9626cf843c02603ad97fb71d"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.result FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.name",
+      "references": [
+        "SELECT RESULT  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": true,
+      "note": "Results are listed in the same battle order as before.",
+      "verified": {
+        "columns": [
+          "result"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Bulgarian victory"
+          ],
+          [
+            "Bulgarian victory"
+          ],
+          [
+            "Bulgarian victory"
+          ]
+        ],
+        "table_sha256": "b7da92bbac121dc116fae66fd26d9051024a065d9626cf843c02603ad97fb71d",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "result"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Bulgarian victory"
+            ],
+            [
+              "Bulgarian victory"
+            ],
+            [
+              "Bulgarian victory"
+            ]
+          ],
+          "table_sha256": "b7da92bbac121dc116fae66fd26d9051024a065d9626cf843c02603ad97fb71d"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.result FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "references": [
+        "SELECT RESULT  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "name",
+          "result"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "Bulgarian victory"
+          ],
+          [
+            "Battle of Serres",
+            "Bulgarian victory"
+          ],
+          [
+            "Battle of Rusion",
+            "Bulgarian victory"
+          ]
+        ],
+        "table_sha256": "4f0995993b719c15d63bce0f9b06ac0397c137d4f41427f8631cab5c162347f7",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "result"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Bulgarian victory"
+            ],
+            [
+              "Bulgarian victory"
+            ],
+            [
+              "Bulgarian victory"
+            ]
+          ],
+          "table_sha256": "b7da92bbac121dc116fae66fd26d9051024a065d9626cf843c02603ad97fb71d"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.result FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "references": [
+        "SELECT RESULT  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "name",
+          "result"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "Bulgarian victory"
+          ],
+          [
+            "Battle of Serres",
+            "Bulgarian victory"
+          ],
+          [
+            "Battle of Rusion",
+            "Bulgarian victory"
+          ]
+        ],
+        "table_sha256": "4f0995993b719c15d63bce0f9b06ac0397c137d4f41427f8631cab5c162347f7",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "result"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Bulgarian victory"
+            ],
+            [
+              "Bulgarian victory"
+            ],
+            [
+              "Bulgarian victory"
+            ]
+          ],
+          "table_sha256": "b7da92bbac121dc116fae66fd26d9051024a065d9626cf843c02603ad97fb71d"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

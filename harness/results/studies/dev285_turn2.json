@@ -1,0 +1,63 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV285_TURN2",
+  "ticket": "dad3b7e3476f4e8bb0befbb7eebee008",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "156f0bff31fe4780a2531db522cfc81cecf6ad3273010ab3bc5ab36ddc26ede2",
+  "case": "dev285_turn2",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT Course FROM course ORDER BY Course_ID",
+      "questions": [
+        {
+          "id": "dev285_turn1",
+          "user": "how many course id numbers"
+        },
+        {
+          "id": "dev285_turn2",
+          "user": "what are the courses"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        10
+      ],
+      "rows": 10,
+      "columns": [
+        "Course"
+      ],
+      "first_rows": [
+        [
+          "Language Arts"
+        ],
+        [
+          "Math"
+        ],
+        [
+          "Science"
+        ]
+      ],
+      "table_sha256": "1b9d95a87467c3be86a18163568b4dd2fd29ea9ae8ff47491966eaf82d57f3c3",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 10,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

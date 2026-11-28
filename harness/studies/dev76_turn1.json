@@ -1,0 +1,52 @@
+{
+  "id": "dev76_turn1",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT e.student_id) AS student_count FROM Student_Enrolment e JOIN Degree_Programs d ON e.degree_program_id=d.degree_program_id WHERE TRIM(d.degree_summary_name)='Bachelor'",
+      "references": [
+        "SELECT COUNT(DISTINCT e.student_id) FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id = e.degree_program_id WHERE p.degree_summary_name = 'Bachelor'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            5
+          ]
+        ],
+        "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(DISTINCT e.student_id)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              5
+            ]
+          ],
+          "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

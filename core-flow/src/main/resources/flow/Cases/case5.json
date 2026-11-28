@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE5",
   "name": "FLOW_CASE5",
   "type": "flow",
-  "title": "从抵达切换为始发",
+  "title": "统计从 Aberdeen 始发的航班",
   "description": "dev111_turn2 · flight_2",
   "params": [
     {

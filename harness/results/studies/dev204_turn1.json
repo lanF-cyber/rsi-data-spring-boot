@@ -1,0 +1,79 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV204_TURN1",
+  "ticket": "5b0d271dd1754711b35e8939e5582338",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "73ed518c0cd808f385abca94251d75db11065888ff55642386634abc4b04954f",
+  "case": "dev204_turn1",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT FlightNo AS flight_number, Airline AS airline_id, TRIM(SourceAirport) AS origin, TRIM(DestAirport) AS destination FROM flights WHERE TRIM(SourceAirport)='CVO' AND TRIM(DestAirport)='SNA'",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、4 列，参考结果为 0 行、1 列。 历史评分接受了零行结果，本次还要求空表的列数符合参考。",
+      "reference_rows": [
+        0
+      ],
+      "rows": 0,
+      "columns": [
+        "flight_number",
+        "airline_id",
+        "origin",
+        "destination"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT FlightNo AS flight_number, Airline AS airline_id FROM flights WHERE TRIM(SourceAirport)='CVO' AND TRIM(DestAirport)='SNA' ORDER BY FlightNo",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、2 列，参考结果为 0 行、1 列。 历史评分接受了零行结果，本次还要求空表的列数符合参考。",
+      "reference_rows": [
+        0
+      ],
+      "rows": 0,
+      "columns": [
+        "flight_number",
+        "airline_id"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 2,
+  "set_match": false,
+  "rows": 0,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

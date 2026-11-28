@@ -1,0 +1,296 @@
+{
+  "id": "dev12_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev12-1 · v3",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        },
+        {
+          "id": "dev12_turn2",
+          "user": "Hmm, I also want to know their GNP and population."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name, GNP, Population FROM country WHERE GovernmentForm = 'US Territory' ORDER BY Name",
+      "references": [
+        "SELECT GNP, population FROM country WHERE GovernmentForm   =   \"US Territory\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Name",
+          "GNP",
+          "Population"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "American Samoa",
+            334.0,
+            68000
+          ],
+          [
+            "Guam",
+            1197.0,
+            168000
+          ],
+          [
+            "Virgin Islands, U.S.",
+            0.0,
+            93000
+          ]
+        ],
+        "table_sha256": "c7e863959b99998952fcf6ad1e28fdacf2d83e160a14aebff1b2ca458f015b07",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GNP",
+            "Population"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              334.0,
+              68000
+            ],
+            [
+              1197.0,
+              168000
+            ],
+            [
+              0.0,
+              93000
+            ]
+          ],
+          "table_sha256": "cfaf3476434dfc3dddc2ab325c343096d29c426e99767e490e07193bfd0e2bb7"
+        }
+      ],
+      "analysis": "查询返回 3 行、3 列，参考结果为 3 行、2 列。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev12-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        },
+        {
+          "id": "dev12_turn2",
+          "user": "Hmm, I also want to know their GNP and population."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name, GNP, Population FROM country WHERE GovernmentForm = 'US Territory' ORDER BY Name",
+      "references": [
+        "SELECT GNP, population FROM country WHERE GovernmentForm   =   \"US Territory\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Name",
+          "GNP",
+          "Population"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "American Samoa",
+            334.0,
+            68000
+          ],
+          [
+            "Guam",
+            1197.0,
+            168000
+          ],
+          [
+            "Virgin Islands, U.S.",
+            0.0,
+            93000
+          ]
+        ],
+        "table_sha256": "c7e863959b99998952fcf6ad1e28fdacf2d83e160a14aebff1b2ca458f015b07",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GNP",
+            "Population"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              334.0,
+              68000
+            ],
+            [
+              1197.0,
+              168000
+            ],
+            [
+              0.0,
+              93000
+            ]
+          ],
+          "table_sha256": "cfaf3476434dfc3dddc2ab325c343096d29c426e99767e490e07193bfd0e2bb7"
+        }
+      ],
+      "analysis": "查询返回 3 行、3 列，参考结果为 3 行、2 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        },
+        {
+          "id": "dev12_turn2",
+          "user": "Hmm, I also want to know their GNP and population."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name, GNP, Population FROM country WHERE GovernmentForm = 'US Territory' COLLATE NOCASE",
+      "references": [
+        "SELECT GNP, population FROM country WHERE GovernmentForm   =   \"US Territory\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Name",
+          "GNP",
+          "Population"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "American Samoa",
+            334.0,
+            68000
+          ],
+          [
+            "Guam",
+            1197.0,
+            168000
+          ],
+          [
+            "Virgin Islands, U.S.",
+            0.0,
+            93000
+          ]
+        ],
+        "table_sha256": "c7e863959b99998952fcf6ad1e28fdacf2d83e160a14aebff1b2ca458f015b07",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GNP",
+            "Population"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              334.0,
+              68000
+            ],
+            [
+              1197.0,
+              168000
+            ],
+            [
+              0.0,
+              93000
+            ]
+          ],
+          "table_sha256": "cfaf3476434dfc3dddc2ab325c343096d29c426e99767e490e07193bfd0e2bb7"
+        }
+      ],
+      "analysis": "查询返回 3 行、3 列，参考结果为 3 行、2 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        },
+        {
+          "id": "dev12_turn2",
+          "user": "Hmm, I also want to know their GNP and population."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name, GNP, Population FROM country WHERE GovernmentForm = 'US Territory' ORDER BY Name;",
+      "references": [
+        "SELECT GNP, population FROM country WHERE GovernmentForm   =   \"US Territory\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Name",
+          "GNP",
+          "Population"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "American Samoa",
+            334.0,
+            68000
+          ],
+          [
+            "Guam",
+            1197.0,
+            168000
+          ],
+          [
+            "Virgin Islands, U.S.",
+            0.0,
+            93000
+          ]
+        ],
+        "table_sha256": "c7e863959b99998952fcf6ad1e28fdacf2d83e160a14aebff1b2ca458f015b07",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GNP",
+            "Population"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              334.0,
+              68000
+            ],
+            [
+              1197.0,
+              168000
+            ],
+            [
+              0.0,
+              93000
+            ]
+          ],
+          "table_sha256": "cfaf3476434dfc3dddc2ab325c343096d29c426e99767e490e07193bfd0e2bb7"
+        }
+      ],
+      "analysis": "查询返回 3 行、3 列，参考结果为 3 行、2 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

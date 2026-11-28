@@ -1,0 +1,213 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV135_TURN3",
+  "ticket": "a8f22e5d9ac94958a2a4fbc14792ec64",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "183b6ebb4fa0d763099f55a990b21bfd509beeac78462cf94add0e7dd84112e4",
+  "case": "dev135_turn3",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT d.name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA')",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Bessie"
+        ]
+      ],
+      "table_sha256": "583d7adb28cb56903f702e1035b14a47d285b51a1e06d763dd6de826b025307f",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev135-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT d.name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA') AND o.first_name='Melisa' AND o.last_name='DuBuque'",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Bessie"
+        ]
+      ],
+      "table_sha256": "583d7adb28cb56903f702e1035b14a47d285b51a1e06d763dd6de826b025307f",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev135-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT d.name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id WHERE trim(o.state)='Virginia' COLLATE NOCASE",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Bessie"
+        ]
+      ],
+      "table_sha256": "583d7adb28cb56903f702e1035b14a47d285b51a1e06d763dd6de826b025307f",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT d.name FROM Dogs AS d JOIN Owners AS o ON d.owner_id = o.owner_id WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA') AND o.first_name = 'Melisa' AND o.last_name = 'DuBuque'",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Bessie"
+        ]
+      ],
+      "table_sha256": "583d7adb28cb56903f702e1035b14a47d285b51a1e06d763dd6de826b025307f",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT d.name FROM Dogs AS d JOIN Owners AS o ON d.owner_id = o.owner_id WHERE o.state = 'Virginia';",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Bessie"
+        ]
+      ],
+      "table_sha256": "583d7adb28cb56903f702e1035b14a47d285b51a1e06d763dd6de826b025307f",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 5,
+  "graded": 5,
+  "set_match": true,
+  "rows": 5,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,305 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV238_TURN2",
+  "ticket": "becc9d392efa423d8f20a8ea3e9b23ba",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "bf4ddfbcb9a19f417c8a775add17318a2948f32c34cfe35ba33e2db0ca87b268",
+  "case": "dev238_turn2",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · e15a77f818de57debb8add9897ef2026",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS abandoned_dogs_without_treatment FROM Dogs AS d WHERE UPPER(d.abandoned_yn) = 'Y' AND NOT EXISTS (SELECT 1 FROM Treatments AS t WHERE t.dog_id = d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "abandoned_dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 62911742da7a54d4a72d30b488c74263",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(CASE WHEN d.abandoned_yn='1' THEN 1 END) AS code_1_count, COUNT(CASE WHEN d.abandoned_yn='0' THEN 1 END) AS code_0_count FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "code_1_count",
+        "code_0_count"
+      ],
+      "first_rows": [
+        [
+          0,
+          6
+        ]
+      ],
+      "table_sha256": "a2faaf7621329d52dc3e1a7da122fd5a43707b0b0ea768bc1365ca2230d178d4",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev238-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(d.abandoned_yn) AS abandoned_code, COUNT(*) AS dog_count FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id) GROUP BY TRIM(d.abandoned_yn)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        }
+      ],
+      "note": "The database stores abandonment as a code without a verified yes/no mapping.",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "abandoned_code",
+        "dog_count"
+      ],
+      "first_rows": [
+        [
+          "0",
+          6
+        ]
+      ],
+      "table_sha256": "51e54778a1044f7b35cbd2208ed57ccbf2605e4087a1aa5c587296e22fc01c30",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev238-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT abandoned_yn, COUNT(*) AS dog_count FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id) GROUP BY abandoned_yn",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        }
+      ],
+      "note": "The database stores abandonment as a code whose meaning is not confirmed.",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "abandoned_yn",
+        "dog_count"
+      ],
+      "first_rows": [
+        [
+          "0",
+          6
+        ]
+      ],
+      "table_sha256": "51e54778a1044f7b35cbd2208ed57ccbf2605e4087a1aa5c587296e22fc01c30",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(CASE WHEN abandoned_yn='1' THEN 1 END) AS flag_1, COUNT(CASE WHEN abandoned_yn='0' THEN 1 END) AS flag_0 FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        }
+      ],
+      "note": "The database does not define which flag means abandoned.",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flag_1",
+        "flag_0"
+      ],
+      "first_rows": [
+        [
+          0,
+          6
+        ]
+      ],
+      "table_sha256": "a2faaf7621329d52dc3e1a7da122fd5a43707b0b0ea768bc1365ca2230d178d4",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT abandoned_yn, COUNT(*) AS dog_count FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id) GROUP BY abandoned_yn ORDER BY abandoned_yn",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        }
+      ],
+      "note": "Counts for the six dogs without treatment records, grouped by the stored abandonment code.",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "abandoned_yn",
+        "dog_count"
+      ],
+      "first_rows": [
+        [
+          "0",
+          6
+        ]
+      ],
+      "table_sha256": "51e54778a1044f7b35cbd2208ed57ccbf2605e4087a1aa5c587296e22fc01c30",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS abandoned_dogs_without_treatment FROM Dogs d WHERE UPPER(d.abandoned_yn) IN ('Y','YES') AND NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id);",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "abandoned_dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS abandoned_dogs_without_treatment FROM Dogs AS d WHERE d.abandoned_yn = '1' AND NOT EXISTS (SELECT 1 FROM Treatments AS t WHERE t.dog_id = d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "abandoned_dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 8,
+  "set_match": false,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

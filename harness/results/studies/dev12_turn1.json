@@ -1,0 +1,95 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV12_TURN1",
+  "ticket": "b7adfec97b3740419654c3a59a5e4617",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "5bdc2c6ead0cd5ab56378443bbd9bf60fafff0dc483bb36b5490bda47986d346",
+  "case": "dev12_turn1",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev12-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE GovernmentForm = 'US Territory' ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "American Samoa"
+        ],
+        [
+          "Guam"
+        ],
+        [
+          "Virgin Islands, U.S."
+        ]
+      ],
+      "table_sha256": "0a6479909ad9526be927f959925940d077d5bb7d15e263f1939f691786233c03",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev12-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE GovernmentForm = 'US Territory' ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "American Samoa"
+        ],
+        [
+          "Guam"
+        ],
+        [
+          "Virgin Islands, U.S."
+        ]
+      ],
+      "table_sha256": "0a6479909ad9526be927f959925940d077d5bb7d15e263f1939f691786233c03",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

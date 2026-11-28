@@ -1,0 +1,100 @@
+{
+  "id": "dev5_turn1",
+  "database": "dog_kennels",
+  "runs": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS female_dogs_treated FROM Dogs d WHERE lower(trim(d.gender)) IN ('f','female') AND EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id)",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "现行题单外",
+      "verified": {
+        "columns": [
+          "female_dogs_treated"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        }
+      ],
+      "action": "ask_user",
+      "sql": "",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "现行题单外",
+      "note": "Is female coded as `0` or `1` in the Dogs table?",
+      "verified": {
+        "columns": [],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "答后补问",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT gender AS gender_code, SUM(CASE WHEN EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id) THEN 1 ELSE 0 END) AS treated_dogs FROM Dogs d GROUP BY gender ORDER BY gender",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "现行题单外",
+      "note": "Each dog with at least one treatment is counted once. The database does not identify which gender code means female.",
+      "verified": {
+        "columns": [
+          "gender_code",
+          "treated_dogs"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "0",
+            6
+          ],
+          [
+            "1",
+            3
+          ]
+        ],
+        "table_sha256": "607f6a512925cb642b0a86842998677305e97dc0691d48e321905c5cd857f62f",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

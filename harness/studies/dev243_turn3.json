@@ -1,0 +1,97 @@
+{
+  "id": "dev243_turn3",
+  "database": "cre_Doc_Template_Mgt",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev243_turn1",
+          "user": "Hello!  How are you?  First, I'll start with a straightforward request...  Can you show me all document IDs and their corresponding document names and number of paragraphs?"
+        },
+        {
+          "id": "dev243_turn2",
+          "user": "Okay...  I'll ask something different.  Can you show me a list of all of the paragraph text values?"
+        },
+        {
+          "id": "dev243_turn3",
+          "user": "Thanks!  Can you filter this list to show the Paragraph_Texts which have something other than \"NULL\" as the Other Details?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Paragraph_Text FROM Paragraphs WHERE Other_Details IS NOT NULL AND Other_Details <> 'NULL'",
+      "references": [
+        "SELECT Paragraph_Text FROM Paragraphs WHERE Other_Details !=  \"NULL\""
+      ],
+      "historical_match": true,
+      "note": "No paragraphs match: Other Details is NULL for all 15 paragraphs.",
+      "verified": {
+        "columns": [
+          "Paragraph_Text"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Paragraph_Text"
+          ],
+          "rows": 0,
+          "first_rows": [],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev243_turn1",
+          "user": "Hello!  How are you?  First, I'll start with a straightforward request...  Can you show me all document IDs and their corresponding document names and number of paragraphs?"
+        },
+        {
+          "id": "dev243_turn2",
+          "user": "Okay...  I'll ask something different.  Can you show me a list of all of the paragraph text values?"
+        },
+        {
+          "id": "dev243_turn3",
+          "user": "Thanks!  Can you filter this list to show the Paragraph_Texts which have something other than \"NULL\" as the Other Details?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Paragraph_Text FROM Paragraphs WHERE Other_Details IS NOT NULL ORDER BY Paragraph_ID",
+      "references": [
+        "SELECT Paragraph_Text FROM Paragraphs WHERE Other_Details !=  \"NULL\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Paragraph_Text"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Paragraph_Text"
+          ],
+          "rows": 0,
+          "first_rows": [],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

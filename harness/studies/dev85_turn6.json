@@ -1,0 +1,137 @@
+{
+  "id": "dev85_turn6",
+  "database": "museum_visit",
+  "runs": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        },
+        {
+          "id": "dev85_turn4",
+          "user": "What is the age of membership level 8?"
+        },
+        {
+          "id": "dev85_turn5",
+          "user": "how many persons who have membership level greater than 4?"
+        },
+        {
+          "id": "dev85_turn6",
+          "user": "please sort the names of persons whose age from old to young according to the membership level?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name, Age, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC, Level_of_membership DESC, Name",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "note": "Visitors with membership levels greater than 4, sorted from oldest to youngest.",
+      "verified": {
+        "columns": [
+          "Name",
+          "Age",
+          "Level_of_membership"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Fernando Gago",
+            36,
+            6
+          ],
+          [
+            "Gonzalo Higuaín",
+            35,
+            8
+          ],
+          [
+            "Guti Midfielder",
+            28,
+            5
+          ]
+        ],
+        "table_sha256": "1238d507fdd63fed493aeaf8c3eea1ba46ebc1ddc94b9e9e10dc30ae91056ba7",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        },
+        {
+          "id": "dev85_turn4",
+          "user": "What is the age of membership level 8?"
+        },
+        {
+          "id": "dev85_turn5",
+          "user": "how many persons who have membership level greater than 4?"
+        },
+        {
+          "id": "dev85_turn6",
+          "user": "please sort the names of persons whose age from old to young according to the membership level?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name, Age, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC, Level_of_membership DESC, Name",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "Name",
+          "Age",
+          "Level_of_membership"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Fernando Gago",
+            36,
+            6
+          ],
+          [
+            "Gonzalo Higuaín",
+            35,
+            8
+          ],
+          [
+            "Guti Midfielder",
+            28,
+            5
+          ]
+        ],
+        "table_sha256": "1238d507fdd63fed493aeaf8c3eea1ba46ebc1ddc94b9e9e10dc30ae91056ba7",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -1,0 +1,53 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV76_TURN1",
+  "ticket": "ecad3a86289a4039a8dffebbd64a9b1d",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "6e8cc93c6d9b79d8df4bb67ee905061a7733171d828961604a09642d3f3c55b8",
+  "case": "dev76_turn1",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT e.student_id) AS student_count FROM Student_Enrolment e JOIN Degree_Programs d ON e.degree_program_id=d.degree_program_id WHERE TRIM(d.degree_summary_name)='Bachelor'",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          5
+        ]
+      ],
+      "table_sha256": "77471ebe3613f4714666523fa961eb443f57dc2396a31528afdbbea86fadc8f8",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

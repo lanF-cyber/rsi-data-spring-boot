@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV190_TURN2",
+  "ticket": "d5ecb15ca1ca4aeb83745d4553a932c5",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "92130f63ec83058328001b466b93c99e6df196e0e9f1659ec44f0ad0bc7e7ce3",
+  "case": "dev190_turn2",
+  "database": "battle_death",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT b.id AS battle_id, b.name AS battle_name FROM battle b JOIN ship s ON s.lost_in_battle=b.id JOIN death d ON d.caused_by_ship_id=s.id GROUP BY b.id,b.name HAVING SUM(d.killed)>10 ORDER BY b.id",
+      "questions": [
+        {
+          "id": "dev190_turn1",
+          "user": "Hi there!  Can you show me a list of all of the battle ids and the corresponding battle names?"
+        },
+        {
+          "id": "dev190_turn2",
+          "user": "Great!  Can you filter this list to show just the battle IDs and battle names of the battles that had more than 10 deaths associated with them?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "battle_id",
+        "battle_name"
+      ],
+      "first_rows": [
+        [
+          5,
+          "Battle of Messinopolis"
+        ],
+        [
+          6,
+          "Battle of Boruy"
+        ],
+        [
+          8,
+          "Siege of Constantinople"
+        ]
+      ],
+      "table_sha256": "2d684f6caca5cb44c3987e0d52a9692155ab1cb3a37591fe69e392c8a0ca356e",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT b.id AS battle_id, b.name AS battle_name FROM battle b JOIN ship s ON s.lost_in_battle=b.id JOIN death d ON d.caused_by_ship_id=s.id GROUP BY b.id,b.name HAVING SUM(d.killed)>10 ORDER BY b.id",
+      "questions": [
+        {
+          "id": "dev190_turn1",
+          "user": "Hi there!  Can you show me a list of all of the battle ids and the corresponding battle names?"
+        },
+        {
+          "id": "dev190_turn2",
+          "user": "Great!  Can you filter this list to show just the battle IDs and battle names of the battles that had more than 10 deaths associated with them?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "battle_id",
+        "battle_name"
+      ],
+      "first_rows": [
+        [
+          5,
+          "Battle of Messinopolis"
+        ],
+        [
+          6,
+          "Battle of Boruy"
+        ],
+        [
+          8,
+          "Siege of Constantinople"
+        ]
+      ],
+      "table_sha256": "2d684f6caca5cb44c3987e0d52a9692155ab1cb3a37591fe69e392c8a0ca356e",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

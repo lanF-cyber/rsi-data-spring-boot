@@ -1,0 +1,60 @@
+{
+  "id": "dev126_turn3",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev126_turn1",
+          "user": "Which country tv channels some cartoon written by todd casey?"
+        },
+        {
+          "id": "dev126_turn2",
+          "user": "What is the title of cartoon written by todd casey?"
+        },
+        {
+          "id": "dev126_turn3",
+          "user": "Who directed the cartoon titled enter the outsiders?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Directed_by FROM Cartoon WHERE Title='Enter the Outsiders!'",
+      "references": [
+        "SELECT directed_by FROM cartoon WHERE title  =  \"Enter the Outsiders!\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Directed_by"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Michael Chang"
+          ]
+        ],
+        "table_sha256": "2246ac6d9ba98126437539851c0fe0fa47c4612049f2e12a8aa72a42b91d10c0",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Directed_by"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Michael Chang"
+            ]
+          ],
+          "table_sha256": "2246ac6d9ba98126437539851c0fe0fa47c4612049f2e12a8aa72a42b91d10c0"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV221_TURN2",
+  "ticket": "becd8dbe4b684867a08edf1d45f5d2fa",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "78cd8c3808611d0e483bdb78d8fc535546fa1b3546fec644b817c22f11a3dcbf",
+  "case": "dev221_turn2",
+  "database": "pets_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student AS s WHERE s.Age > 20 AND EXISTS (SELECT 1 FROM Has_Pet AS h WHERE h.StuID = s.StuID)",
+      "questions": [
+        {
+          "id": "dev221_turn1",
+          "user": "How many students in the \"Student\" table are over the age of 20?"
+        },
+        {
+          "id": "dev221_turn2",
+          "user": "How many of those students own pets?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student s WHERE s.Age > 20 AND EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID)",
+      "questions": [
+        {
+          "id": "dev221_turn1",
+          "user": "How many students in the \"Student\" table are over the age of 20?"
+        },
+        {
+          "id": "dev221_turn2",
+          "user": "How many of those students own pets?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

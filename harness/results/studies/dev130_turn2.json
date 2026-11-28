@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV130_TURN2",
+  "ticket": "737b4ed9df7844aab9acbcf858990a61",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "1d582231599ff1162f233cfe94ee799f1139ef3a45007a8455dd90241b20521c",
+  "case": "dev130_turn2",
+  "database": "employee_hire_evaluation",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT MAX(Number_products) AS max_products FROM shop",
+      "questions": [
+        {
+          "id": "dev130_turn1",
+          "user": "How many stores are there?"
+        },
+        {
+          "id": "dev130_turn2",
+          "user": "What is the most products that one shop has?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "max_products"
+      ],
+      "first_rows": [
+        [
+          15000
+        ]
+      ],
+      "table_sha256": "7ed26f2ab72ebc5453dc3c28b92bf9e709bf1b6f7c048280c3c69f100c4aadda",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT MAX(Number_products) AS max_products FROM shop",
+      "questions": [
+        {
+          "id": "dev130_turn1",
+          "user": "How many stores are there?"
+        },
+        {
+          "id": "dev130_turn2",
+          "user": "What is the most products that one shop has?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "max_products"
+      ],
+      "first_rows": [
+        [
+          15000
+        ]
+      ],
+      "table_sha256": "7ed26f2ab72ebc5453dc3c28b92bf9e709bf1b6f7c048280c3c69f100c4aadda",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

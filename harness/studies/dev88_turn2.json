@@ -1,0 +1,104 @@
+{
+  "id": "dev88_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev88_turn1",
+          "user": "HOw many regions are there in ASia?"
+        },
+        {
+          "id": "dev88_turn2",
+          "user": "What about in Europe?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Region) AS region_count FROM country WHERE Continent = 'Europe'",
+      "references": [
+        "select count ( * )  from  ( SELECT region FROM country WHERE Continent   =   \"Europe\" group by region ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "region_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            6
+          ]
+        ],
+        "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              6
+            ]
+          ],
+          "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev88_turn1",
+          "user": "HOw many regions are there in ASia?"
+        },
+        {
+          "id": "dev88_turn2",
+          "user": "What about in Europe?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Region) AS region_count FROM country WHERE Continent = 'Europe'",
+      "references": [
+        "select count ( * )  from  ( SELECT region FROM country WHERE Continent   =   \"Europe\" group by region ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "region_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            6
+          ]
+        ],
+        "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              6
+            ]
+          ],
+          "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

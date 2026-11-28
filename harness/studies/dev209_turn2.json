@@ -1,0 +1,128 @@
+{
+  "id": "dev209_turn2",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev209_turn1",
+          "user": "how many ships are there?"
+        },
+        {
+          "id": "dev209_turn2",
+          "user": "what are their names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT name FROM ship",
+      "references": [
+        "SELECT  name  from ship"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 7,
+        "first_rows": [
+          [
+            "Lettice"
+          ],
+          [
+            "Bon Accord"
+          ],
+          [
+            "Mary"
+          ]
+        ],
+        "table_sha256": "944f8ebf52b79e5017b1fcb44cfa042a380e399547396b394c40a6787c8ea280",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 7,
+          "first_rows": [
+            [
+              "Lettice"
+            ],
+            [
+              "Bon Accord"
+            ],
+            [
+              "Mary"
+            ]
+          ],
+          "table_sha256": "944f8ebf52b79e5017b1fcb44cfa042a380e399547396b394c40a6787c8ea280"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev209_turn1",
+          "user": "how many ships are there?"
+        },
+        {
+          "id": "dev209_turn2",
+          "user": "what are their names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT name FROM ship;",
+      "references": [
+        "SELECT  name  from ship"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 7,
+        "first_rows": [
+          [
+            "Lettice"
+          ],
+          [
+            "Bon Accord"
+          ],
+          [
+            "Mary"
+          ]
+        ],
+        "table_sha256": "944f8ebf52b79e5017b1fcb44cfa042a380e399547396b394c40a6787c8ea280",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 7,
+          "first_rows": [
+            [
+              "Lettice"
+            ],
+            [
+              "Bon Accord"
+            ],
+            [
+              "Mary"
+            ]
+          ],
+          "table_sha256": "944f8ebf52b79e5017b1fcb44cfa042a380e399547396b394c40a6787c8ea280"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

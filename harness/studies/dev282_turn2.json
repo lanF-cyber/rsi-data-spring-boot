@@ -1,0 +1,104 @@
+{
+  "id": "dev282_turn2",
+  "database": "pets_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev282_turn1",
+          "user": "hi, what number of students have a dog as a pet?"
+        },
+        {
+          "id": "dev282_turn2",
+          "user": "and what about the number that have a cat as a pet?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student s WHERE EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND LOWER(p.PetType) = 'cat')",
+      "references": [
+        "SELECT COUNT(*) FROM Student s WHERE EXISTS (SELECT 1 FROM has_pet h JOIN pets p ON p.petid = h.petid WHERE h.stuid = s.stuid AND p.pettype = 'cat')"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev282_turn1",
+          "user": "hi, what number of students have a dog as a pet?"
+        },
+        {
+          "id": "dev282_turn2",
+          "user": "and what about the number that have a cat as a pet?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT h.StuID) AS student_count FROM Has_Pet h JOIN Student s ON s.StuID=h.StuID JOIN Pets p ON p.PetID=h.PetID WHERE p.PetType='cat'",
+      "references": [
+        "SELECT COUNT(*) FROM Student s WHERE EXISTS (SELECT 1 FROM has_pet h JOIN pets p ON p.petid = h.petid WHERE h.stuid = s.stuid AND p.pettype = 'cat')"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

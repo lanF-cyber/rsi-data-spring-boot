@@ -1,0 +1,103 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV49_TURN2",
+  "ticket": "7e13d9f7bcf445f6a77bd10515bc1aea",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "15241241899c1ce2853a0979652b89e94e2a838706419c743c5d89196b2c45a1",
+  "case": "dev49_turn2",
+  "database": "employee_hire_evaluation",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT s.Name FROM shop AS s WHERE EXISTS (SELECT 1 FROM hiring AS h WHERE h.Shop_ID = s.Shop_ID)",
+      "questions": [
+        {
+          "id": "dev49_turn1",
+          "user": "I'd like to see Shop names."
+        },
+        {
+          "id": "dev49_turn2",
+          "user": "Which of these are hiring?"
+        }
+      ],
+      "note": "These shops have at least one hiring record; the database does not track current job openings.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "FC Haka"
+        ],
+        [
+          "HJK"
+        ],
+        [
+          "FC Inter"
+        ]
+      ],
+      "table_sha256": "73f4d0b6631b4ada661352b91de223039780efb7a7d0e030d5e57e5eb8b29a69",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT s.Name FROM shop s WHERE EXISTS (SELECT 1 FROM hiring h WHERE h.Shop_ID = s.Shop_ID)",
+      "questions": [
+        {
+          "id": "dev49_turn1",
+          "user": "I'd like to see Shop names."
+        },
+        {
+          "id": "dev49_turn2",
+          "user": "Which of these are hiring?"
+        }
+      ],
+      "note": "These shops have hiring records; the database does not indicate whether they’re currently accepting applications.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "FC Haka"
+        ],
+        [
+          "HJK"
+        ],
+        [
+          "FC Inter"
+        ]
+      ],
+      "table_sha256": "73f4d0b6631b4ada661352b91de223039780efb7a7d0e030d5e57e5eb8b29a69",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV85_TURN2",
+  "ticket": "6a6f5dabe22d464b87d8e85ebc340cd0",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a538aa43506c6aef3356f45f84642d84781dc420c9e2c968bff916bdde9257e6",
+  "case": "dev85_turn2",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 5 ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Guti Midfielder"
+        ]
+      ],
+      "table_sha256": "0b8fc35eb70b7516950bf802986bc62fcbed390582975463a47e2fb70e479364",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 5",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Guti Midfielder"
+        ]
+      ],
+      "table_sha256": "0b8fc35eb70b7516950bf802986bc62fcbed390582975463a47e2fb70e479364",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

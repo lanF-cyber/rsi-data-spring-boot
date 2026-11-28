@@ -1,0 +1,53 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV280_TURN1",
+  "ticket": "54390a47e35344a4aa3efded18510066",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "9949bd65368f30f09ed37de10bc523194e4e110ce0bea9c3369cedae855c083c",
+  "case": "dev280_turn1",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT t.Country FROM TV_Channel t WHERE NULLIF(TRIM(t.Country),'') IS NOT NULL AND NOT EXISTS (SELECT 1 FROM TV_Channel c JOIN Cartoon a ON TRIM(a.Channel)=TRIM(c.id) WHERE TRIM(c.Country)=TRIM(t.Country) AND a.Written_by LIKE '%Todd Casey%') ORDER BY t.Country",
+      "questions": [
+        {
+          "id": "dev280_turn1",
+          "user": "Which countries have television channels but none of their channels airs a cartoon written by Todd Casey?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Country"
+      ],
+      "first_rows": [
+        [
+          "Poland"
+        ]
+      ],
+      "table_sha256": "9ff9dfdf6b207543aec73dd545816ad4ae4709633d211572e93f84a598325e9f",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

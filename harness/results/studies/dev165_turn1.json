@@ -1,0 +1,53 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV165_TURN1",
+  "ticket": "6af0919870564e9eb6828369352799fa",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "5e7cee0b2bde53d6b0ca5e8c72a41596dbfd841cf14ca8171d3beeecb4dd00dc",
+  "case": "dev165_turn1",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT SUM(Population) AS Population FROM country WHERE Continent = 'Asia'",
+      "questions": [
+        {
+          "id": "dev165_turn1",
+          "user": "What is the population in Asian continent?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Population"
+      ],
+      "first_rows": [
+        [
+          3705025700
+        ]
+      ],
+      "table_sha256": "6fcbe59a9d78b288c52ea273fa179a1a2f00a81da8e2b227eb1f782c2f4cb95f",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

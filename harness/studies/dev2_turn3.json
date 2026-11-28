@@ -1,0 +1,80 @@
+{
+  "id": "dev2_turn3",
+  "database": "cre_Doc_Template_Mgt",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev2_turn1",
+          "user": "Hi!  Can you tell me how many unique template IDs there are?"
+        },
+        {
+          "id": "dev2_turn2",
+          "user": "How many of those 12 template IDs are used by more than one document?"
+        },
+        {
+          "id": "dev2_turn3",
+          "user": "For the templates used by more than one document, list each matching template ID and document ID."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Template_ID, Document_ID FROM Documents WHERE Template_ID IN (SELECT Template_ID FROM Documents GROUP BY Template_ID HAVING COUNT(*) > 1) ORDER BY Template_ID, Document_ID",
+      "references": [
+        "SELECT template_id, document_id FROM Documents WHERE template_id IN (SELECT template_id FROM Documents GROUP BY template_id HAVING COUNT(*) > 1)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Template_ID",
+          "Document_ID"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            11,
+            82
+          ],
+          [
+            11,
+            385906526
+          ],
+          [
+            14,
+            80
+          ]
+        ],
+        "table_sha256": "26a9d2baa87c96b4cd5455627a15b00e0b460becc7ba36e879bd624167c38e79",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Template_ID",
+            "Document_ID"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              25,
+              1
+            ],
+            [
+              14,
+              80
+            ],
+            [
+              11,
+              82
+            ]
+          ],
+          "table_sha256": "e02193a8a479bd97d0a3a3a74375273caedd581133ab2d8687ba5f10a14e84fb"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

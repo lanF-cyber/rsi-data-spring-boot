@@ -1,0 +1,52 @@
+{
+  "id": "dev215_turn1",
+  "database": "concert_singer",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev215_turn1",
+          "user": "what is the age of Joe sharp"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Age FROM singer WHERE trim(Name) = 'Joe sharp' COLLATE NOCASE",
+      "references": [
+        "SELECT age from singer where name  =  \"Joe Sharp\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Age"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            52
+          ]
+        ],
+        "table_sha256": "4a15a2c33bb4c1ec17cb02032ce4c3cbf6a0de5db5f7dcb6d74a6c7ee4aae755",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Age"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              52
+            ]
+          ],
+          "table_sha256": "4a15a2c33bb4c1ec17cb02032ce4c3cbf6a0de5db5f7dcb6d74a6c7ee4aae755"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

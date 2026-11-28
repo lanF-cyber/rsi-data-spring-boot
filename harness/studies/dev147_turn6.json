@@ -1,0 +1,136 @@
+{
+  "id": "dev147_turn6",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev147_turn1",
+          "user": "What is the population of Afghanistan?"
+        },
+        {
+          "id": "dev147_turn2",
+          "user": "And for Aruba?"
+        },
+        {
+          "id": "dev147_turn3",
+          "user": "What languages are spoken in Aruba?"
+        },
+        {
+          "id": "dev147_turn4",
+          "user": "Is there an official language for the country?"
+        },
+        {
+          "id": "dev147_turn5",
+          "user": "What about for Afghanistan?"
+        },
+        {
+          "id": "dev147_turn6",
+          "user": "How many other countries speak Dari?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT cl.CountryCode) AS CountryCount FROM countrylanguage cl JOIN country c ON c.Code=cl.CountryCode WHERE cl.Language='Dari' AND c.Name<>'Afghanistan'",
+      "references": [
+        "SELECT count ( * )  FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.language = 'Dari' and T1.name !=  'Afghanistan'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryCount"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev147_turn1",
+          "user": "What is the population of Afghanistan?"
+        },
+        {
+          "id": "dev147_turn2",
+          "user": "And for Aruba?"
+        },
+        {
+          "id": "dev147_turn3",
+          "user": "What languages are spoken in Aruba?"
+        },
+        {
+          "id": "dev147_turn4",
+          "user": "Is there an official language for the country?"
+        },
+        {
+          "id": "dev147_turn5",
+          "user": "What about for Afghanistan?"
+        },
+        {
+          "id": "dev147_turn6",
+          "user": "How many other countries speak Dari?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT c.Code) AS CountryCount FROM country c JOIN countrylanguage cl ON c.Code = cl.CountryCode WHERE cl.Language = 'Dari' AND c.Name <> 'Afghanistan'",
+      "references": [
+        "SELECT count ( * )  FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.language = 'Dari' and T1.name !=  'Afghanistan'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryCount"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              0
+            ]
+          ],
+          "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

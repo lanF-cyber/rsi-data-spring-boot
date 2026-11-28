@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV288_TURN2",
+  "ticket": "9f06aab2911c4cddba59ee09c0056df3",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "c7ec47c91de1b3545fc226fba209183305dad0843d2d15e1860ed205c0f5117a",
+  "case": "dev288_turn2",
+  "database": "battle_death",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT name, bulgarian_commander FROM battle",
+      "questions": [
+        {
+          "id": "dev288_turn1",
+          "user": "Show the names of all the battles."
+        },
+        {
+          "id": "dev288_turn2",
+          "user": "Show the names of all the battles and their Bulgarian commanders."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        8
+      ],
+      "rows": 8,
+      "columns": [
+        "name",
+        "bulgarian_commander"
+      ],
+      "first_rows": [
+        [
+          "Battle of Adrianople",
+          "Kaloyan"
+        ],
+        [
+          "Battle of Serres",
+          "Kaloyan"
+        ],
+        [
+          "Battle of Rusion",
+          "Kaloyan"
+        ]
+      ],
+      "table_sha256": "1c8467ac819642eb197cbb94242e4867120c54e594f087705680586e6ef0bec9",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT name, bulgarian_commander FROM battle",
+      "questions": [
+        {
+          "id": "dev288_turn1",
+          "user": "Show the names of all the battles."
+        },
+        {
+          "id": "dev288_turn2",
+          "user": "Show the names of all the battles and their Bulgarian commanders."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        8
+      ],
+      "rows": 8,
+      "columns": [
+        "name",
+        "bulgarian_commander"
+      ],
+      "first_rows": [
+        [
+          "Battle of Adrianople",
+          "Kaloyan"
+        ],
+        [
+          "Battle of Serres",
+          "Kaloyan"
+        ],
+        [
+          "Battle of Rusion",
+          "Kaloyan"
+        ]
+      ],
+      "table_sha256": "1c8467ac819642eb197cbb94242e4867120c54e594f087705680586e6ef0bec9",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 16,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

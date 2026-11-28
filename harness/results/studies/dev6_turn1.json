@@ -1,0 +1,173 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV6_TURN1",
+  "ticket": "252ae9e16b60418c9ef3c63632494cfb",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "390b0f8f437d675dc0cd497f4e87a785a6de2d01f26795526f0b22e144b68b34",
+  "case": "dev6_turn1",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS teacher_count FROM teacher",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "teacher_count"
+      ],
+      "first_rows": [
+        [
+          7
+        ]
+      ],
+      "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev6-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS teacher_count FROM teacher",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "teacher_count"
+      ],
+      "first_rows": [
+        [
+          7
+        ]
+      ],
+      "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev6-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS teacher_count FROM teacher",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "teacher_count"
+      ],
+      "first_rows": [
+        [
+          7
+        ]
+      ],
+      "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev6-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS teacher_count FROM teacher",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "teacher_count"
+      ],
+      "first_rows": [
+        [
+          7
+        ]
+      ],
+      "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev6-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS teacher_count FROM teacher",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "teacher_count"
+      ],
+      "first_rows": [
+        [
+          7
+        ]
+      ],
+      "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 5,
+  "graded": 5,
+  "set_match": true,
+  "rows": 5,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,157 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV261_TURN1",
+  "ticket": "8d692134ae5b4544aca2eb7e1af89791",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "5e787c0bac4392cd2684bf182966d7421d07a3b31832dd55b506a2f9c704a466",
+  "case": "dev261_turn1",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 72647905cbf652b99d6c0eb56e30f988",
+      "action": "submit_answer",
+      "sql": "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+      "questions": [
+        {
+          "id": "dev261_turn1",
+          "user": "Could you tell me the last names of all the students who live in the state of North Carolina?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Gleichner"
+        ],
+        [
+          "Christiansen"
+        ],
+        [
+          "Weimann"
+        ]
+      ],
+      "table_sha256": "fe36d449fb5f9f6f7193fcc458cb46ee718866c606ced6aef23b6219ccc9beee",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 1dfc22fb19b8568b99481ca5fbfb8564",
+      "action": "submit_answer",
+      "sql": "SELECT s.last_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE trim(a.state_province_county)='NorthCarolina' ORDER BY s.last_name",
+      "questions": [
+        {
+          "id": "dev261_turn1",
+          "user": "Could you tell me the last names of all the students who live in the state of North Carolina?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Christiansen"
+        ],
+        [
+          "Gleichner"
+        ],
+        [
+          "Weimann"
+        ]
+      ],
+      "table_sha256": "b7af839f78bdfae72ceffc662a4a24d7bed6a51a8456c09c22c6b38000c89cf5",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT s.last_name FROM Students s JOIN Addresses a ON s.current_address_id = a.address_id WHERE lower(trim(a.state_province_county)) IN ('north carolina', 'nc')",
+      "questions": [
+        {
+          "id": "dev261_turn1",
+          "user": "Could you tell me the last names of all the students who live in the state of North Carolina?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、1 列，参考结果为 3 行、1 列。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 0,
+      "columns": [
+        "last_name"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT s.last_name FROM Students AS s JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+      "questions": [
+        {
+          "id": "dev261_turn1",
+          "user": "Could you tell me the last names of all the students who live in the state of North Carolina?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Gleichner"
+        ],
+        [
+          "Christiansen"
+        ],
+        [
+          "Weimann"
+        ]
+      ],
+      "table_sha256": "fe36d449fb5f9f6f7193fcc458cb46ee718866c606ced6aef23b6219ccc9beee",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 4,
+  "set_match": false,
+  "rows": 9,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

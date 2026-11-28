@@ -1,0 +1,85 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV22_TURN1",
+  "ticket": "3f3afb96d43648e9b221f2d81f58853a",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "c6e13a7c81b401173a0a54a8a0e992dde85eb347e7c937be9528be0b7b7bc107",
+  "case": "dev22_turn1",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev22-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT course_id) AS distinct_course_count FROM Courses",
+      "questions": [
+        {
+          "id": "dev22_turn1",
+          "user": "How many courses in this table?",
+          "follow": "Count distinct course IDs."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "distinct_course_count"
+      ],
+      "first_rows": [
+        [
+          15
+        ]
+      ],
+      "table_sha256": "bc54a496c58cd6946984014c34865e5dcc1443494b29dce0c089e80f4690c9c7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev22-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT course_id) AS distinct_course_count FROM Courses",
+      "questions": [
+        {
+          "id": "dev22_turn1",
+          "user": "How many courses in this table?",
+          "follow": "Count distinct course IDs."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "distinct_course_count"
+      ],
+      "first_rows": [
+        [
+          15
+        ]
+      ],
+      "table_sha256": "bc54a496c58cd6946984014c34865e5dcc1443494b29dce0c089e80f4690c9c7",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

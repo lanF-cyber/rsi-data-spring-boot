@@ -1,0 +1,104 @@
+{
+  "id": "dev130_turn2",
+  "database": "employee_hire_evaluation",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev130_turn1",
+          "user": "How many stores are there?"
+        },
+        {
+          "id": "dev130_turn2",
+          "user": "What is the most products that one shop has?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT MAX(Number_products) AS max_products FROM shop",
+      "references": [
+        "SELECT MAX ( Number_products )  FROM shop"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "max_products"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            15000
+          ]
+        ],
+        "table_sha256": "7ed26f2ab72ebc5453dc3c28b92bf9e709bf1b6f7c048280c3c69f100c4aadda",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "MAX ( Number_products )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              15000
+            ]
+          ],
+          "table_sha256": "7ed26f2ab72ebc5453dc3c28b92bf9e709bf1b6f7c048280c3c69f100c4aadda"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev130_turn1",
+          "user": "How many stores are there?"
+        },
+        {
+          "id": "dev130_turn2",
+          "user": "What is the most products that one shop has?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT MAX(Number_products) AS max_products FROM shop",
+      "references": [
+        "SELECT MAX ( Number_products )  FROM shop"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "max_products"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            15000
+          ]
+        ],
+        "table_sha256": "7ed26f2ab72ebc5453dc3c28b92bf9e709bf1b6f7c048280c3c69f100c4aadda",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "MAX ( Number_products )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              15000
+            ]
+          ],
+          "table_sha256": "7ed26f2ab72ebc5453dc3c28b92bf9e709bf1b6f7c048280c3c69f100c4aadda"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

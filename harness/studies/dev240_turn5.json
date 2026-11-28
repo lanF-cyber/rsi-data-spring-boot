@@ -1,0 +1,168 @@
+{
+  "id": "dev240_turn5",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · v3",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        },
+        {
+          "id": "dev240_turn4",
+          "user": "In program ID 9, how many distinct students are enrolled in it as a Master's program?"
+        },
+        {
+          "id": "dev240_turn5",
+          "user": "Among programs with at least one enrollment, which have the fewest enrollment records? Return the program ID and degree summary, including ties."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH c AS (SELECT p.degree_program_id, p.degree_summary_name, COUNT(*) AS n FROM Degree_Programs p JOIN Student_Enrolment e ON e.degree_program_id=p.degree_program_id GROUP BY p.degree_program_id,p.degree_summary_name) SELECT degree_program_id, degree_summary_name FROM c WHERE n=(SELECT MIN(n) FROM c) ORDER BY degree_program_id",
+      "references": [
+        "WITH counts AS (\n    SELECT p.Degree_Program_ID, p.Degree_Summary_Name, COUNT(*) AS enrollment_count\n    FROM Degree_Programs AS p JOIN Student_Enrolment AS e ON e.Degree_Program_ID = p.Degree_Program_ID\n    GROUP BY p.Degree_Program_ID, p.Degree_Summary_Name\n)\nSELECT Degree_Program_ID, Degree_Summary_Name FROM counts\nWHERE enrollment_count = (SELECT MIN(enrollment_count) FROM counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "degree_program_id",
+          "degree_summary_name"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            3,
+            "Master"
+          ],
+          [
+            5,
+            "Master"
+          ],
+          [
+            8,
+            "Master"
+          ]
+        ],
+        "table_sha256": "a32d3a161abb99dae21b179899610af2e4465c51e0fdf7754f65fb430546c357",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Degree_Program_ID",
+            "Degree_Summary_Name"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              3,
+              "Master"
+            ],
+            [
+              5,
+              "Master"
+            ],
+            [
+              8,
+              "Master"
+            ]
+          ],
+          "table_sha256": "a32d3a161abb99dae21b179899610af2e4465c51e0fdf7754f65fb430546c357"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        },
+        {
+          "id": "dev240_turn4",
+          "user": "In program ID 9, how many distinct students are enrolled in it as a Master's program?"
+        },
+        {
+          "id": "dev240_turn5",
+          "user": "Among programs with at least one enrollment, which have the fewest enrollment records? Return the program ID and degree summary, including ties."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH totals AS (SELECT p.degree_program_id, p.degree_summary_name, COUNT(*) AS n FROM Degree_Programs p JOIN Student_Enrolment e ON e.degree_program_id=p.degree_program_id GROUP BY p.degree_program_id,p.degree_summary_name) SELECT degree_program_id,degree_summary_name FROM totals WHERE n=(SELECT MIN(n) FROM totals) ORDER BY degree_program_id",
+      "references": [
+        "WITH counts AS (\n    SELECT p.Degree_Program_ID, p.Degree_Summary_Name, COUNT(*) AS enrollment_count\n    FROM Degree_Programs AS p JOIN Student_Enrolment AS e ON e.Degree_Program_ID = p.Degree_Program_ID\n    GROUP BY p.Degree_Program_ID, p.Degree_Summary_Name\n)\nSELECT Degree_Program_ID, Degree_Summary_Name FROM counts\nWHERE enrollment_count = (SELECT MIN(enrollment_count) FROM counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "degree_program_id",
+          "degree_summary_name"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            3,
+            "Master"
+          ],
+          [
+            5,
+            "Master"
+          ],
+          [
+            8,
+            "Master"
+          ]
+        ],
+        "table_sha256": "a32d3a161abb99dae21b179899610af2e4465c51e0fdf7754f65fb430546c357",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Degree_Program_ID",
+            "Degree_Summary_Name"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              3,
+              "Master"
+            ],
+            [
+              5,
+              "Master"
+            ],
+            [
+              8,
+              "Master"
+            ]
+          ],
+          "table_sha256": "a32d3a161abb99dae21b179899610af2e4465c51e0fdf7754f65fb430546c357"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

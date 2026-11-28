@@ -1,0 +1,75 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV6_TURN4",
+  "ticket": "a6f70cba657143e6936268e481da08e9",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "6d5061951193451610057e30ec246a467deded3d994916130217f33778c52247",
+  "case": "dev6_turn4",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT Name, CAST(Age AS INTEGER) AS age_years FROM teacher ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "For each teacher with a scheduled assignment, give their name and the number of scheduled courses they teach."
+        },
+        {
+          "id": "dev6_turn4",
+          "user": "For every teacher in the teacher table, list their name and age as a number of years."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        7
+      ],
+      "rows": 7,
+      "columns": [
+        "Name",
+        "age_years"
+      ],
+      "first_rows": [
+        [
+          "Anne Walker",
+          41
+        ],
+        [
+          "Gustaaf Deloor",
+          29
+        ],
+        [
+          "John Deloor",
+          33
+        ]
+      ],
+      "table_sha256": "8fe1b6368f1b3f76fd9e02a686bccd0a72e3fc39c0b531456c8e84554c49dd89",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 7,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

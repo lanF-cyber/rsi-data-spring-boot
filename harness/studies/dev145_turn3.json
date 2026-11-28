@@ -1,0 +1,137 @@
+{
+  "id": "dev145_turn3",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev145_turn1",
+          "user": "what models are produced by the make General Motors?"
+        },
+        {
+          "id": "dev145_turn2",
+          "user": "what models have a weight greater than 3500"
+        },
+        {
+          "id": "dev145_turn3",
+          "user": "could you list the models from the previous two questions with no duplicates please"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT ml.Model FROM model_list ml JOIN car_makers cm ON ml.Maker = cm.Id WHERE cm.FullName = 'General Motors' COLLATE NOCASE UNION SELECT cn.Model FROM car_names cn JOIN cars_data cd ON cd.Id = cn.MakeId WHERE cd.Weight > 3500 ORDER BY Model",
+      "references": [
+        "WITH model_flags AS (\n    SELECT m.Model,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Makers AS c\n               WHERE c.Id = m.Maker AND c.FullName = 'General Motors'\n           )) AS is_gm,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Names AS n\n               JOIN Cars_Data AS d ON d.Id = n.MakeId\n               WHERE TRIM(n.Model) = TRIM(m.Model) AND d.Weight > 3500\n           )) AS is_heavy\n    FROM Model_List AS m\n    GROUP BY m.Model\n)\nSELECT Model FROM model_flags WHERE is_gm OR is_heavy"
+      ],
+      "historical_match": true,
+      "note": "General Motors models and models from any maker with at least one car weighing more than 3500, listed without duplicates.",
+      "verified": {
+        "columns": [
+          "Model"
+        ],
+        "rows": 14,
+        "first_rows": [
+          [
+            "amc"
+          ],
+          [
+            "buick"
+          ],
+          [
+            "cadillac"
+          ]
+        ],
+        "table_sha256": "1af322ac9631695100b90a6308e655f6eec02944841d243a997fc3b40f1cdfd8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Model"
+          ],
+          "rows": 14,
+          "first_rows": [
+            [
+              "amc"
+            ],
+            [
+              "buick"
+            ],
+            [
+              "cadillac"
+            ]
+          ],
+          "table_sha256": "1af322ac9631695100b90a6308e655f6eec02944841d243a997fc3b40f1cdfd8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev145_turn1",
+          "user": "what models are produced by the make General Motors?"
+        },
+        {
+          "id": "dev145_turn2",
+          "user": "what models have a weight greater than 3500"
+        },
+        {
+          "id": "dev145_turn3",
+          "user": "could you list the models from the previous two questions with no duplicates please"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT ml.Model FROM model_list ml JOIN car_makers cm ON cm.Id=ml.Maker WHERE cm.FullName='General Motors' UNION SELECT TRIM(n.Model) FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Weight>3500 ORDER BY Model",
+      "references": [
+        "WITH model_flags AS (\n    SELECT m.Model,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Makers AS c\n               WHERE c.Id = m.Maker AND c.FullName = 'General Motors'\n           )) AS is_gm,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Names AS n\n               JOIN Cars_Data AS d ON d.Id = n.MakeId\n               WHERE TRIM(n.Model) = TRIM(m.Model) AND d.Weight > 3500\n           )) AS is_heavy\n    FROM Model_List AS m\n    GROUP BY m.Model\n)\nSELECT Model FROM model_flags WHERE is_gm OR is_heavy"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Model"
+        ],
+        "rows": 14,
+        "first_rows": [
+          [
+            "amc"
+          ],
+          [
+            "buick"
+          ],
+          [
+            "cadillac"
+          ]
+        ],
+        "table_sha256": "1af322ac9631695100b90a6308e655f6eec02944841d243a997fc3b40f1cdfd8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Model"
+          ],
+          "rows": 14,
+          "first_rows": [
+            [
+              "amc"
+            ],
+            [
+              "buick"
+            ],
+            [
+              "cadillac"
+            ]
+          ],
+          "table_sha256": "1af322ac9631695100b90a6308e655f6eec02944841d243a997fc3b40f1cdfd8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -1,0 +1,172 @@
+{
+  "id": "dev252_turn5",
+  "database": "wta_1",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · v3",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        },
+        {
+          "id": "dev252_turn4",
+          "user": "Could you just show their last names, please?"
+        },
+        {
+          "id": "dev252_turn5",
+          "user": "Would you also add in their rankings?",
+          "follow": "Their average rankings."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.last_name) AS last_name, AVG(r.ranking) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' WHERE p.hand = 'L' GROUP BY p.player_id ORDER BY last_name, p.player_id",
+      "references": [
+        "SELECT AVG(r.ranking), p.last_name FROM Players p LEFT JOIN Rankings r ON r.player_id = p.player_id WHERE p.hand = 'L' GROUP BY p.player_id"
+      ],
+      "historical_match": true,
+      "note": "Each average uses all recorded rankings for that player. NULL means no ranking records.",
+      "verified": {
+        "columns": [
+          "last_name",
+          "average_ranking"
+        ],
+        "rows": 487,
+        "first_rows": [
+          [
+            "Ababii",
+            null
+          ],
+          [
+            "Abaeva",
+            null
+          ],
+          [
+            "Able",
+            null
+          ]
+        ],
+        "table_sha256": "fba394892a54c1096367bfc3d07d4470af5efdd01a03f3303fb1ff8d1ebb9ac5",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "AVG(r.ranking)",
+            "last_name"
+          ],
+          "rows": 487,
+          "first_rows": [
+            [
+              null,
+              "Labat"
+            ],
+            [
+              null,
+              "Serna"
+            ],
+            [
+              null,
+              "Grahame"
+            ]
+          ],
+          "table_sha256": "10bf3c9b9b6b88128fd0e965ba0806bb4e4d5c696ddf4dfded32ef15d0a963d8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        },
+        {
+          "id": "dev252_turn4",
+          "user": "Could you just show their last names, please?"
+        },
+        {
+          "id": "dev252_turn5",
+          "user": "Would you also add in their rankings?",
+          "follow": "Their average rankings."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT p.last_name, AVG(NULLIF(TRIM(r.ranking), '')) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' WHERE TRIM(p.hand) = 'L' GROUP BY p.player_id ORDER BY p.first_name, p.last_name, p.player_id",
+      "references": [
+        "SELECT AVG(r.ranking), p.last_name FROM Players p LEFT JOIN Rankings r ON r.player_id = p.player_id WHERE p.hand = 'L' GROUP BY p.player_id"
+      ],
+      "historical_match": true,
+      "note": "All left-handed players are included, with a blank average for those without usable ranking data.",
+      "verified": {
+        "columns": [
+          "last_name",
+          "average_ranking"
+        ],
+        "rows": 487,
+        "first_rows": [
+          [
+            "Chouhan",
+            null
+          ],
+          [
+            "Eskenazi",
+            null
+          ],
+          [
+            "Chen",
+            null
+          ]
+        ],
+        "table_sha256": "b4f0b99a96487e93c8934b8192192b52fd11def1fc84c1f0e658808f9f6f04a2",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "AVG(r.ranking)",
+            "last_name"
+          ],
+          "rows": 487,
+          "first_rows": [
+            [
+              null,
+              "Labat"
+            ],
+            [
+              null,
+              "Serna"
+            ],
+            [
+              null,
+              "Grahame"
+            ]
+          ],
+          "table_sha256": "10bf3c9b9b6b88128fd0e965ba0806bb4e4d5c696ddf4dfded32ef15d0a963d8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

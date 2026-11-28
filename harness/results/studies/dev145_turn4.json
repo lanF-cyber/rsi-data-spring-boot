@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV145_TURN4",
+  "ticket": "6968816bbca84cf998ed361220a83ffb",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "7f9824de20149f000fbbe82801f005bf4fc2c682b49731bde7ac50dec495540e",
+  "case": "dev145_turn4",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "WITH gm AS (SELECT ml.Model FROM model_list ml JOIN car_makers cm ON ml.Maker = cm.Id WHERE cm.FullName = 'General Motors' COLLATE NOCASE), heavy AS (SELECT cn.Model FROM car_names cn JOIN cars_data cd ON cd.Id = cn.MakeId WHERE cd.Weight > 3500) SELECT Model FROM (SELECT Model FROM gm UNION ALL SELECT Model FROM heavy GROUP BY Model) GROUP BY Model HAVING COUNT(*) = 1 ORDER BY Model",
+      "questions": [
+        {
+          "id": "dev145_turn1",
+          "user": "what models are produced by the make General Motors?"
+        },
+        {
+          "id": "dev145_turn2",
+          "user": "what models have a weight greater than 3500"
+        },
+        {
+          "id": "dev145_turn3",
+          "user": "could you list the models from the previous two questions with no duplicates please"
+        },
+        {
+          "id": "dev145_turn4",
+          "user": "can you list the models that weight greater than 3500 or have the maker General Motors, but not both"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "Model"
+      ],
+      "first_rows": [
+        [
+          "amc"
+        ],
+        [
+          "chrysler"
+        ],
+        [
+          "dodge"
+        ]
+      ],
+      "table_sha256": "ff78b385fbbe3b69b1d41b9410347849e87013b0e95e9c57499630784425efd6",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "WITH memberships AS (SELECT ml.Model FROM model_list ml JOIN car_makers cm ON cm.Id=ml.Maker WHERE cm.FullName='General Motors' GROUP BY ml.Model UNION ALL SELECT TRIM(n.Model) FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Weight>3500 GROUP BY TRIM(n.Model)) SELECT Model FROM memberships GROUP BY Model HAVING COUNT(*)=1 ORDER BY Model",
+      "questions": [
+        {
+          "id": "dev145_turn1",
+          "user": "what models are produced by the make General Motors?"
+        },
+        {
+          "id": "dev145_turn2",
+          "user": "what models have a weight greater than 3500"
+        },
+        {
+          "id": "dev145_turn3",
+          "user": "could you list the models from the previous two questions with no duplicates please"
+        },
+        {
+          "id": "dev145_turn4",
+          "user": "can you list the models that weight greater than 3500 or have the maker General Motors, but not both"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "Model"
+      ],
+      "first_rows": [
+        [
+          "amc"
+        ],
+        [
+          "chrysler"
+        ],
+        [
+          "dodge"
+        ]
+      ],
+      "table_sha256": "ff78b385fbbe3b69b1d41b9410347849e87013b0e95e9c57499630784425efd6",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 18,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

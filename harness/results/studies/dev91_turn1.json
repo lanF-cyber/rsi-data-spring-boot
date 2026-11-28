@@ -1,0 +1,59 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV91_TURN1",
+  "ticket": "c037a0970115428b8a9abf77ad9216fd",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "af8936b8773f4566ba629be0ccfb4a8e2e03e53aeae34bb75295e05f28e9beb7",
+  "case": "dev91_turn1",
+  "database": "real_estate_properties",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT property_name FROM Properties WHERE CAST(room_count AS NUMERIC) > 1",
+      "questions": [
+        {
+          "id": "dev91_turn1",
+          "user": "What are the names of the properties with more that one room?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        14
+      ],
+      "rows": 14,
+      "columns": [
+        "property_name"
+      ],
+      "first_rows": [
+        [
+          "park"
+        ],
+        [
+          "prism"
+        ],
+        [
+          "riverside"
+        ]
+      ],
+      "table_sha256": "e00c9fdc3db2feb5b894a9e434020474b0d762b7063064ed3b1d284ecad027f7",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 14,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

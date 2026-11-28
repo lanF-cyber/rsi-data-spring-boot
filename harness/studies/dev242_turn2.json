@@ -1,0 +1,144 @@
+{
+  "id": "dev242_turn2",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev242_turn1",
+          "user": "Show me continent IDs of each continent"
+        },
+        {
+          "id": "dev242_turn2",
+          "user": "Show me continent names and the number of countries they have"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.Continent, COUNT(p.CountryId) AS country_count FROM continents c LEFT JOIN countries p ON p.Continent = c.ContId GROUP BY c.ContId, c.Continent",
+      "references": [
+        "SELECT T1.Continent ,  count ( * )  FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.Continent GROUP BY T1.ContId"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Continent",
+          "country_count"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "america",
+            3
+          ],
+          [
+            "europe",
+            6
+          ],
+          [
+            "asia",
+            2
+          ]
+        ],
+        "table_sha256": "336bf689211db829fabc4469c3acfb5c7d3eac410b3f4b1516edf7de2c83ba8a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Continent",
+            "count ( * )"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "america",
+              3
+            ],
+            [
+              "europe",
+              6
+            ],
+            [
+              "asia",
+              2
+            ]
+          ],
+          "table_sha256": "336bf689211db829fabc4469c3acfb5c7d3eac410b3f4b1516edf7de2c83ba8a"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev242_turn1",
+          "user": "Show me continent IDs of each continent"
+        },
+        {
+          "id": "dev242_turn2",
+          "user": "Show me continent names and the number of countries they have"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.Continent, COUNT(co.CountryId) AS country_count FROM continents c LEFT JOIN countries co ON co.Continent = c.ContId GROUP BY c.ContId, c.Continent",
+      "references": [
+        "SELECT T1.Continent ,  count ( * )  FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.Continent GROUP BY T1.ContId"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Continent",
+          "country_count"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "america",
+            3
+          ],
+          [
+            "europe",
+            6
+          ],
+          [
+            "asia",
+            2
+          ]
+        ],
+        "table_sha256": "336bf689211db829fabc4469c3acfb5c7d3eac410b3f4b1516edf7de2c83ba8a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Continent",
+            "count ( * )"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "america",
+              3
+            ],
+            [
+              "europe",
+              6
+            ],
+            [
+              "asia",
+              2
+            ]
+          ],
+          "table_sha256": "336bf689211db829fabc4469c3acfb5c7d3eac410b3f4b1516edf7de2c83ba8a"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

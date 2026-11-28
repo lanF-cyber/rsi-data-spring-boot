@@ -1,0 +1,99 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV181_TURN3",
+  "ticket": "fbee7a6c17cf4b1bad894f8adb64d002",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "58f3f63462cdaf1d3c4f5093f0999d8a1c1b039a6b06ee310802ba2360b3acbe",
+  "case": "dev181_turn3",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT Content, COUNT(*) AS n FROM TV_Channel WHERE Language = 'Italian' AND Content IS NOT NULL AND TRIM(Content) <> '' GROUP BY Content) SELECT Content FROM counts WHERE n = (SELECT MAX(n) FROM counts) ORDER BY Content",
+      "questions": [
+        {
+          "id": "dev181_turn1",
+          "user": "Can you please tell me the language used on the least number of TV Channels?"
+        },
+        {
+          "id": "dev181_turn2",
+          "user": "What language is used on the most number of TV channels?"
+        },
+        {
+          "id": "dev181_turn3",
+          "user": "What is the most common content of those TV channels?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Content"
+      ],
+      "first_rows": [
+        [
+          "music"
+        ]
+      ],
+      "table_sha256": "2e7eb5234ddf848c542ac645d5d4033f027c9b9c6d502845a194688a2f758634",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT Content, COUNT(*) AS n FROM TV_Channel WHERE Language = 'Italian' AND Content IS NOT NULL AND TRIM(Content) <> '' GROUP BY Content) SELECT Content FROM counts WHERE n = (SELECT MAX(n) FROM counts) ORDER BY Content",
+      "questions": [
+        {
+          "id": "dev181_turn1",
+          "user": "Can you please tell me the language used on the least number of TV Channels?"
+        },
+        {
+          "id": "dev181_turn2",
+          "user": "What language is used on the most number of TV channels?"
+        },
+        {
+          "id": "dev181_turn3",
+          "user": "What is the most common content of those TV channels?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Content"
+      ],
+      "first_rows": [
+        [
+          "music"
+        ]
+      ],
+      "table_sha256": "2e7eb5234ddf848c542ac645d5d4033f027c9b9c6d502845a194688a2f758634",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

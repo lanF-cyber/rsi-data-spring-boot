@@ -1,0 +1,112 @@
+{
+  "id": "dev236_turn3",
+  "database": "concert_singer",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev236_turn1",
+          "user": "How many stadiums can accommodate more than 1000 people in average.?"
+        },
+        {
+          "id": "dev236_turn2",
+          "user": "sorry , What is the name of the stadium with the lowest attendance in average.?"
+        },
+        {
+          "id": "dev236_turn3",
+          "user": "What about the one with highest average attendance?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM stadium WHERE Average = (SELECT MAX(Average) FROM stadium)",
+      "references": [
+        "SELECT name FROM stadium ORDER BY average DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Stark's Park"
+          ]
+        ],
+        "table_sha256": "4455d53dbb65326e46084682aeb24c21e9b4d16534dfdd74337c3b199b7a4ec4",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Stark's Park"
+            ]
+          ],
+          "table_sha256": "4455d53dbb65326e46084682aeb24c21e9b4d16534dfdd74337c3b199b7a4ec4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev236_turn1",
+          "user": "How many stadiums can accommodate more than 1000 people in average.?"
+        },
+        {
+          "id": "dev236_turn2",
+          "user": "sorry , What is the name of the stadium with the lowest attendance in average.?"
+        },
+        {
+          "id": "dev236_turn3",
+          "user": "What about the one with highest average attendance?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM stadium WHERE Average = (SELECT MAX(Average) FROM stadium)",
+      "references": [
+        "SELECT name FROM stadium ORDER BY average DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Stark's Park"
+          ]
+        ],
+        "table_sha256": "4455d53dbb65326e46084682aeb24c21e9b4d16534dfdd74337c3b199b7a4ec4",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Stark's Park"
+            ]
+          ],
+          "table_sha256": "4455d53dbb65326e46084682aeb24c21e9b4d16534dfdd74337c3b199b7a4ec4"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

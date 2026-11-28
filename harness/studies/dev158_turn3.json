@@ -1,0 +1,224 @@
+{
+  "id": "dev158_turn3",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        },
+        {
+          "id": "dev158_turn3",
+          "user": "For the countries from the previous question, list each recorded country-code and language pair. Include only recorded pairs."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT l.CountryCode, l.Language FROM countrylanguage l JOIN country c ON c.Code = l.CountryCode WHERE TRIM(c.GovernmentForm) <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage e WHERE e.CountryCode = c.Code AND TRIM(e.Language) = 'English') ORDER BY l.CountryCode, l.Language",
+      "references": [
+        "SELECT CountryCode, Language FROM CountryLanguage\nWHERE CountryCode IN (\n    SELECT Code FROM Country WHERE GovernmentForm <> 'Republic'\n    EXCEPT SELECT CountryCode FROM CountryLanguage WHERE Language = 'English'\n)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryCode",
+          "Language"
+        ],
+        "rows": 251,
+        "first_rows": [
+          [
+            "AFG",
+            "Balochi"
+          ],
+          [
+            "AFG",
+            "Dari"
+          ],
+          [
+            "AFG",
+            "Pashto"
+          ]
+        ],
+        "table_sha256": "6d966c721ae2b866cb0643f32376f94b5443b93d54d920895c8fdb9a74b588d0",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryCode",
+            "Language"
+          ],
+          "rows": 251,
+          "first_rows": [
+            [
+              "AFG",
+              "Balochi"
+            ],
+            [
+              "AFG",
+              "Dari"
+            ],
+            [
+              "AFG",
+              "Pashto"
+            ]
+          ],
+          "table_sha256": "6d966c721ae2b866cb0643f32376f94b5443b93d54d920895c8fdb9a74b588d0"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev158-1 · v3",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        },
+        {
+          "id": "dev158_turn3",
+          "user": "For the countries from the previous question, list each recorded country-code and language pair. Include only recorded pairs."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT l.CountryCode, l.Language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE TRIM(c.GovernmentForm) <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage e WHERE e.CountryCode=c.Code AND TRIM(e.Language)='English') ORDER BY l.CountryCode, l.Language",
+      "references": [
+        "SELECT CountryCode, Language FROM CountryLanguage\nWHERE CountryCode IN (\n    SELECT Code FROM Country WHERE GovernmentForm <> 'Republic'\n    EXCEPT SELECT CountryCode FROM CountryLanguage WHERE Language = 'English'\n)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryCode",
+          "Language"
+        ],
+        "rows": 251,
+        "first_rows": [
+          [
+            "AFG",
+            "Balochi"
+          ],
+          [
+            "AFG",
+            "Dari"
+          ],
+          [
+            "AFG",
+            "Pashto"
+          ]
+        ],
+        "table_sha256": "6d966c721ae2b866cb0643f32376f94b5443b93d54d920895c8fdb9a74b588d0",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryCode",
+            "Language"
+          ],
+          "rows": 251,
+          "first_rows": [
+            [
+              "AFG",
+              "Balochi"
+            ],
+            [
+              "AFG",
+              "Dari"
+            ],
+            [
+              "AFG",
+              "Pashto"
+            ]
+          ],
+          "table_sha256": "6d966c721ae2b866cb0643f32376f94b5443b93d54d920895c8fdb9a74b588d0"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev158-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        },
+        {
+          "id": "dev158_turn3",
+          "user": "For the countries from the previous question, list each recorded country-code and language pair. Include only recorded pairs."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT l.CountryCode, l.Language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.GovernmentForm <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage e WHERE e.CountryCode=c.Code AND e.Language='English') AND NULLIF(TRIM(l.Language),'') IS NOT NULL ORDER BY l.CountryCode,l.Language",
+      "references": [
+        "SELECT CountryCode, Language FROM CountryLanguage\nWHERE CountryCode IN (\n    SELECT Code FROM Country WHERE GovernmentForm <> 'Republic'\n    EXCEPT SELECT CountryCode FROM CountryLanguage WHERE Language = 'English'\n)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryCode",
+          "Language"
+        ],
+        "rows": 251,
+        "first_rows": [
+          [
+            "AFG",
+            "Balochi"
+          ],
+          [
+            "AFG",
+            "Dari"
+          ],
+          [
+            "AFG",
+            "Pashto"
+          ]
+        ],
+        "table_sha256": "6d966c721ae2b866cb0643f32376f94b5443b93d54d920895c8fdb9a74b588d0",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryCode",
+            "Language"
+          ],
+          "rows": 251,
+          "first_rows": [
+            [
+              "AFG",
+              "Balochi"
+            ],
+            [
+              "AFG",
+              "Dari"
+            ],
+            [
+              "AFG",
+              "Pashto"
+            ]
+          ],
+          "table_sha256": "6d966c721ae2b866cb0643f32376f94b5443b93d54d920895c8fdb9a74b588d0"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

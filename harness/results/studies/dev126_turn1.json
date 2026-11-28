@@ -1,0 +1,56 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV126_TURN1",
+  "ticket": "7245d149e59f457e822220a36660ef27",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "78f2331704b54c88761d7dabc8a2882f7e7a034fed78bd40748f2d287120175d",
+  "case": "dev126_turn1",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT t.Country FROM TV_Channel t JOIN Cartoon c ON c.Channel=t.id WHERE lower(c.Written_by) LIKE '%todd casey%'",
+      "questions": [
+        {
+          "id": "dev126_turn1",
+          "user": "Which country tv channels some cartoon written by todd casey?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Country"
+      ],
+      "first_rows": [
+        [
+          "United Kingdom"
+        ],
+        [
+          "Italy"
+        ]
+      ],
+      "table_sha256": "3fa422f49aa3a94b24d7bccf92d1e23716bbdda3babaa057a6572d236be44dd8",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

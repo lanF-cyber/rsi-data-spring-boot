@@ -178,7 +178,7 @@ if __name__ == "__main__":
     parser.add_argument("--database-root", type=Path, help="Use a supplied original CoSQL database directory")
     parser.add_argument("--runs", type=Path, default=HERE.parent / ".rsi" / "runs")
     args = parser.parse_args()
-    core.DATABASE_ROOT = databases(args.database_root)
+    core.DATABASE_ROOT = databases(args.database_root, studies=True)
     RUNS = args.runs.resolve()
     RUNS.mkdir(parents=True, exist_ok=True)
     print("CoSQL worker ready on 127.0.0.1:3216", flush=True)

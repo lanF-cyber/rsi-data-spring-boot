@@ -1,0 +1,235 @@
+{
+  "id": "dev261_turn3",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 72647905cbf652b99d6c0eb56e30f988",
+      "questions": [
+        {
+          "id": "dev261_turn1",
+          "user": "Could you tell me the last names of all the students who live in the state of North Carolina?"
+        },
+        {
+          "id": "dev261_turn2",
+          "user": "What about their first names?"
+        },
+        {
+          "id": "dev261_turn3",
+          "user": "What are the last names of the students who live in North Carolina but have not registered in any degree program?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e JOIN Degree_Programs d ON d.degree_program_id = e.degree_program_id WHERE e.student_id = s.student_id)",
+      "references": [
+        "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "last_name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Gleichner"
+          ],
+          [
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "0664e85cd441eca9d152170e7d3a172e430da176938f3701fdae5cd16d6ee55d",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "last_name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Gleichner"
+            ],
+            [
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "0664e85cd441eca9d152170e7d3a172e430da176938f3701fdae5cd16d6ee55d"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 1dfc22fb19b8568b99481ca5fbfb8564",
+      "questions": [
+        {
+          "id": "dev261_turn1",
+          "user": "Could you tell me the last names of all the students who live in the state of North Carolina?"
+        },
+        {
+          "id": "dev261_turn2",
+          "user": "What about their first names?"
+        },
+        {
+          "id": "dev261_turn3",
+          "user": "What are the last names of the students who live in North Carolina but have not registered in any degree program?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id=s.current_address_id WHERE trim(a.state_province_county)='NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e JOIN Degree_Programs d ON d.degree_program_id=e.degree_program_id WHERE e.student_id=s.student_id) ORDER BY s.last_name",
+      "references": [
+        "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "last_name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Gleichner"
+          ],
+          [
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "0664e85cd441eca9d152170e7d3a172e430da176938f3701fdae5cd16d6ee55d",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "last_name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Gleichner"
+            ],
+            [
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "0664e85cd441eca9d152170e7d3a172e430da176938f3701fdae5cd16d6ee55d"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev261_turn1",
+          "user": "Could you tell me the last names of all the students who live in the state of North Carolina?"
+        },
+        {
+          "id": "dev261_turn2",
+          "user": "What about their first names?"
+        },
+        {
+          "id": "dev261_turn3",
+          "user": "What are the last names of the students who live in North Carolina but have not registered in any degree program?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.last_name FROM Students s JOIN Addresses a ON s.current_address_id = a.address_id WHERE lower(trim(a.state_province_county)) IN ('north carolina', 'nc') AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id AND e.degree_program_id IS NOT NULL)",
+      "references": [
+        "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id)"
+      ],
+      "historical_match": false,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "last_name"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "last_name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Gleichner"
+            ],
+            [
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "0664e85cd441eca9d152170e7d3a172e430da176938f3701fdae5cd16d6ee55d"
+        }
+      ],
+      "analysis": "查询返回 0 行、1 列，参考结果为 2 行、1 列。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev261_turn1",
+          "user": "Could you tell me the last names of all the students who live in the state of North Carolina?"
+        },
+        {
+          "id": "dev261_turn2",
+          "user": "What about their first names?"
+        },
+        {
+          "id": "dev261_turn3",
+          "user": "What are the last names of the students who live in North Carolina but have not registered in any degree program?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.last_name FROM Students AS s JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment AS e JOIN Degree_Programs AS d ON d.degree_program_id = e.degree_program_id WHERE e.student_id = s.student_id)",
+      "references": [
+        "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id)"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "last_name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Gleichner"
+          ],
+          [
+            "Weimann"
+          ]
+        ],
+        "table_sha256": "0664e85cd441eca9d152170e7d3a172e430da176938f3701fdae5cd16d6ee55d",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "last_name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Gleichner"
+            ],
+            [
+              "Weimann"
+            ]
+          ],
+          "table_sha256": "0664e85cd441eca9d152170e7d3a172e430da176938f3701fdae5cd16d6ee55d"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

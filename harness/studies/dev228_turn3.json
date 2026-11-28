@@ -1,0 +1,244 @@
+{
+  "id": "dev228_turn3",
+  "database": "network_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        },
+        {
+          "id": "dev228_turn3",
+          "user": "What are their IDs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT h.ID FROM Highschooler h JOIN Likes l ON l.liked_id=h.ID GROUP BY h.ID,h.name HAVING COUNT(*)=1 ORDER BY h.name",
+      "references": [
+        "SELECT p.ID\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID\nHAVING COUNT(*) >= 1",
+        "SELECT p.ID\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID\nHAVING COUNT(*) = 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "ID"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            1247
+          ],
+          [
+            1689
+          ],
+          [
+            1101
+          ]
+        ],
+        "table_sha256": "e46ef0b1c571c16bfe0a1f7ec7a7f73af5c4663d4df2a3925224db4c6ae801bb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "ID"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              1101
+            ],
+            [
+              1247
+            ],
+            [
+              1304
+            ]
+          ],
+          "table_sha256": "2ea1ff9f8ec2d0aeae8daf368956ae99a06f52b8c6478e3890d463f3803b06e9"
+        },
+        {
+          "columns": [
+            "ID"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              1101
+            ],
+            [
+              1247
+            ],
+            [
+              1304
+            ]
+          ],
+          "table_sha256": "7b76274fe23e3d2e31b6b4d11abe6521829ebf9de406902b378bf1361342e1cc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        },
+        {
+          "id": "dev228_turn3",
+          "user": "What are their IDs?"
+        }
+      ],
+      "action": "ask_user",
+      "sql": "",
+      "references": [
+        "SELECT p.ID\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID\nHAVING COUNT(*) >= 1",
+        "SELECT p.ID\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID\nHAVING COUNT(*) = 1"
+      ],
+      "historical_match": false,
+      "note": "Whose IDs would you like: Kris and Cassandra’s, those of students who received exactly one like, or those of students who received at least one like?",
+      "verified": {
+        "columns": [],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "ID"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              1101
+            ],
+            [
+              1247
+            ],
+            [
+              1304
+            ]
+          ],
+          "table_sha256": "2ea1ff9f8ec2d0aeae8daf368956ae99a06f52b8c6478e3890d463f3803b06e9"
+        },
+        {
+          "columns": [
+            "ID"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              1101
+            ],
+            [
+              1247
+            ],
+            [
+              1304
+            ]
+          ],
+          "table_sha256": "7b76274fe23e3d2e31b6b4d11abe6521829ebf9de406902b378bf1361342e1cc"
+        }
+      ],
+      "analysis": "历史动作为 ask_user，没有提交查询表。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev228_turn1",
+          "user": "Show the names of students who have at least 2 likes."
+        },
+        {
+          "id": "dev228_turn2",
+          "user": "How about 1 like?"
+        },
+        {
+          "id": "dev228_turn3",
+          "user": "What are their IDs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT h.ID FROM Highschooler AS h JOIN Likes AS l ON l.liked_id = h.ID GROUP BY h.ID HAVING COUNT(*) >= 2 ORDER BY h.ID",
+      "references": [
+        "SELECT p.ID\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID\nHAVING COUNT(*) >= 1",
+        "SELECT p.ID\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID\nHAVING COUNT(*) = 1"
+      ],
+      "historical_match": false,
+      "note": "IDs for Kris and Cassandra, the students who received at least two likes.",
+      "verified": {
+        "columns": [
+          "ID"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            1468
+          ],
+          [
+            1709
+          ]
+        ],
+        "table_sha256": "ef3ad805acea4d49ac4ab33f21fabc4c5b1767b8dd1990884aba6273d2da03ed",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "ID"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              1101
+            ],
+            [
+              1247
+            ],
+            [
+              1304
+            ]
+          ],
+          "table_sha256": "2ea1ff9f8ec2d0aeae8daf368956ae99a06f52b8c6478e3890d463f3803b06e9"
+        },
+        {
+          "columns": [
+            "ID"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              1101
+            ],
+            [
+              1247
+            ],
+            [
+              1304
+            ]
+          ],
+          "table_sha256": "7b76274fe23e3d2e31b6b4d11abe6521829ebf9de406902b378bf1361342e1cc"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

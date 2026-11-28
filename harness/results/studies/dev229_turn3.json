@@ -1,0 +1,159 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV229_TURN3",
+  "ticket": "deac1fcdadd644848aeb59a16fb4553b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "c0c92b465191a8710be84bb7595f65f8068c26746719249085d542488ad3c42d",
+  "case": "dev229_turn3",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(f.SourceAirport) AS source_airport_code, TRIM(a.AirportName) AS source_airport_name FROM flights f LEFT JOIN airports a ON TRIM(f.SourceAirport)=TRIM(a.AirportCode) WHERE TRIM(f.DestAirport)='ASY' ORDER BY source_airport_code",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        },
+        {
+          "id": "dev229_turn3",
+          "user": "what is the source airport of ASY"
+        }
+      ],
+      "note": "For flights arriving at ASY.",
+      "prior_answer": null,
+      "analysis": "查询返回 16 行、2 列，参考结果为 16 行、1 列。",
+      "reference_rows": [
+        16
+      ],
+      "rows": 16,
+      "columns": [
+        "source_airport_code",
+        "source_airport_name"
+      ],
+      "first_rows": [
+        [
+          "AAF",
+          "Municipal"
+        ],
+        [
+          "ABR",
+          "Municipal"
+        ],
+        [
+          "ACV",
+          "Arcata"
+        ]
+      ],
+      "table_sha256": "a1f5a6b7f11652a29e5b9a8c854770a38370226b5be3014e87504d6416b7aa5b",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(a.AirportName) AS SourceAirport FROM flights f JOIN airports a ON TRIM(f.SourceAirport)=TRIM(a.AirportCode) WHERE TRIM(f.DestAirport)='ASY' ORDER BY SourceAirport",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        },
+        {
+          "id": "dev229_turn3",
+          "user": "what is the source airport of ASY"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 13 行、1 列，参考结果为 16 行、1 列。",
+      "reference_rows": [
+        16
+      ],
+      "rows": 13,
+      "columns": [
+        "SourceAirport"
+      ],
+      "first_rows": [
+        [
+          "Adak Island Ns"
+        ],
+        [
+          "Albany"
+        ],
+        [
+          "Alpine"
+        ]
+      ],
+      "table_sha256": "a5e9c657df62501ce3f4e1ba93029b88e6af7d30d7ddad19eb03b0d0367bd642",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(SourceAirport) AS SourceAirportCode FROM flights WHERE TRIM(DestAirport) = 'ASY' ORDER BY SourceAirportCode",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        },
+        {
+          "id": "dev229_turn3",
+          "user": "what is the source airport of ASY"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        16
+      ],
+      "rows": 16,
+      "columns": [
+        "SourceAirportCode"
+      ],
+      "first_rows": [
+        [
+          "AAF"
+        ],
+        [
+          "ABR"
+        ],
+        [
+          "ACV"
+        ]
+      ],
+      "table_sha256": "1900c0da747fab99b735c5a08d9b5033b96744e06adeec7e46d80ac76263ed4d",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 3,
+  "set_match": false,
+  "rows": 45,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

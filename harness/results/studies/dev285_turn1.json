@@ -1,0 +1,53 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV285_TURN1",
+  "ticket": "1bd94f1e378546e0829b24f439b57473",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e326354174c6d56567e206879fde5f1749c6132376cc5f92ac5a48a85ca71467",
+  "case": "dev285_turn1",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(Course_ID) AS course_id_count FROM course",
+      "questions": [
+        {
+          "id": "dev285_turn1",
+          "user": "how many course id numbers"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "course_id_count"
+      ],
+      "first_rows": [
+        [
+          10
+        ]
+      ],
+      "table_sha256": "9817b1a5d015da4d63c165a0b1d580eb74d508273e834eca229b5abdc1c156a2",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

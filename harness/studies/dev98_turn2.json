@@ -1,0 +1,230 @@
+{
+  "id": "dev98_turn2",
+  "database": "singer",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 8804645e0b755620b8e453f76d85ff49",
+      "questions": [
+        {
+          "id": "dev98_turn1",
+          "user": "What are the names of the singers who were born in either 1948 or 1949?"
+        },
+        {
+          "id": "dev98_turn2",
+          "user": "What is their citizenship?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name, Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
+      "references": [
+        "SELECT Citizenship FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Name",
+          "Citizenship"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Christy Walton",
+            "United States"
+          ],
+          [
+            "Alice Walton",
+            "United States"
+          ]
+        ],
+        "table_sha256": "8f5946eb34bd05ea716b986717a068b04c1d5071f32943a85c60377fe0af6947",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Citizenship"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "United States"
+            ],
+            [
+              "United States"
+            ]
+          ],
+          "table_sha256": "0336087d5b92f6abc6b75390727c680cf62a2eb431b560a12f02e8dc4aa699aa"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · f6ad1cb807ad56eab7de44cbefb262db",
+      "questions": [
+        {
+          "id": "dev98_turn1",
+          "user": "What are the names of the singers who were born in either 1948 or 1949?"
+        },
+        {
+          "id": "dev98_turn2",
+          "user": "What is their citizenship?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
+      "references": [
+        "SELECT Citizenship FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Citizenship"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "United States"
+          ],
+          [
+            "United States"
+          ]
+        ],
+        "table_sha256": "0336087d5b92f6abc6b75390727c680cf62a2eb431b560a12f02e8dc4aa699aa",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Citizenship"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "United States"
+            ],
+            [
+              "United States"
+            ]
+          ],
+          "table_sha256": "0336087d5b92f6abc6b75390727c680cf62a2eb431b560a12f02e8dc4aa699aa"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev98_turn1",
+          "user": "What are the names of the singers who were born in either 1948 or 1949?"
+        },
+        {
+          "id": "dev98_turn2",
+          "user": "What is their citizenship?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name, Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
+      "references": [
+        "SELECT Citizenship FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Name",
+          "Citizenship"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Christy Walton",
+            "United States"
+          ],
+          [
+            "Alice Walton",
+            "United States"
+          ]
+        ],
+        "table_sha256": "8f5946eb34bd05ea716b986717a068b04c1d5071f32943a85c60377fe0af6947",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Citizenship"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "United States"
+            ],
+            [
+              "United States"
+            ]
+          ],
+          "table_sha256": "0336087d5b92f6abc6b75390727c680cf62a2eb431b560a12f02e8dc4aa699aa"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev98_turn1",
+          "user": "What are the names of the singers who were born in either 1948 or 1949?"
+        },
+        {
+          "id": "dev98_turn2",
+          "user": "What is their citizenship?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
+      "references": [
+        "SELECT Citizenship FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Citizenship"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "United States"
+          ],
+          [
+            "United States"
+          ]
+        ],
+        "table_sha256": "0336087d5b92f6abc6b75390727c680cf62a2eb431b560a12f02e8dc4aa699aa",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Citizenship"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "United States"
+            ],
+            [
+              "United States"
+            ]
+          ],
+          "table_sha256": "0336087d5b92f6abc6b75390727c680cf62a2eb431b560a12f02e8dc4aa699aa"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": 9,
+  "category": "专项问次"
+}

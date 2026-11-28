@@ -1,0 +1,104 @@
+{
+  "id": "dev137_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 4611001922cf59e394dc34a47e2bc0a3",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        },
+        {
+          "id": "dev137_turn2",
+          "user": "What is the airline ID of United Airlines?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT uid AS airline_id FROM airlines WHERE Airline = 'United Airlines'",
+      "references": [
+        "select uid from airlines where airline  =  \"United Airlines\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "airline_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "uid"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · a6b4f68267e45fb19b029839ae428016",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        },
+        {
+          "id": "dev137_turn2",
+          "user": "What is the airline ID of United Airlines?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT uid AS airline_id FROM airlines WHERE Airline = 'United Airlines'",
+      "references": [
+        "select uid from airlines where airline  =  \"United Airlines\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "airline_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "uid"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

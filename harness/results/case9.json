@@ -2,7 +2,7 @@
   "case": 9,
   "question_id": "dev98_turn2",
   "database": "singer",
-  "title": "只交付两名歌手的国籍",
+  "title": "保留两名歌手各自的国籍记录",
   "questions": [
     {
       "id": "dev98_turn1",
@@ -13,7 +13,7 @@
       "user": "What is their citizenship?"
     }
   ],
-  "reason": "两版都找对两名歌手。旧版又交了姓名。本轮只问国籍。正确表有一列、两行，两人都是美国国籍，因此重复行要保留。",
+  "reason": "上一问选出 1948 或 1949 年出生的两名歌手。本轮只问国籍，旧查询还返回了姓名。画布用 their 指向上一轮的两人，用 citizenship 指定输出列。两名歌手国籍相同，每人各保留一行。",
   "before": {
     "ticket": "8804645e0b755620b8e453f76d85ff49",
     "sql": "SELECT Name, Citizenship FROM singer WHERE Birth_Year IN (1948, 1949)",
@@ -47,7 +47,7 @@
   "flow": "@training.cosql/FLOW_CASE9",
   "replay": {
     "mode": "replay",
-    "ticket": "e4b885ce05374c6d919868b83adc5716",
+    "ticket": "142779e7bd974258b6679c1fa53ee8ba",
     "receipt_checked": true,
     "model": null,
     "model_calls": 0,
@@ -75,7 +75,7 @@
   },
   "live": {
     "mode": "live",
-    "ticket": "71d9bee05d4641ee8cb1f87cf22eb5db",
+    "ticket": "8b8320156a6f4f87af4671e4922476b3",
     "receipt_checked": true,
     "model": "gpt-6.2-sol",
     "model_calls": 2,
@@ -121,5 +121,6 @@
     "set_match": false,
     "source_turns": []
   },
-  "change": "第一次现场生成用 DISTINCT 合并了相同国籍。画布把 their 接到每个对象一行的规则，把 citizenship 标为输出，再从第一问开始生成。"
+  "change": "第一次现场生成用 DISTINCT 合并了相同国籍。画布把 their 接到每个对象一行的规则，把 citizenship 标为输出，再从第一问开始生成。",
+  "result_summary": "旧结果有两行两列，调整后为一列两行，两行均为 United States。"
 }

@@ -1,0 +1,112 @@
+{
+  "id": "dev240_turn3",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · v3",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT student_id) AS student_count FROM Student_Enrolment WHERE degree_program_id = 9",
+      "references": [
+        "SELECT COUNT ( * )  FROM Student_Enrolment WHERE degree_program_id  =  \"9\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            3
+          ]
+        ],
+        "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              3
+            ]
+          ],
+          "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT s.student_id) AS student_count FROM Student_Enrolment e JOIN Students s ON s.student_id=e.student_id WHERE e.degree_program_id=9",
+      "references": [
+        "SELECT COUNT ( * )  FROM Student_Enrolment WHERE degree_program_id  =  \"9\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            3
+          ]
+        ],
+        "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              3
+            ]
+          ],
+          "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

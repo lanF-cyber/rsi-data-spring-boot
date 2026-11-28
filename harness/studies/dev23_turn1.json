@@ -1,0 +1,52 @@
+{
+  "id": "dev23_turn1",
+  "database": "concert_singer",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev23_turn1",
+          "user": "how many concert are presented on the table"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS concert_count FROM concert",
+      "references": [
+        "SELECT  count ( * )  FROM concert"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "concert_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            6
+          ]
+        ],
+        "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              6
+            ]
+          ],
+          "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

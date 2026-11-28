@@ -1,0 +1,99 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV247_TURN2",
+  "ticket": "21c43c378e0041e99fd95a29089a8e04",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "3c4f1e61fb8e7e52bd4f5fe423d442fbac957dbfad71da9d67ca69de3f22bfa7",
+  "case": "dev247_turn2",
+  "database": "cre_Doc_Template_Mgt",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Paragraph_Text FROM Paragraphs WHERE Document_ID = 80 ORDER BY Paragraph_ID",
+      "questions": [
+        {
+          "id": "dev247_turn1",
+          "user": "How many ids are in document 'Welcome to NY'?",
+          "follow": "Count the paragraphs associated with the document Welcome to NY."
+        },
+        {
+          "id": "dev247_turn2",
+          "user": "What are their texts?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Paragraph_Text"
+      ],
+      "first_rows": [
+        [
+          "Japan"
+        ],
+        [
+          "Micronesia"
+        ]
+      ],
+      "table_sha256": "4ab25b6e250ad651f0b52a8e6b72a58de2474b71ab77cf7e581526077e344475",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT p.Paragraph_Text FROM Paragraphs AS p JOIN Documents AS d ON p.Document_ID = d.Document_ID WHERE d.Document_Name = 'Welcome to NY'",
+      "questions": [
+        {
+          "id": "dev247_turn1",
+          "user": "How many ids are in document 'Welcome to NY'?",
+          "follow": "Count the paragraphs associated with the document Welcome to NY."
+        },
+        {
+          "id": "dev247_turn2",
+          "user": "What are their texts?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Paragraph_Text"
+      ],
+      "first_rows": [
+        [
+          "Japan"
+        ],
+        [
+          "Micronesia"
+        ]
+      ],
+      "table_sha256": "4ab25b6e250ad651f0b52a8e6b72a58de2474b71ab77cf7e581526077e344475",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

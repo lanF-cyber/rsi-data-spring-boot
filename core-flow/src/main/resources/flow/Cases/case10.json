@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE10",
   "name": "FLOW_CASE10",
   "type": "flow",
-  "title": "“这些国家”指哪份名单",
+  "title": "确定官方语言查询引用的国家范围",
   "description": "dev86_turn6 · world_1",
   "params": [
     {

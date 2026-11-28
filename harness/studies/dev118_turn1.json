@@ -1,0 +1,64 @@
+{
+  "id": "dev118_turn1",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.Name FROM country AS c WHERE EXISTS (SELECT 1 FROM countrylanguage AS l WHERE l.CountryCode = c.Code AND l.Language IN ('English', 'Dutch') AND l.IsOfficial = 'T') ORDER BY c.Name",
+      "references": [
+        "SELECT c.Name FROM Country AS c\nWHERE EXISTS (\n    SELECT 1 FROM CountryLanguage AS l\n    WHERE l.CountryCode = c.Code AND l.IsOfficial = 'T' AND l.Language IN ('English', 'Dutch')\n)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 48,
+        "first_rows": [
+          [
+            "American Samoa"
+          ],
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ]
+        ],
+        "table_sha256": "c42f020e49a29e6f8e25eef90d48d3eb62ad24c2dc5cb89a1dbd16c0f77ff9d0",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 48,
+          "first_rows": [
+            [
+              "Aruba"
+            ],
+            [
+              "Anguilla"
+            ],
+            [
+              "Netherlands Antilles"
+            ]
+          ],
+          "table_sha256": "04e7919183180a3e99d2926b58b6473b72185196714a918cc377a04f3f58404f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

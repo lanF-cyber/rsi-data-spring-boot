@@ -1,0 +1,107 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV155_TURN4",
+  "ticket": "666f0c00a4b14c8282780a2fabee6b26",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "6beabb1497735d8c48a2dce02b66b6c845ef434c36454b6abeec7ff5b6a163f2",
+  "case": "dev155_turn4",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(m.Id) AS car_maker_count FROM countries AS c JOIN car_makers AS m ON m.Country = c.CountryId WHERE c.CountryName = 'France' COLLATE NOCASE",
+      "questions": [
+        {
+          "id": "dev155_turn1",
+          "user": "Can you list the number of car makers on each continent?"
+        },
+        {
+          "id": "dev155_turn2",
+          "user": "What about the number of car makers in the country USA?"
+        },
+        {
+          "id": "dev155_turn3",
+          "user": "How about in the country Germany?"
+        },
+        {
+          "id": "dev155_turn4",
+          "user": "What about France?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "car_maker_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(m.Id) AS car_maker_count FROM countries c JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE c.CountryName = 'france'",
+      "questions": [
+        {
+          "id": "dev155_turn1",
+          "user": "Can you list the number of car makers on each continent?"
+        },
+        {
+          "id": "dev155_turn2",
+          "user": "What about the number of car makers in the country USA?"
+        },
+        {
+          "id": "dev155_turn3",
+          "user": "How about in the country Germany?"
+        },
+        {
+          "id": "dev155_turn4",
+          "user": "What about France?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "car_maker_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

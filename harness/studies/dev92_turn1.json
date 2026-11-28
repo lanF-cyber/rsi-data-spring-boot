@@ -1,0 +1,140 @@
+{
+  "id": "dev92_turn1",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · dd58d28f4401596a922bc6d06e147875",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports",
+      "references": [
+        "SELECT count ( * )  from airports"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "airport_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            100
+          ]
+        ],
+        "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · c80b178d9a445dda9e95ddf71fccefad",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports",
+      "references": [
+        "SELECT count ( * )  from airports"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "airport_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            100
+          ]
+        ],
+        "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports",
+      "references": [
+        "SELECT count ( * )  from airports"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "airport_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            100
+          ]
+        ],
+        "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

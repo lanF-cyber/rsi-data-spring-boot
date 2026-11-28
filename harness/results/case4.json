@@ -2,7 +2,7 @@
   "case": 4,
   "question_id": "dev38_turn2",
   "database": "flight_2",
-  "title": "“其他城市”排除哪里",
+  "title": "列出联合航空的其他目的地城市",
   "questions": [
     {
       "id": "dev38_turn1",
@@ -13,7 +13,7 @@
       "user": "What other cities does United Airlines go to?"
     }
   ],
-  "reason": "“其他”指上一问的 Aberdeen。旧查询已排除它，但机场连接失败，交了空表。修正连接键后，联合航空还有 53 个目的地城市。",
+  "reason": "other cities 指上一问的 Aberdeen 以外的城市。旧查询已排除 Aberdeen，但没有匹配上航班表和机场表的代码。修正两表的关联条件后，按城市去重。",
   "before": {
     "ticket": "8716eec9d80c5c10bd59110ee6fc7175",
     "sql": "SELECT DISTINCT d.City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports d ON d.AirportCode=f.DestAirport WHERE a.Airline='United Airlines' AND d.City<>'Aberdeen' ORDER BY d.City",
@@ -37,7 +37,7 @@
   "flow": "@training.cosql/FLOW_CASE4",
   "replay": {
     "mode": "replay",
-    "ticket": "8110aa9b2f154118b277e9de82bfacc4",
+    "ticket": "e81ddb759844412bafd2f72f9aac9453",
     "receipt_checked": true,
     "model": null,
     "model_calls": 0,
@@ -217,13 +217,13 @@
   },
   "live": {
     "mode": "live",
-    "ticket": "817d97c08c8142e780e848eb10f18b02",
+    "ticket": "182e9567c5fe4803ae5575e461ad21da",
     "receipt_checked": true,
     "model": "gpt-6.2-sol",
-    "model_calls": 3,
-    "sql": "SELECT DISTINCT TRIM(p.City) AS City FROM flights f JOIN airlines a ON f.Airline = a.uid JOIN airports p ON TRIM(f.DestAirport) = TRIM(p.AirportCode) WHERE a.Airline = 'United Airlines' AND TRIM(p.City) <> 'Aberdeen' ORDER BY City",
+    "model_calls": 4,
+    "sql": "SELECT DISTINCT TRIM(p.City) AS city FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND TRIM(p.City) NOT IN ('Aberdeen','') ORDER BY city",
     "columns": [
-      "City"
+      "city"
     ],
     "rows": [
       [
@@ -394,5 +394,6 @@
       "requested": "other cities"
     },
     "output_span": ""
-  }
+  },
+  "result_summary": "旧查询返回空表，调整后列出 53 座城市。"
 }

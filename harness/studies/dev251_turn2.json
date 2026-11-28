@@ -1,0 +1,104 @@
+{
+  "id": "dev251_turn2",
+  "database": "museum_visit",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev251_turn1",
+          "user": "How many visitors are ther?"
+        },
+        {
+          "id": "dev251_turn2",
+          "user": "How many of them have membership levels higher than 4?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership > 4",
+      "references": [
+        "SELECT count ( * )  FROM visitor WHERE Level_of_membership  >  4"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "visitor_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            3
+          ]
+        ],
+        "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              3
+            ]
+          ],
+          "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev251_turn1",
+          "user": "How many visitors are ther?"
+        },
+        {
+          "id": "dev251_turn2",
+          "user": "How many of them have membership levels higher than 4?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership > 4",
+      "references": [
+        "SELECT count ( * )  FROM visitor WHERE Level_of_membership  >  4"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "visitor_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            3
+          ]
+        ],
+        "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              3
+            ]
+          ],
+          "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

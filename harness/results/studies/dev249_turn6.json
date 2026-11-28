@@ -1,0 +1,135 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV249_TURN6",
+  "ticket": "19153a508c81424f89960c5171de8d65",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "bd968f0eacd32eb70a616d5c86b2c1d8c8d58aa4177962eae742841f98636431",
+  "case": "dev249_turn6",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Asia' AND Population > (SELECT Population FROM country WHERE Code = 'NGA') ORDER BY Population DESC;",
+      "questions": [
+        {
+          "id": "dev249_turn1",
+          "user": "What African country has the largest population?"
+        },
+        {
+          "id": "dev249_turn2",
+          "user": "And what is the population of Nigeria?"
+        },
+        {
+          "id": "dev249_turn3",
+          "user": "What Asian country has the largest population?"
+        },
+        {
+          "id": "dev249_turn4",
+          "user": "What is China's population?"
+        },
+        {
+          "id": "dev249_turn5",
+          "user": "How many Asian countries have a population greater than that of Nigeria?"
+        },
+        {
+          "id": "dev249_turn6",
+          "user": "Can you list those countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "China"
+        ],
+        [
+          "India"
+        ],
+        [
+          "Indonesia"
+        ]
+      ],
+      "table_sha256": "82ca8c2e99d425e1bd1b880cf76502d2d4a4ccbcd9410111ad8b3e42922e3f14",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Asia' AND Population > (SELECT Population FROM country WHERE Name = 'Nigeria' AND Continent = 'Africa') ORDER BY Population DESC",
+      "questions": [
+        {
+          "id": "dev249_turn1",
+          "user": "What African country has the largest population?"
+        },
+        {
+          "id": "dev249_turn2",
+          "user": "And what is the population of Nigeria?"
+        },
+        {
+          "id": "dev249_turn3",
+          "user": "What Asian country has the largest population?"
+        },
+        {
+          "id": "dev249_turn4",
+          "user": "What is China's population?"
+        },
+        {
+          "id": "dev249_turn5",
+          "user": "How many Asian countries have a population greater than that of Nigeria?"
+        },
+        {
+          "id": "dev249_turn6",
+          "user": "Can you list those countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "China"
+        ],
+        [
+          "India"
+        ],
+        [
+          "Indonesia"
+        ]
+      ],
+      "table_sha256": "82ca8c2e99d425e1bd1b880cf76502d2d4a4ccbcd9410111ad8b3e42922e3f14",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

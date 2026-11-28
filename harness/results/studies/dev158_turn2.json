@@ -1,0 +1,143 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV158_TURN2",
+  "ticket": "390008fa1a4847f2828b3be5f3f4c872",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "19f0d6a6aebb67eb54be96254569b3cf40b165ee3c11f852e56d6beb979a4384",
+  "case": "dev158_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT Code FROM country c WHERE TRIM(GovernmentForm) <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode = c.Code AND TRIM(l.Language) = 'English') ORDER BY Code",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        69
+      ],
+      "rows": 69,
+      "columns": [
+        "Code"
+      ],
+      "first_rows": [
+        [
+          "AFG"
+        ],
+        [
+          "AND"
+        ],
+        [
+          "ARE"
+        ]
+      ],
+      "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev158-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT c.Code FROM country c WHERE TRIM(c.GovernmentForm) <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode = c.Code AND TRIM(l.Language) = 'English') ORDER BY c.Code",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        }
+      ],
+      "note": "These are the three-letter codes for countries where English is not listed as a spoken language and the government form is not recorded as exactly 'Republic'.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        69
+      ],
+      "rows": 69,
+      "columns": [
+        "Code"
+      ],
+      "first_rows": [
+        [
+          "AFG"
+        ],
+        [
+          "AND"
+        ],
+        [
+          "ARE"
+        ]
+      ],
+      "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev158-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT c.Code FROM country c WHERE c.GovernmentForm <> 'Republic' AND NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND l.Language='English') ORDER BY c.Code",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        },
+        {
+          "id": "dev158_turn2",
+          "user": "What are the codes of the countries that do not speak English whose government forms are not Republic?"
+        }
+      ],
+      "note": "English is not listed as a spoken language for these countries, and their government form is not exactly 'Republic'.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        69
+      ],
+      "rows": 69,
+      "columns": [
+        "Code"
+      ],
+      "first_rows": [
+        [
+          "AFG"
+        ],
+        [
+          "AND"
+        ],
+        [
+          "ARE"
+        ]
+      ],
+      "table_sha256": "d4910cb41e59d66a3331916e33c9907d7085b1c5de0475bfa627860e873f511b",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 3,
+  "set_match": true,
+  "rows": 207,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

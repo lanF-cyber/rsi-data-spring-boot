@@ -1,0 +1,251 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV92_TURN3",
+  "ticket": "f4a8e55735f6487ebda2eb78dce331e9",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "77737230713910ae73e68fce77f1bee406c5ba115fcd5a74753c7588c903be2f",
+  "case": "dev92_turn3",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · dd58d28f4401596a922bc6d06e147875",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS arriving_flight_count FROM flights WHERE DestAirport = 'ASY'",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "arriving_flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · c80b178d9a445dda9e95ddf71fccefad",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS arriving_flights FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "arriving_flights"
+      ],
+      "first_rows": [
+        [
+          19
+        ]
+      ],
+      "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS arriving_flights FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "arriving_flights"
+      ],
+      "first_rows": [
+        [
+          19
+        ]
+      ],
+      "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS arriving_flight_count FROM flights WHERE DestAirport = 'ASY'",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "arriving_flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS arriving_flight_count FROM flights WHERE DestAirport = ' ASY'",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "arriving_flight_count"
+      ],
+      "first_rows": [
+        [
+          19
+        ]
+      ],
+      "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "答后补问",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flights_arriving_at_ASY FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        },
+        {
+          "id": "dev92_turn3",
+          "user": "How many will arrive in ASY?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flights_arriving_at_ASY"
+      ],
+      "first_rows": [
+        [
+          19
+        ]
+      ],
+      "table_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 4,
+  "graded": 6,
+  "set_match": false,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

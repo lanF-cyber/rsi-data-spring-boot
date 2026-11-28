@@ -1,0 +1,60 @@
+{
+  "id": "dev195_turn3",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev195_turn1",
+          "user": "Who is the youngest teacher?"
+        },
+        {
+          "id": "dev195_turn2",
+          "user": "What is his hometown?"
+        },
+        {
+          "id": "dev195_turn3",
+          "user": "What is the age of Vicente Carretero?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Age FROM teacher WHERE Name = 'Vicente Carretero' AND CAST(Age AS INTEGER) = (SELECT MIN(CAST(Age AS INTEGER)) FROM teacher)",
+      "references": [
+        "select Age from teacher where Name = 'Vicente Carretero'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Age"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "26"
+          ]
+        ],
+        "table_sha256": "ef5eb8ac7b18eab38fc43db1ecfed4c49a21810bc393c82b2c5095b8ebe6165c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Age"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "26"
+            ]
+          ],
+          "table_sha256": "ef5eb8ac7b18eab38fc43db1ecfed4c49a21810bc393c82b2c5095b8ebe6165c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

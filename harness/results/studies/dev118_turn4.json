@@ -1,0 +1,68 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV118_TURN4",
+  "ticket": "7f09148e89f94352ac42866bd9a9eab4",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "3a655b29cf16f32ecd04b9432026b0bc7e9e3cc46d22c011ac9e70f6bfb402c0",
+  "case": "dev118_turn4",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name='Egypt' ORDER BY l.Language",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        },
+        {
+          "id": "dev118_turn2",
+          "user": "What is the official language in Belgium?"
+        },
+        {
+          "id": "dev118_turn3",
+          "user": "What are the countries where arabic language is spoken"
+        },
+        {
+          "id": "dev118_turn4",
+          "user": "Please tell me all the languages spoken in Egypt."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Arabic"
+        ],
+        [
+          "Sinaberberi"
+        ]
+      ],
+      "table_sha256": "19711f01d2a9611c647a9f272473cfe456add34975a5f6c23f7ecf4218b1d54c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

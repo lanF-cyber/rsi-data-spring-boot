@@ -1,0 +1,120 @@
+{
+  "id": "dev277_turn1",
+  "database": "cre_Doc_Template_Mgt",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev277-1 · v3",
+      "questions": [
+        {
+          "id": "dev277_turn1",
+          "user": "Among documents with at least one recorded paragraph, list the IDs of the documents with the fewest paragraphs. Include ties."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT d.Document_ID, COUNT(*) AS paragraph_count FROM Documents d JOIN Paragraphs p ON p.Document_ID = d.Document_ID GROUP BY d.Document_ID) SELECT Document_ID FROM counts WHERE paragraph_count = (SELECT MIN(paragraph_count) FROM counts) ORDER BY Document_ID",
+      "references": [
+        "WITH counts AS (\n    SELECT Document_ID, COUNT(*) AS paragraph_count FROM Paragraphs\n    WHERE Document_ID IS NOT NULL GROUP BY Document_ID\n)\nSELECT Document_ID FROM counts WHERE paragraph_count = (SELECT MIN(paragraph_count) FROM counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Document_ID"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            3
+          ],
+          [
+            3830
+          ],
+          [
+            33930
+          ]
+        ],
+        "table_sha256": "5765161e87eaa06504cf4707aa351b3bd8984d34f2e79c0f091e3a31674fc849",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Document_ID"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              3
+            ],
+            [
+              3830
+            ],
+            [
+              33930
+            ]
+          ],
+          "table_sha256": "5765161e87eaa06504cf4707aa351b3bd8984d34f2e79c0f091e3a31674fc849"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev277-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev277_turn1",
+          "user": "Among documents with at least one recorded paragraph, list the IDs of the documents with the fewest paragraphs. Include ties."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT d.Document_ID, COUNT(*) AS n FROM Documents d JOIN Paragraphs p ON p.Document_ID=d.Document_ID GROUP BY d.Document_ID) SELECT Document_ID FROM counts WHERE n=(SELECT MIN(n) FROM counts) ORDER BY Document_ID",
+      "references": [
+        "WITH counts AS (\n    SELECT Document_ID, COUNT(*) AS paragraph_count FROM Paragraphs\n    WHERE Document_ID IS NOT NULL GROUP BY Document_ID\n)\nSELECT Document_ID FROM counts WHERE paragraph_count = (SELECT MIN(paragraph_count) FROM counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Document_ID"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            3
+          ],
+          [
+            3830
+          ],
+          [
+            33930
+          ]
+        ],
+        "table_sha256": "5765161e87eaa06504cf4707aa351b3bd8984d34f2e79c0f091e3a31674fc849",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Document_ID"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              3
+            ],
+            [
+              3830
+            ],
+            [
+              33930
+            ]
+          ],
+          "table_sha256": "5765161e87eaa06504cf4707aa351b3bd8984d34f2e79c0f091e3a31674fc849"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

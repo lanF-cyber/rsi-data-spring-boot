@@ -1,0 +1,305 @@
+{
+  "id": "dev129_turn5",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · v3",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        },
+        {
+          "id": "dev129_turn5",
+          "user": "Who were the latin commanders of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.latin_commander FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.id",
+      "references": [
+        "SELECT  latin_commander  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "latin_commander"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Baldwin I"
+          ],
+          [
+            "Unknown"
+          ],
+          [
+            "Thierry de Termond"
+          ]
+        ],
+        "table_sha256": "d3e5733ebb6b2031225c8fab1b835924a64f980a0f36c08d06edb862bdc28391",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "latin_commander"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Baldwin I"
+            ],
+            [
+              "Unknown"
+            ],
+            [
+              "Thierry de Termond"
+            ]
+          ],
+          "table_sha256": "d3e5733ebb6b2031225c8fab1b835924a64f980a0f36c08d06edb862bdc28391"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        },
+        {
+          "id": "dev129_turn5",
+          "user": "Who were the latin commanders of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.latin_commander FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.name",
+      "references": [
+        "SELECT  latin_commander  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": true,
+      "note": "Commanders are listed in the same battle order as before.",
+      "verified": {
+        "columns": [
+          "latin_commander"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Baldwin I"
+          ],
+          [
+            "Thierry de Termond"
+          ],
+          [
+            "Unknown"
+          ]
+        ],
+        "table_sha256": "993465a3cb548b5106fd887a0ed4320ecc000ffcafbe4e0ea1285de18c04d1c5",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "latin_commander"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Baldwin I"
+            ],
+            [
+              "Unknown"
+            ],
+            [
+              "Thierry de Termond"
+            ]
+          ],
+          "table_sha256": "d3e5733ebb6b2031225c8fab1b835924a64f980a0f36c08d06edb862bdc28391"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        },
+        {
+          "id": "dev129_turn5",
+          "user": "Who were the latin commanders of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.latin_commander FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "references": [
+        "SELECT  latin_commander  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "name",
+          "latin_commander"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "Baldwin I"
+          ],
+          [
+            "Battle of Serres",
+            "Unknown"
+          ],
+          [
+            "Battle of Rusion",
+            "Thierry de Termond"
+          ]
+        ],
+        "table_sha256": "f22c2a48c3da54f9d718150a2cb2efc290b47f3baf384b0972ecf714b14f7957",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "latin_commander"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Baldwin I"
+            ],
+            [
+              "Unknown"
+            ],
+            [
+              "Thierry de Termond"
+            ]
+          ],
+          "table_sha256": "d3e5733ebb6b2031225c8fab1b835924a64f980a0f36c08d06edb862bdc28391"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        },
+        {
+          "id": "dev129_turn5",
+          "user": "Who were the latin commanders of those battles?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.latin_commander FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "references": [
+        "SELECT  latin_commander  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "name",
+          "latin_commander"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "Baldwin I"
+          ],
+          [
+            "Battle of Serres",
+            "Unknown"
+          ],
+          [
+            "Battle of Rusion",
+            "Thierry de Termond"
+          ]
+        ],
+        "table_sha256": "f22c2a48c3da54f9d718150a2cb2efc290b47f3baf384b0972ecf714b14f7957",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "latin_commander"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Baldwin I"
+            ],
+            [
+              "Unknown"
+            ],
+            [
+              "Thierry de Termond"
+            ]
+          ],
+          "table_sha256": "d3e5733ebb6b2031225c8fab1b835924a64f980a0f36c08d06edb862bdc28391"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

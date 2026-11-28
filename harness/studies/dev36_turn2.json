@@ -1,0 +1,84 @@
+{
+  "id": "dev36_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT f.FlightNo AS flight_number FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE TRIM(a.Airline) = 'United Airlines' ORDER BY f.FlightNo",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "flight_number"
+        ],
+        "rows": 100,
+        "first_rows": [
+          [
+            28
+          ],
+          [
+            29
+          ],
+          [
+            44
+          ]
+        ],
+        "table_sha256": "be047fa9643222aa42b5fd21f3cdb36e42e4b71ca722df91fd3b020c645a5c63",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_number_count, GROUP_CONCAT(FlightNo, ', ') AS flight_numbers FROM (SELECT DISTINCT f.FlightNo FROM flights f JOIN airlines a ON f.Airline=a.uid WHERE a.Airline='United Airlines' AND f.FlightNo IS NOT NULL ORDER BY f.FlightNo)",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "flight_number_count",
+          "flight_numbers"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            100,
+            "28, 29, 44, 45, 54, 55, 90, 91, 108, 109, 142, 143, 148, 149, 198, 199, 226, 227, 276, 277, 308, 309, 326, 327, 370, 371, 414, 415, 424, 425, 470, 471, 520, 521, 556, 557, 560, 561, 604, 605, 608, 609, 626, 627, 658, 659, 708, 709, 744, 745, 754, 755, 786, 787, 810, 811, 828, 829, 878, 879, 888, 889, 900, 901, 924, 925, 946, 947, 996, 997, 1000, 1001, 1026, 1027, 1062, 1063, 1068, 1069, 1100, 1101, 1144, 1145, 1166, 1167, 1168, 1169, 1192, 1193, 1208, 1209, 1216, 1217, 1250, 1251, 1274, 1275, 1284, 1285, 1328, 1329"
+          ]
+        ],
+        "table_sha256": "9d7bf78313a667689dccc9411d2d837db72ee41a13ca37dcdff6660099e8e8e1",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

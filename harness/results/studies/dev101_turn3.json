@@ -1,0 +1,99 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV101_TURN3",
+  "ticket": "5775f8f74c7b4addbaf1a5e1ab53b041",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "d8cc5de2a822b88f07e7e09a2054fc2b1f33874a799fafc76cd56965a4b25f59",
+  "case": "dev101_turn3",
+  "database": "poker_player",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Best_Finish FROM poker_player WHERE People_ID = 6 AND Earnings = (SELECT MAX(Earnings) FROM poker_player)",
+      "questions": [
+        {
+          "id": "dev101_turn1",
+          "user": "What is the money rank of the poker player with the highest earnings?"
+        },
+        {
+          "id": "dev101_turn2",
+          "user": "What is the highest earner's people ID?"
+        },
+        {
+          "id": "dev101_turn3",
+          "user": "What was their best finish?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Best_Finish"
+      ],
+      "first_rows": [
+        [
+          2.0
+        ]
+      ],
+      "table_sha256": "04731fb5bb9b72ecb68d4f181e1cd7a6d49e5a18d686fb1826b6c3af4e087943",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Best_Finish FROM poker_player WHERE People_ID = 6 AND Earnings = (SELECT MAX(Earnings) FROM poker_player)",
+      "questions": [
+        {
+          "id": "dev101_turn1",
+          "user": "What is the money rank of the poker player with the highest earnings?"
+        },
+        {
+          "id": "dev101_turn2",
+          "user": "What is the highest earner's people ID?"
+        },
+        {
+          "id": "dev101_turn3",
+          "user": "What was their best finish?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Best_Finish"
+      ],
+      "first_rows": [
+        [
+          2.0
+        ]
+      ],
+      "table_sha256": "04731fb5bb9b72ecb68d4f181e1cd7a6d49e5a18d686fb1826b6c3af4e087943",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

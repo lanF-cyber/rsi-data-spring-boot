@@ -1,0 +1,131 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV229_TURN1",
+  "ticket": "a6fc40f4ca8d4d47bc44ace7b151fef6",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "c8ba426258219f4237fdfd0af03772650b5a523a8a581691374bc4ecf2a2242f",
+  "case": "dev229_turn1",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(DestAirport) AS destination_airport_code FROM flights WHERE Airline = 1 ORDER BY destination_airport_code",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 62 行、1 列，参考结果为 100 行、1 列。",
+      "reference_rows": [
+        100
+      ],
+      "rows": 62,
+      "columns": [
+        "destination_airport_code"
+      ],
+      "first_rows": [
+        [
+          "AAF"
+        ],
+        [
+          "ABL"
+        ],
+        [
+          "ABQ"
+        ]
+      ],
+      "table_sha256": "0dc5e58f3201e8f306e1dd67ded2d84d11e9cfac6555c47d6f20e32e8ede9d05",
+      "match": false,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(a.AirportName) AS DestinationAirport FROM flights f JOIN airports a ON TRIM(f.DestAirport)=TRIM(a.AirportCode) WHERE f.Airline=1 ORDER BY DestinationAirport",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 54 行、1 列，参考结果为 100 行、1 列。",
+      "reference_rows": [
+        100
+      ],
+      "rows": 54,
+      "columns": [
+        "DestinationAirport"
+      ],
+      "first_rows": [
+        [
+          "Adak Island Ns"
+        ],
+        [
+          "Ainsworth"
+        ],
+        [
+          "Akiak"
+        ]
+      ],
+      "table_sha256": "a2ab3124f12c8ca3cf5680cb06e81a05249f2477f53dfb5c973964c0b56f702a",
+      "match": false,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(DestAirport) AS DestinationAirportCode FROM flights WHERE Airline = 1 ORDER BY DestinationAirportCode",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 62 行、1 列，参考结果为 100 行、1 列。",
+      "reference_rows": [
+        100
+      ],
+      "rows": 62,
+      "columns": [
+        "DestinationAirportCode"
+      ],
+      "first_rows": [
+        [
+          "AAF"
+        ],
+        [
+          "ABL"
+        ],
+        [
+          "ABQ"
+        ]
+      ],
+      "table_sha256": "0dc5e58f3201e8f306e1dd67ded2d84d11e9cfac6555c47d6f20e32e8ede9d05",
+      "match": false,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 3,
+  "set_match": false,
+  "rows": 178,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

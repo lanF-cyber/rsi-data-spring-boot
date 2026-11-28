@@ -1,0 +1,160 @@
+{
+  "id": "dev249_turn6",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev249_turn1",
+          "user": "What African country has the largest population?"
+        },
+        {
+          "id": "dev249_turn2",
+          "user": "And what is the population of Nigeria?"
+        },
+        {
+          "id": "dev249_turn3",
+          "user": "What Asian country has the largest population?"
+        },
+        {
+          "id": "dev249_turn4",
+          "user": "What is China's population?"
+        },
+        {
+          "id": "dev249_turn5",
+          "user": "How many Asian countries have a population greater than that of Nigeria?"
+        },
+        {
+          "id": "dev249_turn6",
+          "user": "Can you list those countries?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Asia' AND Population > (SELECT Population FROM country WHERE Code = 'NGA') ORDER BY Population DESC;",
+      "references": [
+        "SELECT Name FROM country WHERE Continent   =   \"Asia\"  AND population >  ( SELECT population FROM country WHERE name  =  'Nigeria' ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            "China"
+          ],
+          [
+            "India"
+          ],
+          [
+            "Indonesia"
+          ]
+        ],
+        "table_sha256": "82ca8c2e99d425e1bd1b880cf76502d2d4a4ccbcd9410111ad8b3e42922e3f14",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "Bangladesh"
+            ],
+            [
+              "China"
+            ],
+            [
+              "Indonesia"
+            ]
+          ],
+          "table_sha256": "8a51c5b731be544fe0e4d8746d19a0ad26e6afa65fbe3fc2a695ae0b52fb6461"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev249_turn1",
+          "user": "What African country has the largest population?"
+        },
+        {
+          "id": "dev249_turn2",
+          "user": "And what is the population of Nigeria?"
+        },
+        {
+          "id": "dev249_turn3",
+          "user": "What Asian country has the largest population?"
+        },
+        {
+          "id": "dev249_turn4",
+          "user": "What is China's population?"
+        },
+        {
+          "id": "dev249_turn5",
+          "user": "How many Asian countries have a population greater than that of Nigeria?"
+        },
+        {
+          "id": "dev249_turn6",
+          "user": "Can you list those countries?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Asia' AND Population > (SELECT Population FROM country WHERE Name = 'Nigeria' AND Continent = 'Africa') ORDER BY Population DESC",
+      "references": [
+        "SELECT Name FROM country WHERE Continent   =   \"Asia\"  AND population >  ( SELECT population FROM country WHERE name  =  'Nigeria' ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            "China"
+          ],
+          [
+            "India"
+          ],
+          [
+            "Indonesia"
+          ]
+        ],
+        "table_sha256": "82ca8c2e99d425e1bd1b880cf76502d2d4a4ccbcd9410111ad8b3e42922e3f14",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "Bangladesh"
+            ],
+            [
+              "China"
+            ],
+            [
+              "Indonesia"
+            ]
+          ],
+          "table_sha256": "8a51c5b731be544fe0e4d8746d19a0ad26e6afa65fbe3fc2a695ae0b52fb6461"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

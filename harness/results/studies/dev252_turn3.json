@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV252_TURN3",
+  "ticket": "907c6d9c734c4a1ba9eedbd5b2b98739",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "ba95e0553487ea8460bad5379419bb831e11b711993aeff7a519491c43405798",
+  "case": "dev252_turn3",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(first_name) AS first_name, TRIM(last_name) AS last_name FROM players WHERE hand = 'L' ORDER BY first_name, last_name, player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        487
+      ],
+      "rows": 487,
+      "columns": [
+        "first_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Aayushi",
+          "Chouhan"
+        ],
+        [
+          "Agustina Sol",
+          "Eskenazi"
+        ],
+        [
+          "Ai Qi",
+          "Chen"
+        ]
+      ],
+      "table_sha256": "e15dfc969ba86f460cded36891bac8169c405eeb9f880a567b27a5f10fbd357a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, last_name FROM players WHERE TRIM(hand) = 'L' ORDER BY first_name, last_name, player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        487
+      ],
+      "rows": 487,
+      "columns": [
+        "first_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Aayushi",
+          "Chouhan"
+        ],
+        [
+          "Agustina Sol",
+          "Eskenazi"
+        ],
+        [
+          "Ai Qi",
+          "Chen"
+        ]
+      ],
+      "table_sha256": "e15dfc969ba86f460cded36891bac8169c405eeb9f880a567b27a5f10fbd357a",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 974,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,143 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV76_TURN2",
+  "ticket": "ce3e01e3b6c84653bb244d5793cfa193",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e993c3f8fccb714ffd840c5b6e37cb259c4dc53dfa048b25e14c6907494f0472",
+  "case": "dev76_turn2",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs d ON e.degree_program_id = d.degree_program_id WHERE TRIM(d.degree_summary_name) = 'Bachelor' AND e.student_id IS NOT NULL ORDER BY e.student_id",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "student_id"
+      ],
+      "first_rows": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "table_sha256": "8c42464c581e9469d2aebe954f7ade46205cd71e6c8ec5522051e970f2a084fb",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs d ON d.degree_program_id = e.degree_program_id WHERE d.degree_summary_name = 'Bachelor' AND e.student_id IS NOT NULL ORDER BY e.student_id",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "student_id"
+      ],
+      "first_rows": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "table_sha256": "8c42464c581e9469d2aebe954f7ade46205cd71e6c8ec5522051e970f2a084fb",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs d ON e.degree_program_id = d.degree_program_id WHERE d.degree_summary_name = 'Bachelor' AND e.student_id IS NOT NULL ORDER BY e.student_id",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "student_id"
+      ],
+      "first_rows": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "table_sha256": "8c42464c581e9469d2aebe954f7ade46205cd71e6c8ec5522051e970f2a084fb",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 3,
+  "set_match": true,
+  "rows": 15,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

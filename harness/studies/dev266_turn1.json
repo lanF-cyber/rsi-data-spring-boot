@@ -1,0 +1,120 @@
+{
+  "id": "dev266_turn1",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev266-1 · v3",
+      "questions": [
+        {
+          "id": "dev266_turn1",
+          "user": "Among courses with at least one enrollment record, which course names have the fewest enrollments? Include ties."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT course_id, COUNT(*) AS n FROM Student_Enrolment_Courses GROUP BY course_id) SELECT c.course_name FROM Courses c JOIN counts x ON x.course_id=c.course_id WHERE x.n=(SELECT MIN(y.n) FROM counts y JOIN Courses z ON z.course_id=y.course_id) ORDER BY c.course_name",
+      "references": [
+        "WITH enrollment_counts AS (\n    SELECT c.Course_ID, c.Course_Name, COUNT(*) AS enrollment_count\n    FROM Courses AS c JOIN Student_Enrolment_Courses AS e ON e.Course_ID = c.Course_ID\n    GROUP BY c.Course_ID, c.Course_Name\n)\nSELECT Course_Name FROM enrollment_counts\nWHERE enrollment_count = (SELECT MIN(enrollment_count) FROM enrollment_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "course_name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "ai"
+          ],
+          [
+            "db"
+          ],
+          [
+            "en"
+          ]
+        ],
+        "table_sha256": "c6454eed2cec57aa656428035a30b16e9a8240824a2ab12be3f19d673ec088bd",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Course_Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "os"
+            ],
+            [
+              "en"
+            ],
+            [
+              "nlp"
+            ]
+          ],
+          "table_sha256": "be605c6da80f1bf647d3e13995a62c38d314f439fa2ca546f784a274844b1f46"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev266-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev266_turn1",
+          "user": "Among courses with at least one enrollment record, which course names have the fewest enrollments? Include ties."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT c.course_id, c.course_name, COUNT(*) AS n FROM Courses c JOIN Student_Enrolment_Courses e ON e.course_id=c.course_id GROUP BY c.course_id,c.course_name) SELECT course_name FROM counts WHERE n=(SELECT MIN(n) FROM counts) ORDER BY course_name",
+      "references": [
+        "WITH enrollment_counts AS (\n    SELECT c.Course_ID, c.Course_Name, COUNT(*) AS enrollment_count\n    FROM Courses AS c JOIN Student_Enrolment_Courses AS e ON e.Course_ID = c.Course_ID\n    GROUP BY c.Course_ID, c.Course_Name\n)\nSELECT Course_Name FROM enrollment_counts\nWHERE enrollment_count = (SELECT MIN(enrollment_count) FROM enrollment_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "course_name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "ai"
+          ],
+          [
+            "db"
+          ],
+          [
+            "en"
+          ]
+        ],
+        "table_sha256": "c6454eed2cec57aa656428035a30b16e9a8240824a2ab12be3f19d673ec088bd",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Course_Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "os"
+            ],
+            [
+              "en"
+            ],
+            [
+              "nlp"
+            ]
+          ],
+          "table_sha256": "be605c6da80f1bf647d3e13995a62c38d314f439fa2ca546f784a274844b1f46"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

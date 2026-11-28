@@ -1,0 +1,182 @@
+{
+  "id": "dev17_turn2",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(n.Make) AS Vehicle, d.Weight FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE LOWER(TRIM(n.Model))='bmw' AND d.Weight < 3500 ORDER BY d.Weight",
+      "references": [
+        "SELECT DISTINCT T3.Weight FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model   =   T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId   =   T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker   =   T4.Id WHERE T1.Model = \"bmw\""
+      ],
+      "historical_match": false,
+      "note": "BMW vehicles under the same 3,500 weight cutoff.",
+      "verified": {
+        "columns": [
+          "Vehicle",
+          "Weight"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "bmw 2002",
+            2234
+          ],
+          [
+            "bmw 320i",
+            2600
+          ]
+        ],
+        "table_sha256": "9b6225d4692c7802dcd491328e4b232802f9504a5b50cfc87e3dcd84816b3f36",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Weight"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              2234
+            ],
+            [
+              2600
+            ]
+          ],
+          "table_sha256": "62cf5c912eccdf7002e712883b84f094494763decc32cb017c81be35b2cb48dc"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT n.Make AS BMW, d.Weight FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE trim(n.Model)='bmw' AND d.Weight<3500 ORDER BY d.Weight",
+      "references": [
+        "SELECT DISTINCT T3.Weight FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model   =   T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId   =   T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker   =   T4.Id WHERE T1.Model = \"bmw\""
+      ],
+      "historical_match": false,
+      "note": "These are the BMW entries from the previous under-3,500 search.",
+      "verified": {
+        "columns": [
+          "BMW",
+          "Weight"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "bmw 2002",
+            2234
+          ],
+          [
+            "bmw 320i",
+            2600
+          ]
+        ],
+        "table_sha256": "9b6225d4692c7802dcd491328e4b232802f9504a5b50cfc87e3dcd84816b3f36",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Weight"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              2234
+            ],
+            [
+              2600
+            ]
+          ],
+          "table_sha256": "62cf5c912eccdf7002e712883b84f094494763decc32cb017c81be35b2cb48dc"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(n.Make) AS BMW_variant, d.Weight FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE LOWER(TRIM(n.Model))='bmw' AND d.Weight<3500 ORDER BY n.Make",
+      "references": [
+        "SELECT DISTINCT T3.Weight FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model   =   T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId   =   T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker   =   T4.Id WHERE T1.Model = \"bmw\""
+      ],
+      "historical_match": false,
+      "note": "These are the BMW entries from the previous under-3,500 results.",
+      "verified": {
+        "columns": [
+          "BMW_variant",
+          "Weight"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "bmw 2002",
+            2234
+          ],
+          [
+            "bmw 320i",
+            2600
+          ]
+        ],
+        "table_sha256": "9b6225d4692c7802dcd491328e4b232802f9504a5b50cfc87e3dcd84816b3f36",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Weight"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              2234
+            ],
+            [
+              2600
+            ]
+          ],
+          "table_sha256": "62cf5c912eccdf7002e712883b84f094494763decc32cb017c81be35b2cb48dc"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

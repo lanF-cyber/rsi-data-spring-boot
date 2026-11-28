@@ -6,7 +6,6 @@ import json
 import sqlite3
 from collections import Counter
 from contextlib import closing
-from itertools import permutations
 from pathlib import Path
 
 from datasets import databases
@@ -58,12 +57,31 @@ def same_table(expected, actual, ordered):
     canonicalize = list if ordered else Counter
     def row_key(row):
         return tuple(tuple(v.items()) if isinstance(v, dict) else v for v in row)
-    wanted = canonicalize(row_key(row) for row in expected)
-    for perm in permutations(range(width)):
-        aligned = [row_key(row[i] for i in perm) for row in actual]
-        if wanted == canonicalize(aligned):
-            return True
-    return False
+    reference = [row_key(row) for row in expected]
+    output = [row_key(row) for row in actual]
+    wanted = canonicalize(reference)
+    if wanted == canonicalize(output):
+        return True
+    # Only columns containing the same values can represent the same output field.
+    given = list(zip(*output))
+    profiles = [canonicalize(column) for column in given]
+    choices = [[i for i, profile in enumerate(profiles) if profile == source]
+               for source in (canonicalize(column) for column in zip(*reference))]
+    if any(not group for group in choices):
+        return False
+
+    def align(order):
+        if len(order) == width:
+            return wanted == canonicalize(tuple(row[i] for i in order) for row in output)
+        seen = set()
+        for index in choices[len(order)]:
+            if index not in order and given[index] not in seen:
+                if align([*order, index]):
+                    return True
+                seen.add(given[index])
+        return False
+
+    return align([])
 
 
 def verify_case(root, c):

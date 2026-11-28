@@ -1,0 +1,68 @@
+{
+  "id": "dev107_turn2",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev107_turn1",
+          "user": "Which TV channels do not play any cartoons by Ben Jones?  List the ids."
+        },
+        {
+          "id": "dev107_turn2",
+          "user": "And which channels play Ben Jones's cartoons?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.id FROM TV_Channel AS t WHERE EXISTS (SELECT 1 FROM Cartoon AS c WHERE c.Channel=t.id AND trim(c.Directed_by)='Ben Jones')",
+      "references": [
+        "SELECT id FROM TV_Channel where id in  ( SELECT channel FROM cartoon WHERE directed_by   =   'Ben Jones' ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "id"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            "700"
+          ],
+          [
+            "704"
+          ],
+          [
+            "707"
+          ]
+        ],
+        "table_sha256": "686f9352c5b2354856374b87e0ea009fc6bf7e891142fb7cd8bac41627d81831",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "id"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              "700"
+            ],
+            [
+              "704"
+            ],
+            [
+              "707"
+            ]
+          ],
+          "table_sha256": "686f9352c5b2354856374b87e0ea009fc6bf7e891142fb7cd8bac41627d81831"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

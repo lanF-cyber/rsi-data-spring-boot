@@ -1,0 +1,61 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV126_TURN3",
+  "ticket": "32ffc09e1ccf4e02b89f8ec927626f3b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a7e6cad9a7a5db10fcdeab7e8497ea1da23e16509db70a16352fbf3f561f8f6c",
+  "case": "dev126_turn3",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT Directed_by FROM Cartoon WHERE Title='Enter the Outsiders!'",
+      "questions": [
+        {
+          "id": "dev126_turn1",
+          "user": "Which country tv channels some cartoon written by todd casey?"
+        },
+        {
+          "id": "dev126_turn2",
+          "user": "What is the title of cartoon written by todd casey?"
+        },
+        {
+          "id": "dev126_turn3",
+          "user": "Who directed the cartoon titled enter the outsiders?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Directed_by"
+      ],
+      "first_rows": [
+        [
+          "Michael Chang"
+        ]
+      ],
+      "table_sha256": "2246ac6d9ba98126437539851c0fe0fa47c4612049f2e12a8aa72a42b91d10c0",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

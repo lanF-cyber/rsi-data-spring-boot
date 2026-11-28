@@ -1,0 +1,205 @@
+{
+  "id": "dev229_turn3",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        },
+        {
+          "id": "dev229_turn3",
+          "user": "what is the source airport of ASY"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(f.SourceAirport) AS source_airport_code, TRIM(a.AirportName) AS source_airport_name FROM flights f LEFT JOIN airports a ON TRIM(f.SourceAirport)=TRIM(a.AirportCode) WHERE TRIM(f.DestAirport)='ASY' ORDER BY source_airport_code",
+      "references": [
+        "SELECT DISTINCT TRIM(SourceAirport) FROM Flights WHERE TRIM(DestAirport) = 'ASY'"
+      ],
+      "historical_match": false,
+      "note": "For flights arriving at ASY.",
+      "verified": {
+        "columns": [
+          "source_airport_code",
+          "source_airport_name"
+        ],
+        "rows": 16,
+        "first_rows": [
+          [
+            "AAF",
+            "Municipal"
+          ],
+          [
+            "ABR",
+            "Municipal"
+          ],
+          [
+            "ACV",
+            "Arcata"
+          ]
+        ],
+        "table_sha256": "a1f5a6b7f11652a29e5b9a8c854770a38370226b5be3014e87504d6416b7aa5b",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "TRIM(SourceAirport)"
+          ],
+          "rows": 16,
+          "first_rows": [
+            [
+              "APG"
+            ],
+            [
+              "ALE"
+            ],
+            [
+              "NDV"
+            ]
+          ],
+          "table_sha256": "ec66a92a0a1754f9af3880a2887a1f9dd4b86b35e0ce2fe2c3c2c5ca585b68d3"
+        }
+      ],
+      "analysis": "查询返回 16 行、2 列，参考结果为 16 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        },
+        {
+          "id": "dev229_turn3",
+          "user": "what is the source airport of ASY"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(a.AirportName) AS SourceAirport FROM flights f JOIN airports a ON TRIM(f.SourceAirport)=TRIM(a.AirportCode) WHERE TRIM(f.DestAirport)='ASY' ORDER BY SourceAirport",
+      "references": [
+        "SELECT DISTINCT TRIM(SourceAirport) FROM Flights WHERE TRIM(DestAirport) = 'ASY'"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "SourceAirport"
+        ],
+        "rows": 13,
+        "first_rows": [
+          [
+            "Adak Island Ns"
+          ],
+          [
+            "Albany"
+          ],
+          [
+            "Alpine"
+          ]
+        ],
+        "table_sha256": "a5e9c657df62501ce3f4e1ba93029b88e6af7d30d7ddad19eb03b0d0367bd642",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "TRIM(SourceAirport)"
+          ],
+          "rows": 16,
+          "first_rows": [
+            [
+              "APG"
+            ],
+            [
+              "ALE"
+            ],
+            [
+              "NDV"
+            ]
+          ],
+          "table_sha256": "ec66a92a0a1754f9af3880a2887a1f9dd4b86b35e0ce2fe2c3c2c5ca585b68d3"
+        }
+      ],
+      "analysis": "查询返回 13 行、1 列，参考结果为 16 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        },
+        {
+          "id": "dev229_turn2",
+          "user": "what is the country of united airlines"
+        },
+        {
+          "id": "dev229_turn3",
+          "user": "what is the source airport of ASY"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(SourceAirport) AS SourceAirportCode FROM flights WHERE TRIM(DestAirport) = 'ASY' ORDER BY SourceAirportCode",
+      "references": [
+        "SELECT DISTINCT TRIM(SourceAirport) FROM Flights WHERE TRIM(DestAirport) = 'ASY'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "SourceAirportCode"
+        ],
+        "rows": 16,
+        "first_rows": [
+          [
+            "AAF"
+          ],
+          [
+            "ABR"
+          ],
+          [
+            "ACV"
+          ]
+        ],
+        "table_sha256": "1900c0da747fab99b735c5a08d9b5033b96744e06adeec7e46d80ac76263ed4d",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "TRIM(SourceAirport)"
+          ],
+          "rows": 16,
+          "first_rows": [
+            [
+              "APG"
+            ],
+            [
+              "ALE"
+            ],
+            [
+              "NDV"
+            ]
+          ],
+          "table_sha256": "ec66a92a0a1754f9af3880a2887a1f9dd4b86b35e0ce2fe2c3c2c5ca585b68d3"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

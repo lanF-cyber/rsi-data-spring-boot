@@ -1,0 +1,76 @@
+{
+  "id": "dev23_turn4",
+  "database": "concert_singer",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev23_turn1",
+          "user": "how many concert are presented on the table"
+        },
+        {
+          "id": "dev23_turn2",
+          "user": "show the stadium name and the number of concerts in each stadium"
+        },
+        {
+          "id": "dev23_turn3",
+          "user": "what is the capacity of Stark's Park"
+        },
+        {
+          "id": "dev23_turn4",
+          "user": "List the names of all concerts in the database across all venues."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT concert_Name FROM concert ORDER BY concert_Name",
+      "references": [
+        "SELECT concert_name from concert"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "concert_Name"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            "Auditions"
+          ],
+          [
+            "Home Visits"
+          ],
+          [
+            "Super bootcamp"
+          ]
+        ],
+        "table_sha256": "50a42caa7ee18771794e722b55ca3e9aeb664e258445a5f1f6cf7bcfc3bff55f",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "concert_Name"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "Auditions"
+            ],
+            [
+              "Super bootcamp"
+            ],
+            [
+              "Home Visits"
+            ]
+          ],
+          "table_sha256": "076733c18aeea02f983b9bcd25dea768a423875144579272d9f26096bca24132"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

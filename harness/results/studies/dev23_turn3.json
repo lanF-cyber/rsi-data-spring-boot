@@ -1,0 +1,61 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV23_TURN3",
+  "ticket": "266a1a0548ef49c488691c80b8eccf42",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "9b13604c8f75470e0c26c62384070da96966b715741bb2c354cb8bdd1f0e65c7",
+  "case": "dev23_turn3",
+  "database": "concert_singer",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT Capacity FROM stadium WHERE TRIM(Name) = 'Stark''s Park'",
+      "questions": [
+        {
+          "id": "dev23_turn1",
+          "user": "how many concert are presented on the table"
+        },
+        {
+          "id": "dev23_turn2",
+          "user": "show the stadium name and the number of concerts in each stadium"
+        },
+        {
+          "id": "dev23_turn3",
+          "user": "what is the capacity of Stark's Park"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Capacity"
+      ],
+      "first_rows": [
+        [
+          10104
+        ]
+      ],
+      "table_sha256": "aeb808a7b934bc99d19b0eb6a9ec2f1a809b26e62117fa9fbf7c95131653f34c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

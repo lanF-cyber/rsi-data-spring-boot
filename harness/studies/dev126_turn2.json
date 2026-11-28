@@ -1,0 +1,62 @@
+{
+  "id": "dev126_turn2",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev126_turn1",
+          "user": "Which country tv channels some cartoon written by todd casey?"
+        },
+        {
+          "id": "dev126_turn2",
+          "user": "What is the title of cartoon written by todd casey?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Title FROM Cartoon WHERE lower(Written_by) LIKE '%todd casey%'",
+      "references": [
+        "SELECT title FROM cartoon  WHERE written_by   =   'Todd Casey'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Title"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Enter the Outsiders!"
+          ],
+          [
+            "Return of the Fearsome Fangs!"
+          ]
+        ],
+        "table_sha256": "1025d034f4295b752ed125d7a205e608d4dbe4a6499b3726accdc2e3fa49d89a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Title"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Enter the Outsiders!"
+            ],
+            [
+              "Return of the Fearsome Fangs!"
+            ]
+          ],
+          "table_sha256": "1025d034f4295b752ed125d7a205e608d4dbe4a6499b3726accdc2e3fa49d89a"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

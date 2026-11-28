@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV88_TURN2",
+  "ticket": "49423544651b4c41ae1c96a97fda2ae1",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "1cfe9079dd72b55cb0cd2a7c3b22c351eefbaae13c75a42f2bd6c199ef80f768",
+  "case": "dev88_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Region) AS region_count FROM country WHERE Continent = 'Europe'",
+      "questions": [
+        {
+          "id": "dev88_turn1",
+          "user": "HOw many regions are there in ASia?"
+        },
+        {
+          "id": "dev88_turn2",
+          "user": "What about in Europe?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "region_count"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Region) AS region_count FROM country WHERE Continent = 'Europe'",
+      "questions": [
+        {
+          "id": "dev88_turn1",
+          "user": "HOw many regions are there in ASia?"
+        },
+        {
+          "id": "dev88_turn2",
+          "user": "What about in Europe?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "region_count"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

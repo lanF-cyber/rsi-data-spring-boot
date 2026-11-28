@@ -1,0 +1,104 @@
+{
+  "id": "dev18_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev18_turn1",
+          "user": "Hi. How many countries are listed in total?"
+        },
+        {
+          "id": "dev18_turn2",
+          "user": "Of the 239 countries, how many different forms of government are there among them?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT GovernmentForm) AS distinct_government_forms FROM country",
+      "references": [
+        "SELECT count ( distinct GovernmentForm )  from country"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "distinct_government_forms"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            35
+          ]
+        ],
+        "table_sha256": "82712f790a1d18c6fe08d88403992901d6d8833369ef6440019becb434944c2c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct GovernmentForm )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              35
+            ]
+          ],
+          "table_sha256": "82712f790a1d18c6fe08d88403992901d6d8833369ef6440019becb434944c2c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev18_turn1",
+          "user": "Hi. How many countries are listed in total?"
+        },
+        {
+          "id": "dev18_turn2",
+          "user": "Of the 239 countries, how many different forms of government are there among them?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT GovernmentForm) AS distinct_government_forms FROM country",
+      "references": [
+        "SELECT count ( distinct GovernmentForm )  from country"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "distinct_government_forms"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            35
+          ]
+        ],
+        "table_sha256": "82712f790a1d18c6fe08d88403992901d6d8833369ef6440019becb434944c2c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct GovernmentForm )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              35
+            ]
+          ],
+          "table_sha256": "82712f790a1d18c6fe08d88403992901d6d8833369ef6440019becb434944c2c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

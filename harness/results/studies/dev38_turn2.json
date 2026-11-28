@@ -1,0 +1,233 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV38_TURN2",
+  "ticket": "d25efc9d3d814019b3f02449d21c3da3",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "6952bb518d089c7996c91c86cbfcf48a93919d65d6999ff56c959b755adfc416",
+  "case": "dev38_turn2",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 8716eec9d80c5c10bd59110ee6fc7175",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT d.City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports d ON d.AirportCode=f.DestAirport WHERE a.Airline='United Airlines' AND d.City<>'Aberdeen' ORDER BY d.City",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        },
+        {
+          "id": "dev38_turn2",
+          "user": "What other cities does United Airlines go to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、1 列，参考结果为 53 行、1 列。",
+      "reference_rows": [
+        53
+      ],
+      "rows": 0,
+      "columns": [
+        "City"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 082dcc56f85952069aad08b1d1547d92",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE TRIM(a.Airline)='United Airlines' AND TRIM(p.City)<>'Aberdeen' ORDER BY city",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        },
+        {
+          "id": "dev38_turn2",
+          "user": "What other cities does United Airlines go to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        53
+      ],
+      "rows": 53,
+      "columns": [
+        "city"
+      ],
+      "first_rows": [
+        [
+          "Abilene"
+        ],
+        [
+          "Adak Island"
+        ],
+        [
+          "Adrian"
+        ]
+      ],
+      "table_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT p.City FROM flights f JOIN airports p ON p.AirportCode=f.DestAirport WHERE f.Airline=1 AND p.City <> 'Aberdeen' COLLATE NOCASE ORDER BY p.City",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        },
+        {
+          "id": "dev38_turn2",
+          "user": "What other cities does United Airlines go to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、1 列，参考结果为 53 行、1 列。",
+      "reference_rows": [
+        53
+      ],
+      "rows": 0,
+      "columns": [
+        "City"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(p.City) AS City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND TRIM(p.City)<>'Aberdeen' ORDER BY City",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        },
+        {
+          "id": "dev38_turn2",
+          "user": "What other cities does United Airlines go to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        53
+      ],
+      "rows": 53,
+      "columns": [
+        "City"
+      ],
+      "first_rows": [
+        [
+          "Abilene"
+        ],
+        [
+          "Adak Island"
+        ],
+        [
+          "Adrian"
+        ]
+      ],
+      "table_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT p.City FROM flights f JOIN airports p ON p.AirportCode=f.DestAirport WHERE f.Airline=1 AND p.City <> 'Aberdeen' COLLATE NOCASE ORDER BY p.City",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        },
+        {
+          "id": "dev38_turn2",
+          "user": "What other cities does United Airlines go to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、1 列，参考结果为 53 行、1 列。",
+      "reference_rows": [
+        53
+      ],
+      "rows": 0,
+      "columns": [
+        "City"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(p.City) AS City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND TRIM(p.City) NOT IN ('Aberdeen','') ORDER BY City;",
+      "questions": [
+        {
+          "id": "dev38_turn1",
+          "user": "How many United Airlines flights go to the city called Aberdeen?"
+        },
+        {
+          "id": "dev38_turn2",
+          "user": "What other cities does United Airlines go to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        53
+      ],
+      "rows": 53,
+      "columns": [
+        "City"
+      ],
+      "first_rows": [
+        [
+          "Abilene"
+        ],
+        [
+          "Adak Island"
+        ],
+        [
+          "Adrian"
+        ]
+      ],
+      "table_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 6,
+  "set_match": false,
+  "rows": 159,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,84 @@
+{
+  "id": "dev186_turn2",
+  "database": "museum_visit",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev186_turn1",
+          "user": "List the names of visitors who have more than one recorded museum visit in total, across any museums."
+        },
+        {
+          "id": "dev186_turn2",
+          "user": "For those visitors, list their names, visitor IDs and ages."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(v.Name) AS Name, v.ID AS Visitor_ID, v.Age FROM visitor v JOIN visit r ON CAST(r.visitor_ID AS INTEGER)=v.ID GROUP BY v.ID,v.Name,v.Age HAVING COUNT(*)>1 ORDER BY Name",
+      "references": [
+        "SELECT  t1.name, t1.id, t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id GROUP BY t1.id HAVING count ( * )   >  1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name",
+          "Visitor_ID",
+          "Age"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Arjen Robben",
+            3,
+            27
+          ],
+          [
+            "Fernando Gago",
+            5,
+            36
+          ],
+          [
+            "Rafael van der Vaart",
+            6,
+            25
+          ]
+        ],
+        "table_sha256": "008636d97c079241660136bbbba1b768e64121a22063b6b701d80275214ec36a",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "ID",
+            "Age"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Arjen Robben",
+              3,
+              27
+            ],
+            [
+              "Fernando Gago",
+              5,
+              36
+            ],
+            [
+              "Rafael van der Vaart",
+              6,
+              25
+            ]
+          ],
+          "table_sha256": "008636d97c079241660136bbbba1b768e64121a22063b6b701d80275214ec36a"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

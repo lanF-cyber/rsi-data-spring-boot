@@ -1,0 +1,72 @@
+{
+  "id": "dev118_turn3",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        },
+        {
+          "id": "dev118_turn2",
+          "user": "What is the official language in Belgium?"
+        },
+        {
+          "id": "dev118_turn3",
+          "user": "What are the countries where arabic language is spoken"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country c WHERE EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND l.Language='Arabic') ORDER BY Name",
+      "references": [
+        "SELECT T1.name FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T2.language  =  \"Arabic\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 33,
+        "first_rows": [
+          [
+            "Algeria"
+          ],
+          [
+            "Australia"
+          ],
+          [
+            "Bahrain"
+          ]
+        ],
+        "table_sha256": "7fbd77d0dca12aa80b0d1d3f1bd591707dc72540299892476203264a6a6e4b1d",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 33,
+          "first_rows": [
+            [
+              "United Arab Emirates"
+            ],
+            [
+              "Australia"
+            ],
+            [
+              "Belgium"
+            ]
+          ],
+          "table_sha256": "f4db8c19821ba8c3bfceea442015a51eb9e07f15ef1723dcbd20071c67835871"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

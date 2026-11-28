@@ -1,0 +1,193 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV6_TURN2",
+  "ticket": "4ea0f270c8a147ceb4f95a1c41a94f1f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "aee63af609f8f83527e1e386ec1305cd355d5019934480bee40d723e98378999",
+  "case": "dev6_turn2",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS assignment_count FROM course_arrange",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "assignment_count"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev6-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS assignment_count FROM course_arrange",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "assignment_count"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev6-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS assignment_count FROM course_arrange",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "assignment_count"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev6-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS assignment_count FROM course_arrange",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "assignment_count"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev6-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS assignment_count FROM course_arrange",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "assignment_count"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 5,
+  "graded": 5,
+  "set_match": true,
+  "rows": 5,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

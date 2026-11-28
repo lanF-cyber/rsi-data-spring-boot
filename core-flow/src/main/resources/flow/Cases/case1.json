@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE1",
   "name": "FLOW_CASE1",
   "type": "flow",
-  "title": "会员姓名的存值",
+  "title": "按姓名查询会员等级",
   "description": "dev85_turn1 · museum_visit",
   "params": [
     {

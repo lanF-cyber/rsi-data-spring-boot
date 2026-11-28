@@ -1,0 +1,100 @@
+{
+  "id": "dev204_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT FlightNo AS flight_number, Airline AS airline_id, TRIM(SourceAirport) AS origin, TRIM(DestAirport) AS destination FROM flights WHERE TRIM(SourceAirport)='CVO' AND TRIM(DestAirport)='DFW'",
+      "references": [
+        "SELECT * FROM flights where SourceAirport = \"CVO\" and DestAirport = \"DFW\""
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "flight_number",
+          "airline_id",
+          "origin",
+          "destination"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline",
+            "FlightNo",
+            "SourceAirport",
+            "DestAirport"
+          ],
+          "rows": 0,
+          "first_rows": [],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT FlightNo AS flight_number, Airline AS airline_id FROM flights WHERE TRIM(SourceAirport)='CVO' AND TRIM(DestAirport)='DFW' ORDER BY FlightNo",
+      "references": [
+        "SELECT * FROM flights where SourceAirport = \"CVO\" and DestAirport = \"DFW\""
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "flight_number",
+          "airline_id"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline",
+            "FlightNo",
+            "SourceAirport",
+            "DestAirport"
+          ],
+          "rows": 0,
+          "first_rows": [],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "analysis": "查询返回 0 行、2 列，参考结果为 0 行、4 列。 历史评分接受了零行结果，本次还要求空表的列数符合参考。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

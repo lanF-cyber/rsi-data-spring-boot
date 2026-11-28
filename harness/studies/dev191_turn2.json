@@ -1,0 +1,104 @@
+{
+  "id": "dev191_turn2",
+  "database": "pets_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev191_turn1",
+          "user": "Hey can you tell me the average age for cats?"
+        },
+        {
+          "id": "dev191_turn2",
+          "user": "What about for dogs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT AVG(pet_age) AS average_age FROM Pets WHERE LOWER(PetType) IN ('dog', 'dogs')",
+      "references": [
+        "SELECT avg ( pet_age )  FROM pets WHERE PetType  =  'dog'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "average_age"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1.5
+          ]
+        ],
+        "table_sha256": "154067dcdb49937e96d33d8aba766aa056a43e78233bda143df62d691ff0a564",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( pet_age )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1.5
+            ]
+          ],
+          "table_sha256": "154067dcdb49937e96d33d8aba766aa056a43e78233bda143df62d691ff0a564"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev191_turn1",
+          "user": "Hey can you tell me the average age for cats?"
+        },
+        {
+          "id": "dev191_turn2",
+          "user": "What about for dogs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT AVG(pet_age) AS average_age FROM Pets WHERE PetType = 'dog' AND NULLIF(TRIM(pet_age), '') IS NOT NULL",
+      "references": [
+        "SELECT avg ( pet_age )  FROM pets WHERE PetType  =  'dog'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "average_age"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1.5
+          ]
+        ],
+        "table_sha256": "154067dcdb49937e96d33d8aba766aa056a43e78233bda143df62d691ff0a564",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( pet_age )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1.5
+            ]
+          ],
+          "table_sha256": "154067dcdb49937e96d33d8aba766aa056a43e78233bda143df62d691ff0a564"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

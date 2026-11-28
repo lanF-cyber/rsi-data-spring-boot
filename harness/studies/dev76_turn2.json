@@ -1,0 +1,188 @@
+{
+  "id": "dev76_turn2",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs d ON e.degree_program_id = d.degree_program_id WHERE TRIM(d.degree_summary_name) = 'Bachelor' AND e.student_id IS NOT NULL ORDER BY e.student_id",
+      "references": [
+        "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id = e.degree_program_id WHERE p.degree_summary_name = 'Bachelor'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_id"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "table_sha256": "8c42464c581e9469d2aebe954f7ade46205cd71e6c8ec5522051e970f2a084fb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_id"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              9
+            ],
+            [
+              7
+            ],
+            [
+              4
+            ]
+          ],
+          "table_sha256": "8829d5a08bf77d7b62abdccb67273630341eb212d0de9b086d1efa204c085e55"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs d ON d.degree_program_id = e.degree_program_id WHERE d.degree_summary_name = 'Bachelor' AND e.student_id IS NOT NULL ORDER BY e.student_id",
+      "references": [
+        "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id = e.degree_program_id WHERE p.degree_summary_name = 'Bachelor'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_id"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "table_sha256": "8c42464c581e9469d2aebe954f7ade46205cd71e6c8ec5522051e970f2a084fb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_id"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              9
+            ],
+            [
+              7
+            ],
+            [
+              4
+            ]
+          ],
+          "table_sha256": "8829d5a08bf77d7b62abdccb67273630341eb212d0de9b086d1efa204c085e55"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs d ON e.degree_program_id = d.degree_program_id WHERE d.degree_summary_name = 'Bachelor' AND e.student_id IS NOT NULL ORDER BY e.student_id",
+      "references": [
+        "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id = e.degree_program_id WHERE p.degree_summary_name = 'Bachelor'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "student_id"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "table_sha256": "8c42464c581e9469d2aebe954f7ade46205cd71e6c8ec5522051e970f2a084fb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "student_id"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              9
+            ],
+            [
+              7
+            ],
+            [
+              4
+            ]
+          ],
+          "table_sha256": "8829d5a08bf77d7b62abdccb67273630341eb212d0de9b086d1efa204c085e55"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

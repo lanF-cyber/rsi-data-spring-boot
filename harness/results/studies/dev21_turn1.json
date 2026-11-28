@@ -1,0 +1,113 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV21_TURN1",
+  "ticket": "ac370403f8de4abeb46a2d781788e571",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "ca2ff9065b8d73419a2393b6cddd081cb7fce0a9a4c2c22eca21a96cefd61a8b",
+  "case": "dev21_turn1",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(Country) AS Country FROM airlines WHERE LOWER(TRIM(Airline)) IN ('delta','delta airline','delta airlines','delta air lines') OR LOWER(TRIM(Abbreviation)) = 'delta'",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Country"
+      ],
+      "first_rows": [
+        [
+          "USA"
+        ]
+      ],
+      "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT Country FROM airlines WHERE LOWER(TRIM(Airline)) LIKE 'delta%'",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Country"
+      ],
+      "first_rows": [
+        [
+          "USA"
+        ]
+      ],
+      "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT Country FROM airlines WHERE TRIM(Airline) LIKE 'Delta%'",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Country"
+      ],
+      "first_rows": [
+        [
+          "USA"
+        ]
+      ],
+      "table_sha256": "529d4ac1508ce5c648244818713d6a3027e1032a7479ce706541aa7efb6601ab",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 3,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

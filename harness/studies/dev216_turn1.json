@@ -1,0 +1,64 @@
+{
+  "id": "dev216_turn1",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev216_turn1",
+          "user": "Which models are manufactured by the maker with the name \"General Motors\"?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT m.Model FROM model_list m JOIN car_makers c ON m.Maker=c.Id WHERE trim(c.FullName)='General Motors' COLLATE NOCASE ORDER BY m.Model",
+      "references": [
+        "SELECT DISTINCT T2.Model FROM CAR_NAMES AS T1 JOIN MODEL_LIST AS T2 ON T1.Model   =   T2.Model JOIN CAR_MAKERS AS T3 ON T2.Maker   =   T3.Id JOIN CARS_DATA AS T4 ON T1.MakeId   =   T4.Id WHERE T3.FullName   =   'General Motors'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Model"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "buick"
+          ],
+          [
+            "cadillac"
+          ],
+          [
+            "chevrolet"
+          ]
+        ],
+        "table_sha256": "d6f5f766198d90f2a50ba9dd1e5306b298469617591b2863f4d1ab5455e17462",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Model"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "chevrolet"
+            ],
+            [
+              "buick"
+            ],
+            [
+              "pontiac"
+            ]
+          ],
+          "table_sha256": "b8e7229d95d0de99d2781400f21d81834080638212a63a40cf18e1f52fc130a8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

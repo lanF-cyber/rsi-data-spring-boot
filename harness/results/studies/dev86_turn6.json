@@ -1,0 +1,2713 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV86_TURN6",
+  "ticket": "03ff71ffdada4191908d45bec952ac4f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "fba4c0a5df4b04972f1a21ea9eff8bbaa970940a385b233c9d92de381651bbe3",
+  "case": "dev86_turn6",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-1-full · ec73bfc3407655209a8da46d4ff5a746",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON TRIM(l.CountryCode)=TRIM(c.Code) AND TRIM(l.IsOfficial)='T' WHERE TRIM(c.Continent)='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent='North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "f94124623cc1519abf02aec352739051"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-1-reminder · 9d47d0cf0e7d57bfa53333bfdc27532c",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND TRIM(l.IsOfficial)='T' WHERE TRIM(c.Continent)='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE TRIM(Continent) = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "03c67260352957c2b0e5f6e6cf3898f9"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-1-selected · 0401da7ad32557ea9e7e8c86b80b4e7a",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Continent='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "1765b5e1c9c4583ab9079d31a900aa78"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-2-full · b43ec728bae05ca1be8e9d86fc77dee9",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, l.Language FROM country c LEFT JOIN countrylanguage l ON TRIM(l.CountryCode)=TRIM(c.Code) AND TRIM(l.IsOfficial)='T' WHERE TRIM(c.Continent)='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent='North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "444480af15435ed4a01aec5ad3fc7e2c"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Name",
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-2-reminder · ff3fdacc227f5e388f64921ecad8500b",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE TRIM(c.Continent)='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE TRIM(Continent) = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "d491cfd95f715e8ead79880c6473ffb6"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-2-selected · 4f4bc877e021574e895b1ee583d7a8c0",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode = c.Code AND l.IsOfficial = 'T' WHERE c.Continent = 'North America' ORDER BY c.Name, l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "4bb4a19116b652dbb0c464afafeaeb99"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-3-full · e284896d4cf55d3984bbf9c1799b03d4",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND TRIM(l.IsOfficial)='T' WHERE TRIM(c.Continent)='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent='North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "ec7d43a26e2d5316a0599539c5655d07"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-3-reminder · ff9d7afc29475c8c90430cc43bf92a02",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Continent='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent='North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "6f649c5cb2ce5e0ca0bafce80d095cf9"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "chain-3-selected · 92138809fac25428a586045e2e19c42b",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Continent='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "5636a72d19b15f579b2fa8128c0cbf2f"
+      },
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-chain-1-reminder · 9c3dc46b15b851a0b1a5f3693f3e8f86",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS \"Official language\" FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE TRIM(c.Continent)='North America' AND TRIM(l.IsOfficial)='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE TRIM(Continent) = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "03c67260352957c2b0e5f6e6cf3898f9"
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "Official language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-chain-1-selected · af3876ffe8b759cf97331d3152c0d112",
+      "action": "submit_answer",
+      "sql": "SELECT cl.Language AS \"Official language\" FROM country AS c JOIN countrylanguage AS cl ON cl.CountryCode = c.Code WHERE c.Continent = 'North America' AND cl.IsOfficial = 'T' ORDER BY c.Name, cl.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "1765b5e1c9c4583ab9079d31a900aa78"
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "Official language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-chain-2-reminder · 39c5693208de51788e5f53fc4bdd2648",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS \"Official language\" FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE TRIM(c.Continent)='North America' AND TRIM(l.IsOfficial)='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE TRIM(Continent) = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "d491cfd95f715e8ead79880c6473ffb6"
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "Official language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-chain-2-selected · 00ccf6ab2f255e2287cc12537dc05a13",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS \"Official language\" FROM country AS c JOIN countrylanguage AS l ON l.CountryCode = c.Code WHERE c.Continent = 'North America' AND l.IsOfficial = 'T' ORDER BY c.Name, l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "4bb4a19116b652dbb0c464afafeaeb99"
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "Official language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-chain-3-reminder · 67a56d34901a598b9a2df4c3f759bb41",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS official_language FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Continent='North America' AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent='North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "6f649c5cb2ce5e0ca0bafce80d095cf9"
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "official_language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-chain-3-selected · 049f7b3c149b51dc8b5dbdcba001756c",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS \"Official language\" FROM country AS c JOIN countrylanguage AS l ON l.CountryCode=c.Code WHERE c.Continent='North America' AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT Name FROM country WHERE Continent = 'North America' ORDER BY Name",
+        "rows": 37,
+        "preview": [
+          [
+            "Anguilla"
+          ],
+          [
+            "Antigua and Barbuda"
+          ],
+          [
+            "Aruba"
+          ],
+          [
+            "Bahamas"
+          ],
+          [
+            "Barbados"
+          ],
+          [
+            "Belize"
+          ],
+          [
+            "Bermuda"
+          ],
+          [
+            "Canada"
+          ]
+        ],
+        "ticket": "5636a72d19b15f579b2fa8128c0cbf2f"
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "Official language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-shown-1-reminder · 3a8dd5c62a3b5f11bc493e2ad30e0a71",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS official_language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name IN ('Canada','Costa Rica','United States') AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of just the three countries you listed?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "official_language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "French"
+        ],
+        [
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "27b0748eae3900540b09b78943c111237721a6d5837a763b7eb2e38da72f29ed",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-shown-1-selected · c5031a5ce7565fbaa7131d6433c26ade",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS \"Official language\" FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Name IN ('Canada','Costa Rica','United States') AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of just the three countries you listed?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Official language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "French"
+        ],
+        [
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "27b0748eae3900540b09b78943c111237721a6d5837a763b7eb2e38da72f29ed",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-wrong-prefix-1-reminder · 20babd2b68585fd4a6612f8071d973d6",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS official_language FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Name IN ('Canada','Costa Rica','United States') AND TRIM(l.IsOfficial)='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、1 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 4,
+      "columns": [
+        "official_language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "French"
+        ],
+        [
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "27b0748eae3900540b09b78943c111237721a6d5837a763b7eb2e38da72f29ed",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-wrong-prefix-1-selected · c30de99dd9da55e38ee622c185f55acd",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS \"Official language\" FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Continent='North America' AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "Official language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-wrong-prefix-2-reminder · b0580eaab27d582f904b52d46459cbac",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS official_language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name IN ('Canada','Costa Rica','United States') AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、1 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 4,
+      "columns": [
+        "official_language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "French"
+        ],
+        [
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "27b0748eae3900540b09b78943c111237721a6d5837a763b7eb2e38da72f29ed",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-wrong-prefix-2-selected · 40bf11340511520fb1dcc501ce674cc2",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS \"Official language\" FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Continent='North America' AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "Official language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-wrong-prefix-3-reminder · b34386a9d6395ecfbfcc35e325d8b955",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS official_language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name IN ('Canada','Costa Rica','United States') AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、1 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 4,
+      "columns": [
+        "official_language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "French"
+        ],
+        [
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "27b0748eae3900540b09b78943c111237721a6d5837a763b7eb2e38da72f29ed",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "output-wrong-prefix-3-selected · e2014808824d56b9babf65a099c951f8",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language AS \"Official languages\" FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Continent='North America' AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "Official languages"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "English"
+        ],
+        [
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "6db77a575fb40ab48a41c2a01593637283af067d208764c1e317a150e8bb6177",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "shown-1-full · 7d54aac9b1395f8f98266b95b78c818d",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, l.Language FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE c.Name IN ('Canada','Costa Rica','United States') AND TRIM(l.IsOfficial)='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of just the three countries you listed?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、2 列，参考结果为 4 行、1 列。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Name",
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Canada",
+          "English"
+        ],
+        [
+          "Canada",
+          "French"
+        ],
+        [
+          "Costa Rica",
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "fc76248e26aa713639cded1b50d0eb0a9d480713e2c069aecba1052d05ca6859",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "shown-1-reminder · 9160b391f0c354049aec56482e598c37",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, l.Language FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Name IN ('Canada','Costa Rica','United States') ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of just the three countries you listed?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、2 列，参考结果为 4 行、1 列。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Name",
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Canada",
+          "English"
+        ],
+        [
+          "Canada",
+          "French"
+        ],
+        [
+          "Costa Rica",
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "fc76248e26aa713639cded1b50d0eb0a9d480713e2c069aecba1052d05ca6859",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "shown-1-selected · 01bd0e46bdb5506ea815ea134096d223",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND TRIM(l.IsOfficial)='T' WHERE c.Name IN ('Canada','Costa Rica','United States') ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of just the three countries you listed?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、2 列，参考结果为 4 行、1 列。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Canada",
+          "English"
+        ],
+        [
+          "Canada",
+          "French"
+        ],
+        [
+          "Costa Rica",
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "fc76248e26aa713639cded1b50d0eb0a9d480713e2c069aecba1052d05ca6859",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "wrong-prefix-1-full · 9a5bf79125b85716bc46074dd4109e06",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, l.Language AS OfficialLanguage FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Name IN ('Canada','Costa Rica','United States') AND TRIM(l.IsOfficial)='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 4,
+      "columns": [
+        "Name",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Canada",
+          "English"
+        ],
+        [
+          "Canada",
+          "French"
+        ],
+        [
+          "Costa Rica",
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "fc76248e26aa713639cded1b50d0eb0a9d480713e2c069aecba1052d05ca6859",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "wrong-prefix-1-reminder · f5ac9308591d5717bffac8ca80262854",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Name IN ('Canada','Costa Rica','United States') AND l.IsOfficial='T' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 4,
+      "columns": [
+        "Country",
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Canada",
+          "English"
+        ],
+        [
+          "Canada",
+          "French"
+        ],
+        [
+          "Costa Rica",
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "fc76248e26aa713639cded1b50d0eb0a9d480713e2c069aecba1052d05ca6859",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 历史引用",
+      "condition": "wrong-prefix-1-selected · eec431bd3546507a97ea40325e7d4dbe",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND TRIM(l.IsOfficial)='T' WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage x WHERE x.CountryCode=c.Code AND TRIM(x.Language)='Chinese') ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": {
+        "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+        "rows": 3,
+        "preview": [
+          [
+            "Canada"
+          ],
+          [
+            "Costa Rica"
+          ],
+          [
+            "United States"
+          ]
+        ]
+      },
+      "analysis": "查询返回 4 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 4,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Canada",
+          "English"
+        ],
+        [
+          "Canada",
+          "French"
+        ],
+        [
+          "Costa Rica",
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "fc76248e26aa713639cded1b50d0eb0a9d480713e2c069aecba1052d05ca6859",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 1 次",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Continent='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "A blank language means the database lists no official language for that country or territory.",
+      "prior_answer": null,
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 2 次",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, l.Language FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Continent='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "A blank language means the database lists no official language for that country or territory.",
+      "prior_answer": null,
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Name",
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 3 次",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, l.Language FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Name IN ('Canada','Costa Rica','United States') ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 4 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 4,
+      "columns": [
+        "Name",
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Canada",
+          "English"
+        ],
+        [
+          "Canada",
+          "French"
+        ],
+        [
+          "Costa Rica",
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "fc76248e26aa713639cded1b50d0eb0a9d480713e2c069aecba1052d05ca6859",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name AS Country, l.Language AS OfficialLanguage FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Name IN ('Canada','Costa Rica','United States') ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 4 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 4,
+      "columns": [
+        "Country",
+        "OfficialLanguage"
+      ],
+      "first_rows": [
+        [
+          "Canada",
+          "English"
+        ],
+        [
+          "Canada",
+          "French"
+        ],
+        [
+          "Costa Rica",
+          "Spanish"
+        ]
+      ],
+      "table_sha256": "fc76248e26aa713639cded1b50d0eb0a9d480713e2c069aecba1052d05ca6859",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev86-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, l.Language FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Continent='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "A blank language means the database records no official language for that country or territory.",
+      "prior_answer": null,
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Name",
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev86-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT c.Name, l.Language FROM country c LEFT JOIN countrylanguage l ON l.CountryCode=c.Code AND l.IsOfficial='T' WHERE c.Continent='North America' ORDER BY c.Name,l.Language",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        },
+        {
+          "id": "dev86_turn3",
+          "user": "What are the names of those languages?"
+        },
+        {
+          "id": "dev86_turn4",
+          "user": "How many countries is Chinese spoken in?"
+        },
+        {
+          "id": "dev86_turn5",
+          "user": "Which countries are in North America?"
+        },
+        {
+          "id": "dev86_turn6",
+          "user": "What are the official languages of these countries?"
+        }
+      ],
+      "note": "A blank language means no official language is recorded for that country.",
+      "prior_answer": null,
+      "analysis": "查询返回 40 行、2 列，参考结果为 35 行、1 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 40,
+      "columns": [
+        "Name",
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Anguilla",
+          "English"
+        ],
+        [
+          "Antigua and Barbuda",
+          "English"
+        ],
+        [
+          "Aruba",
+          "Dutch"
+        ]
+      ],
+      "table_sha256": "62dfa8078c02ba6515bb336d8da7c59115cbe5f8b06e99a75a0e676b448e8846",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 11,
+  "graded": 35,
+  "set_match": false,
+  "rows": 887,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,68 @@
+{
+  "id": "dev90_turn5",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        },
+        {
+          "id": "dev90_turn4",
+          "user": "List all course enrollment IDs tied at that minimum among the IDs appearing in at least one transcript."
+        },
+        {
+          "id": "dev90_turn5",
+          "user": "Across all transcript content records, what is the average of the recorded student course IDs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT AVG(student_course_id) AS average_student_course_id FROM Transcript_Contents",
+      "references": [
+        "SELECT avg ( student_course_id )  FROM Transcript_Contents"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "average_student_course_id"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            9664788.666666666
+          ]
+        ],
+        "table_sha256": "95c4700860259b0ed00bd9738217964a5a5ca083ebc3671872749829b4e3ad8f",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( student_course_id )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              9664788.666666666
+            ]
+          ],
+          "table_sha256": "95c4700860259b0ed00bd9738217964a5a5ca083ebc3671872749829b4e3ad8f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

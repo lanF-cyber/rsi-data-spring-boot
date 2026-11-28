@@ -1,0 +1,131 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV17_TURN1",
+  "ticket": "6547904a07fc4de99342e65e33385e38",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "326a099a17e0654ec119a735720f541bc1f6be28f7644e15534d27f566f33014",
+  "case": "dev17_turn1",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        }
+      ],
+      "note": "Models with at least one vehicle weighing less than 3,500.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        29
+      ],
+      "rows": 29,
+      "columns": [
+        "Model"
+      ],
+      "first_rows": [
+        [
+          "amc"
+        ],
+        [
+          "audi"
+        ],
+        [
+          "bmw"
+        ]
+      ],
+      "table_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        29
+      ],
+      "rows": 29,
+      "columns": [
+        "Model"
+      ],
+      "first_rows": [
+        [
+          "amc"
+        ],
+        [
+          "audi"
+        ],
+        [
+          "bmw"
+        ]
+      ],
+      "table_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        29
+      ],
+      "rows": 29,
+      "columns": [
+        "Model"
+      ],
+      "first_rows": [
+        [
+          "amc"
+        ],
+        [
+          "audi"
+        ],
+        [
+          "bmw"
+        ]
+      ],
+      "table_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 3,
+  "set_match": true,
+  "rows": 87,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

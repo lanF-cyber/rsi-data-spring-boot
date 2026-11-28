@@ -1,0 +1,127 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV286_TURN4",
+  "ticket": "085cfb748eff45c4aba3455bbe198d06",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "3005793ba0cf9029ae719264f0b2474dd37b66982ced892d6dc8d96458083bc7",
+  "case": "dev286_turn4",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName, co.CountryName FROM car_makers m JOIN countries co ON m.Country = co.CountryId JOIN continents c ON co.Continent = c.ContId WHERE c.Continent = 'america' ORDER BY m.FullName",
+      "questions": [
+        {
+          "id": "dev286_turn1",
+          "user": "Can you list how many car makers are on each continent please?"
+        },
+        {
+          "id": "dev286_turn2",
+          "user": "Can you list the full name and country of every car maker from asia?"
+        },
+        {
+          "id": "dev286_turn3",
+          "user": "What about from Europe?"
+        },
+        {
+          "id": "dev286_turn4",
+          "user": "How about America?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "FullName",
+        "CountryName"
+      ],
+      "first_rows": [
+        [
+          "American Motor Company",
+          "usa"
+        ],
+        [
+          "Chrysler",
+          "usa"
+        ],
+        [
+          "Ford Motor Company",
+          "usa"
+        ]
+      ],
+      "table_sha256": "32801cae68a401cfdcdb7bfb67ebdaba57ed52b01b9cd9484d13eaaaca653093",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName, co.CountryName FROM car_makers AS m JOIN countries AS co ON CAST(m.Country AS INTEGER) = co.CountryId JOIN continents AS c ON co.Continent = c.ContId WHERE c.Continent = 'america' ORDER BY m.FullName, m.Id",
+      "questions": [
+        {
+          "id": "dev286_turn1",
+          "user": "Can you list how many car makers are on each continent please?"
+        },
+        {
+          "id": "dev286_turn2",
+          "user": "Can you list the full name and country of every car maker from asia?"
+        },
+        {
+          "id": "dev286_turn3",
+          "user": "What about from Europe?"
+        },
+        {
+          "id": "dev286_turn4",
+          "user": "How about America?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "FullName",
+        "CountryName"
+      ],
+      "first_rows": [
+        [
+          "American Motor Company",
+          "usa"
+        ],
+        [
+          "Chrysler",
+          "usa"
+        ],
+        [
+          "Ford Motor Company",
+          "usa"
+        ]
+      ],
+      "table_sha256": "32801cae68a401cfdcdb7bfb67ebdaba57ed52b01b9cd9484d13eaaaca653093",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

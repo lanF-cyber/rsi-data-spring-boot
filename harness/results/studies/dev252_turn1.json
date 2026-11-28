@@ -1,0 +1,503 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV252_TURN1",
+  "ticket": "a1050c6ba69d4f7e9509aba756989fa8",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "9e17bf88c6ffcb213709b69a65463953e43a7b57d08fb858990c4e8b4287edc3",
+  "case": "dev252_turn1",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 33195e59c71b531da9c85fe5ee170ca5",
+      "action": "submit_answer",
+      "sql": "SELECT p.first_name, AVG(r.ranking) AS average_ranking FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id GROUP BY p.player_id, p.first_name",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 20662 行、2 列，参考结果为 2775 行、2 列。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Martina",
+          null
+        ],
+        [
+          "Mirjana",
+          186.76587795765877
+        ],
+        [
+          "Justine",
+          null
+        ]
+      ],
+      "table_sha256": "983346d8ceaf22f841258fcbf510ad3f11ce2d2650331fc9f0e088b19787d38e",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 76b8dfc1e2d85f629bd2afab5c36495d",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id AND TRIM(CAST(r.player_id AS TEXT)) <> '' GROUP BY p.player_id ORDER BY first_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 20662 行、2 列，参考结果为 2775 行、2 列。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ]
+      ],
+      "table_sha256": "1e3b078b72243a89923482c5a6655d71255468eb4eb161b982eb3c5ff54cab63",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev252-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id, p.first_name ORDER BY first_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "A NULL average means the player has no recorded ranking.",
+      "prior_answer": null,
+      "analysis": "查询返回 20662 行、2 列，参考结果为 2775 行、2 列。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ]
+      ],
+      "table_sha256": "1e3b078b72243a89923482c5a6655d71255468eb4eb161b982eb3c5ff54cab63",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev252-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT p.first_name, AVG(NULLIF(TRIM(r.ranking),'')) AS average_ranking FROM players p JOIN rankings r ON r.player_id=p.player_id AND TRIM(r.player_id)<>'' WHERE NULLIF(TRIM(r.ranking),'') IS NOT NULL GROUP BY p.player_id ORDER BY p.first_name,p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "The list includes only players with at least one recorded ranking. Of 20,662 entities in scope, 17,887 had no matching record and 0 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 2775,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Aastha",
+          1199.8235294117646
+        ],
+        [
+          "Abbi",
+          1110.0434782608695
+        ],
+        [
+          "Abbie",
+          808.4545454545455
+        ]
+      ],
+      "table_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev252-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id ORDER BY first_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "Players without ranking records have a NULL average.",
+      "prior_answer": null,
+      "analysis": "查询返回 20662 行、2 列，参考结果为 2775 行、2 列。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ]
+      ],
+      "table_sha256": "1e3b078b72243a89923482c5a6655d71255468eb4eb161b982eb3c5ff54cab63",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev252-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(NULLIF(TRIM(r.ranking),'')) AS average_ranking FROM players p JOIN rankings r ON p.player_id=r.player_id AND TRIM(r.player_id)<>'' WHERE NULLIF(TRIM(r.ranking),'') IS NOT NULL GROUP BY p.player_id ORDER BY first_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "Only players with a recorded ranking are included. Of 20,662 entities in scope, 17,887 had no matching record and 0 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 2775,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Aastha",
+          1199.8235294117646
+        ],
+        [
+          "Abbi",
+          1110.0434782608695
+        ],
+        [
+          "Abbie",
+          808.4545454545455
+        ]
+      ],
+      "table_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev252-2 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id ORDER BY first_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "A NULL average means the player has no recorded ranking.",
+      "prior_answer": null,
+      "analysis": "查询返回 20662 行、2 列，参考结果为 2775 行、2 列。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ]
+      ],
+      "table_sha256": "1e3b078b72243a89923482c5a6655d71255468eb4eb161b982eb3c5ff54cab63",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev252-2 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players p JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' WHERE typeof(r.ranking) IN ('integer','real') GROUP BY p.player_id ORDER BY first_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "Only players with a usable ranking record are included. Of 20,662 entities in scope, 17,887 had no matching record and 0 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 2775,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Aastha",
+          1199.8235294117646
+        ],
+        [
+          "Abbi",
+          1110.0434782608695
+        ],
+        [
+          "Abbie",
+          808.4545454545455
+        ]
+      ],
+      "table_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev252-3 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id ORDER BY first_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "Players with no recorded ranking have a NULL average.",
+      "prior_answer": null,
+      "analysis": "查询返回 20662 行、2 列，参考结果为 2775 行、2 列。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ]
+      ],
+      "table_sha256": "1e3b078b72243a89923482c5a6655d71255468eb4eb161b982eb3c5ff54cab63",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev252-3 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(NULLIF(TRIM(r.ranking),'')) AS average_ranking FROM players p JOIN rankings r ON r.player_id=p.player_id AND TRIM(r.player_id)<>'' GROUP BY p.player_id HAVING COUNT(NULLIF(TRIM(r.ranking),''))>0 ORDER BY first_name,p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "Only players with a recorded ranking are included. Of 20,662 entities in scope, 17,887 had no matching record and 0 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 2775,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Aastha",
+          1199.8235294117646
+        ],
+        [
+          "Abbi",
+          1110.0434782608695
+        ],
+        [
+          "Abbie",
+          808.4545454545455
+        ]
+      ],
+      "table_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id, p.first_name ORDER BY first_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "Players without ranking records have a NULL average.",
+      "prior_answer": null,
+      "analysis": "查询返回 20662 行、2 列，参考结果为 2775 行、2 列。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 20662,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ],
+        [
+          "",
+          null
+        ]
+      ],
+      "table_sha256": "1e3b078b72243a89923482c5a6655d71255468eb4eb161b982eb3c5ff54cab63",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT p.first_name, AVG(r.ranking) AS average_ranking FROM players p JOIN rankings r ON r.player_id=p.player_id AND r.player_id<>'' WHERE NULLIF(TRIM(r.ranking),'') IS NOT NULL GROUP BY p.player_id ORDER BY p.first_name,p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        }
+      ],
+      "note": "Only players with at least one recorded ranking are included. Of 20,662 entities in scope, 17,887 had no matching record and 0 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2775
+      ],
+      "rows": 2775,
+      "columns": [
+        "first_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Aastha",
+          1199.8235294117646
+        ],
+        [
+          "Abbi",
+          1110.0434782608695
+        ],
+        [
+          "Abbie",
+          808.4545454545455
+        ]
+      ],
+      "table_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 5,
+  "graded": 12,
+  "set_match": false,
+  "rows": 158509,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV282_TURN2",
+  "ticket": "763b61e67dd8480ab57645b8466f1a79",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "91afae4c3a13a2e1a0ee1cb1e59ed638277d4ea1d66c115d506603553c7f090f",
+  "case": "dev282_turn2",
+  "database": "pets_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS student_count FROM Student s WHERE EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND LOWER(p.PetType) = 'cat')",
+      "questions": [
+        {
+          "id": "dev282_turn1",
+          "user": "hi, what number of students have a dog as a pet?"
+        },
+        {
+          "id": "dev282_turn2",
+          "user": "and what about the number that have a cat as a pet?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT h.StuID) AS student_count FROM Has_Pet h JOIN Student s ON s.StuID=h.StuID JOIN Pets p ON p.PetID=h.PetID WHERE p.PetType='cat'",
+      "questions": [
+        {
+          "id": "dev282_turn1",
+          "user": "hi, what number of students have a dog as a pet?"
+        },
+        {
+          "id": "dev282_turn2",
+          "user": "and what about the number that have a cat as a pet?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "student_count"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

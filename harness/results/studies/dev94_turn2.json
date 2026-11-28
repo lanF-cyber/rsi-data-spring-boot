@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV94_TURN2",
+  "ticket": "7df34debd6b64307991aee1f1019d7e5",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "5d5b3b5f5001bf53c49b621be55e6e3178a082baf1fe0b22145485e6bf313e88",
+  "case": "dev94_turn2",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, last_name, email_address FROM Owners",
+      "questions": [
+        {
+          "id": "dev94_turn1",
+          "user": "Can you show the names of owners and the states they live in?"
+        },
+        {
+          "id": "dev94_turn2",
+          "user": "Hmm, I want to know the first and last names of owners and also their emails."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        15
+      ],
+      "rows": 15,
+      "columns": [
+        "first_name",
+        "last_name",
+        "email_address"
+      ],
+      "first_rows": [
+        [
+          "Nora",
+          "Haley",
+          "lynn81@example.org"
+        ],
+        [
+          "Melisa",
+          "DuBuque",
+          "ykris@example.com"
+        ],
+        [
+          "Jaclyn",
+          "Stoltenberg",
+          "hudson.favian@example.com"
+        ]
+      ],
+      "table_sha256": "b288467b61f0559aac05df807d90f4799f003de3bfa2decbfa55d743340729b2",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, last_name, email_address FROM Owners",
+      "questions": [
+        {
+          "id": "dev94_turn1",
+          "user": "Can you show the names of owners and the states they live in?"
+        },
+        {
+          "id": "dev94_turn2",
+          "user": "Hmm, I want to know the first and last names of owners and also their emails."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        15
+      ],
+      "rows": 15,
+      "columns": [
+        "first_name",
+        "last_name",
+        "email_address"
+      ],
+      "first_rows": [
+        [
+          "Nora",
+          "Haley",
+          "lynn81@example.org"
+        ],
+        [
+          "Melisa",
+          "DuBuque",
+          "ykris@example.com"
+        ],
+        [
+          "Jaclyn",
+          "Stoltenberg",
+          "hudson.favian@example.com"
+        ]
+      ],
+      "table_sha256": "b288467b61f0559aac05df807d90f4799f003de3bfa2decbfa55d743340729b2",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 30,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

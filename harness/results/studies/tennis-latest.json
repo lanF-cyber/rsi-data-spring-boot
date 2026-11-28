@@ -1,0 +1,138 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_TENNIS_LATEST",
+  "ticket": "3087bb2ff7784ce88de52c0248fb6c06",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a39b7fe68d2f655300ca1c90ee65168c0fff4bb634c501423730f07089246f47",
+  "action": "add_column",
+  "method": "latest",
+  "database": "wta_1",
+  "previous_rows": 487,
+  "columns": [
+    "last_name",
+    "latest_ranking"
+  ],
+  "rows": 487,
+  "first_rows": [
+    [
+      "Chouhan",
+      null
+    ],
+    [
+      "Eskenazi",
+      null
+    ],
+    [
+      "Chen",
+      null
+    ],
+    [
+      "Atucha Gomez",
+      672
+    ],
+    [
+      "Barragan",
+      null
+    ],
+    [
+      "Obregon",
+      null
+    ],
+    [
+      "Tamayo Gomez",
+      null
+    ],
+    [
+      "Vukadinovic",
+      null
+    ]
+  ],
+  "table_sha256": "3db6ffb40991e1e9aaf304692d3acf4c8e578e4b95850457d390d4194cbffc68",
+  "set_match": true,
+  "clarification": "",
+  "evidence": {
+    "turn": 5,
+    "quote": "latest ranking"
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "grain": "One row per left-handed player",
+  "keys_unchanged": true,
+  "rows_without_source": 339,
+  "sql": "SELECT player_id, ranking AS metric_value, rowid AS source_id, ranking_date AS observed_at FROM rankings WHERE player_id != ''",
+  "case": "tennis-latest",
+  "steps": [
+    {
+      "case": "tennis-latest",
+      "action": "add_column",
+      "rows": 487,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "2fff6afa83cd4c9d9031f6c18051a54f",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "action": "add_column",
+    "method": "latest",
+    "columns": [
+      "last_name",
+      "Latest ranking"
+    ],
+    "rows": 487,
+    "first_rows": [
+      [
+        "Chouhan",
+        null
+      ],
+      [
+        "Eskenazi",
+        null
+      ],
+      [
+        "Chen",
+        null
+      ],
+      [
+        "Atucha Gomez",
+        672
+      ],
+      [
+        "Barragan",
+        null
+      ],
+      [
+        "Obregon",
+        null
+      ],
+      [
+        "Tamayo Gomez",
+        null
+      ],
+      [
+        "Vukadinovic",
+        null
+      ]
+    ],
+    "table_sha256": "3db6ffb40991e1e9aaf304692d3acf4c8e578e4b95850457d390d4194cbffc68",
+    "steps": [
+      {
+        "case": "tennis-latest",
+        "action": "add_column",
+        "rows": 487,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

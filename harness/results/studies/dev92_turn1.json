@@ -1,0 +1,113 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV92_TURN1",
+  "ticket": "42af437be67640d385599084d8360aa0",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "effa3e7871495a2306fc7fb6137d51fbbb1dc5ff75ffc43fe13eaad392407656",
+  "case": "dev92_turn1",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · dd58d28f4401596a922bc6d06e147875",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airport_count"
+      ],
+      "first_rows": [
+        [
+          100
+        ]
+      ],
+      "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · c80b178d9a445dda9e95ddf71fccefad",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airport_count"
+      ],
+      "first_rows": [
+        [
+          100
+        ]
+      ],
+      "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airport_count"
+      ],
+      "first_rows": [
+        [
+          100
+        ]
+      ],
+      "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 3,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

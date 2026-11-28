@@ -1,0 +1,160 @@
+{
+  "id": "dev94_turn2",
+  "database": "dog_kennels",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev94_turn1",
+          "user": "Can you show the names of owners and the states they live in?"
+        },
+        {
+          "id": "dev94_turn2",
+          "user": "Hmm, I want to know the first and last names of owners and also their emails."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, last_name, email_address FROM Owners",
+      "references": [
+        "SELECT first_name ,  last_name, email_address FROM Owners"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name",
+          "email_address"
+        ],
+        "rows": 15,
+        "first_rows": [
+          [
+            "Nora",
+            "Haley",
+            "lynn81@example.org"
+          ],
+          [
+            "Melisa",
+            "DuBuque",
+            "ykris@example.com"
+          ],
+          [
+            "Jaclyn",
+            "Stoltenberg",
+            "hudson.favian@example.com"
+          ]
+        ],
+        "table_sha256": "b288467b61f0559aac05df807d90f4799f003de3bfa2decbfa55d743340729b2",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name",
+            "email_address"
+          ],
+          "rows": 15,
+          "first_rows": [
+            [
+              "Nora",
+              "Haley",
+              "lynn81@example.org"
+            ],
+            [
+              "Melisa",
+              "DuBuque",
+              "ykris@example.com"
+            ],
+            [
+              "Jaclyn",
+              "Stoltenberg",
+              "hudson.favian@example.com"
+            ]
+          ],
+          "table_sha256": "b288467b61f0559aac05df807d90f4799f003de3bfa2decbfa55d743340729b2"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev94_turn1",
+          "user": "Can you show the names of owners and the states they live in?"
+        },
+        {
+          "id": "dev94_turn2",
+          "user": "Hmm, I want to know the first and last names of owners and also their emails."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, last_name, email_address FROM Owners",
+      "references": [
+        "SELECT first_name ,  last_name, email_address FROM Owners"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "last_name",
+          "email_address"
+        ],
+        "rows": 15,
+        "first_rows": [
+          [
+            "Nora",
+            "Haley",
+            "lynn81@example.org"
+          ],
+          [
+            "Melisa",
+            "DuBuque",
+            "ykris@example.com"
+          ],
+          [
+            "Jaclyn",
+            "Stoltenberg",
+            "hudson.favian@example.com"
+          ]
+        ],
+        "table_sha256": "b288467b61f0559aac05df807d90f4799f003de3bfa2decbfa55d743340729b2",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "last_name",
+            "email_address"
+          ],
+          "rows": 15,
+          "first_rows": [
+            [
+              "Nora",
+              "Haley",
+              "lynn81@example.org"
+            ],
+            [
+              "Melisa",
+              "DuBuque",
+              "ykris@example.com"
+            ],
+            [
+              "Jaclyn",
+              "Stoltenberg",
+              "hudson.favian@example.com"
+            ]
+          ],
+          "table_sha256": "b288467b61f0559aac05df807d90f4799f003de3bfa2decbfa55d743340729b2"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

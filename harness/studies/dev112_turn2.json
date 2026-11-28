@@ -1,0 +1,56 @@
+{
+  "id": "dev112_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev112_turn1",
+          "user": "List African countries whose population is smaller than the population of at least one Asian country."
+        },
+        {
+          "id": "dev112_turn2",
+          "user": "FROM WHICH CONTINENT IS ARUBA"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Continent FROM country WHERE Name = 'Aruba'",
+      "references": [
+        "SELECT continent FROM country WHERE name  =  \"Aruba\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Continent"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "North America"
+          ]
+        ],
+        "table_sha256": "6b1bf658dce35e6e9f94a32775a0b35f3bba64977669f172d7c37dfe84096639",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Continent"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "North America"
+            ]
+          ],
+          "table_sha256": "6b1bf658dce35e6e9f94a32775a0b35f3bba64977669f172d7c37dfe84096639"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "dev269_turn6",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        },
+        {
+          "id": "dev269_turn5",
+          "user": "how many total car manufacturers does europe have?"
+        },
+        {
+          "id": "dev269_turn6",
+          "user": "what about america?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(m.Id) AS ManufacturerCount FROM car_makers m JOIN countries c ON m.Country=c.CountryId JOIN continents t ON c.Continent=t.ContId WHERE t.Continent='America' COLLATE NOCASE",
+      "references": [
+        "SELECT count ( * )  FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'america'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "ManufacturerCount"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            4
+          ]
+        ],
+        "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              4
+            ]
+          ],
+          "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        },
+        {
+          "id": "dev269_turn5",
+          "user": "how many total car manufacturers does europe have?"
+        },
+        {
+          "id": "dev269_turn6",
+          "user": "what about america?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(m.Id) AS ManufacturerCount FROM car_makers m JOIN countries c ON CAST(m.Country AS INTEGER) = c.CountryId JOIN continents t ON c.Continent = t.ContId WHERE t.Continent = 'america'",
+      "references": [
+        "SELECT count ( * )  FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'america'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "ManufacturerCount"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            4
+          ]
+        ],
+        "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              4
+            ]
+          ],
+          "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -1,0 +1,152 @@
+{
+  "id": "dev72_turn2",
+  "database": "pets_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev72_turn1",
+          "user": "Hello!  Can you show me a list of all of the student IDs for students who have pets?"
+        },
+        {
+          "id": "dev72_turn2",
+          "user": "Great!  Can you show me the name (first and last), major and age of those two students?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Fname, LName, Major, Age FROM Student WHERE StuID IN (1001, 1002) ORDER BY StuID",
+      "references": [
+        "SELECT distinct T1.Fname, T1.Lname, T1.major, T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Fname",
+          "LName",
+          "Major",
+          "Age"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Linda",
+            "Smith",
+            600,
+            18
+          ],
+          [
+            "Tracy",
+            "Kim",
+            600,
+            19
+          ]
+        ],
+        "table_sha256": "abf1e0ef6fecaf8194af6ad72d6b980df58d5fe9a59957388b5da7f93102fdbe",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Fname",
+            "LName",
+            "Major",
+            "Age"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Linda",
+              "Smith",
+              600,
+              18
+            ],
+            [
+              "Tracy",
+              "Kim",
+              600,
+              19
+            ]
+          ],
+          "table_sha256": "abf1e0ef6fecaf8194af6ad72d6b980df58d5fe9a59957388b5da7f93102fdbe"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev72_turn1",
+          "user": "Hello!  Can you show me a list of all of the student IDs for students who have pets?"
+        },
+        {
+          "id": "dev72_turn2",
+          "user": "Great!  Can you show me the name (first and last), major and age of those two students?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Fname, LName, Major, Age FROM Student WHERE StuID IN (1001, 1002) ORDER BY StuID",
+      "references": [
+        "SELECT distinct T1.Fname, T1.Lname, T1.major, T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Fname",
+          "LName",
+          "Major",
+          "Age"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Linda",
+            "Smith",
+            600,
+            18
+          ],
+          [
+            "Tracy",
+            "Kim",
+            600,
+            19
+          ]
+        ],
+        "table_sha256": "abf1e0ef6fecaf8194af6ad72d6b980df58d5fe9a59957388b5da7f93102fdbe",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Fname",
+            "LName",
+            "Major",
+            "Age"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Linda",
+              "Smith",
+              600,
+              18
+            ],
+            [
+              "Tracy",
+              "Kim",
+              600,
+              19
+            ]
+          ],
+          "table_sha256": "abf1e0ef6fecaf8194af6ad72d6b980df58d5fe9a59957388b5da7f93102fdbe"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

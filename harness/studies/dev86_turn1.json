@@ -1,0 +1,344 @@
+{
+  "id": "dev86_turn1",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 1 次",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT CountryCode, COUNT(DISTINCT Language) AS n FROM countrylanguage GROUP BY CountryCode) SELECT c.Name FROM country c JOIN counts x ON c.Code=x.CountryCode WHERE x.n=(SELECT MAX(n) FROM counts) ORDER BY c.Name",
+      "references": [
+        "WITH language_counts AS (\n    SELECT CountryCode, COUNT(DISTINCT Language) AS language_count\n    FROM CountryLanguage GROUP BY CountryCode\n)\nSELECT c.Name FROM Country AS c JOIN language_counts AS n ON n.CountryCode = c.Code\nWHERE n.language_count = (SELECT MAX(language_count) FROM language_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Canada"
+          ],
+          [
+            "China"
+          ],
+          [
+            "India"
+          ]
+        ],
+        "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Canada"
+            ],
+            [
+              "China"
+            ],
+            [
+              "India"
+            ]
+          ],
+          "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 2 次",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT CountryCode, COUNT(DISTINCT Language) AS n FROM countrylanguage GROUP BY CountryCode) SELECT c.Name FROM country c JOIN counts l ON c.Code=l.CountryCode WHERE l.n=(SELECT MAX(n) FROM counts) ORDER BY c.Name",
+      "references": [
+        "WITH language_counts AS (\n    SELECT CountryCode, COUNT(DISTINCT Language) AS language_count\n    FROM CountryLanguage GROUP BY CountryCode\n)\nSELECT c.Name FROM Country AS c JOIN language_counts AS n ON n.CountryCode = c.Code\nWHERE n.language_count = (SELECT MAX(language_count) FROM language_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Canada"
+          ],
+          [
+            "China"
+          ],
+          [
+            "India"
+          ]
+        ],
+        "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Canada"
+            ],
+            [
+              "China"
+            ],
+            [
+              "India"
+            ]
+          ],
+          "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 3 次",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT CountryCode, COUNT(DISTINCT Language) AS n FROM countrylanguage GROUP BY CountryCode) SELECT c.Name FROM country c JOIN counts l ON c.Code=l.CountryCode WHERE l.n=(SELECT MAX(n) FROM counts) ORDER BY c.Name",
+      "references": [
+        "WITH language_counts AS (\n    SELECT CountryCode, COUNT(DISTINCT Language) AS language_count\n    FROM CountryLanguage GROUP BY CountryCode\n)\nSELECT c.Name FROM Country AS c JOIN language_counts AS n ON n.CountryCode = c.Code\nWHERE n.language_count = (SELECT MAX(language_count) FROM language_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Canada"
+          ],
+          [
+            "China"
+          ],
+          [
+            "India"
+          ]
+        ],
+        "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Canada"
+            ],
+            [
+              "China"
+            ],
+            [
+              "India"
+            ]
+          ],
+          "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT CountryCode, COUNT(DISTINCT Language) AS n FROM countrylanguage GROUP BY CountryCode) SELECT c.Name FROM country c JOIN counts x ON c.Code=x.CountryCode WHERE x.n=(SELECT MAX(n) FROM counts) ORDER BY c.Name",
+      "references": [
+        "WITH language_counts AS (\n    SELECT CountryCode, COUNT(DISTINCT Language) AS language_count\n    FROM CountryLanguage GROUP BY CountryCode\n)\nSELECT c.Name FROM Country AS c JOIN language_counts AS n ON n.CountryCode = c.Code\nWHERE n.language_count = (SELECT MAX(language_count) FROM language_counts)"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Canada"
+          ],
+          [
+            "China"
+          ],
+          [
+            "India"
+          ]
+        ],
+        "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Canada"
+            ],
+            [
+              "China"
+            ],
+            [
+              "India"
+            ]
+          ],
+          "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev86-1 · v3",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT CountryCode, COUNT(DISTINCT Language) AS n FROM countrylanguage GROUP BY CountryCode) SELECT c.Name FROM country c JOIN counts l ON c.Code = l.CountryCode WHERE l.n = (SELECT MAX(n) FROM counts) ORDER BY c.Name",
+      "references": [
+        "WITH language_counts AS (\n    SELECT CountryCode, COUNT(DISTINCT Language) AS language_count\n    FROM CountryLanguage GROUP BY CountryCode\n)\nSELECT c.Name FROM Country AS c JOIN language_counts AS n ON n.CountryCode = c.Code\nWHERE n.language_count = (SELECT MAX(language_count) FROM language_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Canada"
+          ],
+          [
+            "China"
+          ],
+          [
+            "India"
+          ]
+        ],
+        "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Canada"
+            ],
+            [
+              "China"
+            ],
+            [
+              "India"
+            ]
+          ],
+          "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev86-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT CountryCode, COUNT(DISTINCT Language) AS n FROM countrylanguage GROUP BY CountryCode) SELECT c.Name FROM country c JOIN counts x ON x.CountryCode=c.Code WHERE x.n=(SELECT MAX(n) FROM counts) ORDER BY c.Name",
+      "references": [
+        "WITH language_counts AS (\n    SELECT CountryCode, COUNT(DISTINCT Language) AS language_count\n    FROM CountryLanguage GROUP BY CountryCode\n)\nSELECT c.Name FROM Country AS c JOIN language_counts AS n ON n.CountryCode = c.Code\nWHERE n.language_count = (SELECT MAX(language_count) FROM language_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Canada"
+          ],
+          [
+            "China"
+          ],
+          [
+            "India"
+          ]
+        ],
+        "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Canada"
+            ],
+            [
+              "China"
+            ],
+            [
+              "India"
+            ]
+          ],
+          "table_sha256": "2efef9e81c6760bf6eae9745b6e2a770b5b55dc399d033c915709d8b12f17a20"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,168 @@
+{
+  "id": "dev269_turn7",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        },
+        {
+          "id": "dev269_turn5",
+          "user": "how many total car manufacturers does europe have?"
+        },
+        {
+          "id": "dev269_turn6",
+          "user": "what about america?"
+        },
+        {
+          "id": "dev269_turn7",
+          "user": "what are those?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName FROM car_makers m JOIN countries c ON m.Country=c.CountryId JOIN continents t ON c.Continent=t.ContId WHERE t.Continent='America' COLLATE NOCASE ORDER BY m.FullName",
+      "references": [
+        "SELECT T3.Fullname FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'america'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "FullName"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            "American Motor Company"
+          ],
+          [
+            "Chrysler"
+          ],
+          [
+            "Ford Motor Company"
+          ]
+        ],
+        "table_sha256": "876eea931aa31804d15df852731c4c7d68119afb2b7bdd28800eda7178ff5267",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FullName"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              "American Motor Company"
+            ],
+            [
+              "General Motors"
+            ],
+            [
+              "Ford Motor Company"
+            ]
+          ],
+          "table_sha256": "beefd7198db691b0edd019388baffe99e8d8b94a58f87990930d12fdff4ad097"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        },
+        {
+          "id": "dev269_turn5",
+          "user": "how many total car manufacturers does europe have?"
+        },
+        {
+          "id": "dev269_turn6",
+          "user": "what about america?"
+        },
+        {
+          "id": "dev269_turn7",
+          "user": "what are those?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT m.FullName FROM car_makers m JOIN countries c ON CAST(m.Country AS INTEGER) = c.CountryId JOIN continents t ON c.Continent = t.ContId WHERE t.Continent = 'america' ORDER BY m.FullName",
+      "references": [
+        "SELECT T3.Fullname FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'america'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "FullName"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            "American Motor Company"
+          ],
+          [
+            "Chrysler"
+          ],
+          [
+            "Ford Motor Company"
+          ]
+        ],
+        "table_sha256": "876eea931aa31804d15df852731c4c7d68119afb2b7bdd28800eda7178ff5267",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FullName"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              "American Motor Company"
+            ],
+            [
+              "General Motors"
+            ],
+            [
+              "Ford Motor Company"
+            ]
+          ],
+          "table_sha256": "beefd7198db691b0edd019388baffe99e8d8b94a58f87990930d12fdff4ad097"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

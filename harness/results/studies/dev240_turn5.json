@@ -1,0 +1,135 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV240_TURN5",
+  "ticket": "9c055abbc72c440c9d831f67b75922c8",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "fb4899b8e7a27d1c3a77dfd0261442b6234b0071d25f008c5630ec93a48ce4d7",
+  "case": "dev240_turn5",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · v3",
+      "action": "submit_answer",
+      "sql": "WITH c AS (SELECT p.degree_program_id, p.degree_summary_name, COUNT(*) AS n FROM Degree_Programs p JOIN Student_Enrolment e ON e.degree_program_id=p.degree_program_id GROUP BY p.degree_program_id,p.degree_summary_name) SELECT degree_program_id, degree_summary_name FROM c WHERE n=(SELECT MIN(n) FROM c) ORDER BY degree_program_id",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        },
+        {
+          "id": "dev240_turn4",
+          "user": "In program ID 9, how many distinct students are enrolled in it as a Master's program?"
+        },
+        {
+          "id": "dev240_turn5",
+          "user": "Among programs with at least one enrollment, which have the fewest enrollment records? Return the program ID and degree summary, including ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "degree_program_id",
+        "degree_summary_name"
+      ],
+      "first_rows": [
+        [
+          3,
+          "Master"
+        ],
+        [
+          5,
+          "Master"
+        ],
+        [
+          8,
+          "Master"
+        ]
+      ],
+      "table_sha256": "a32d3a161abb99dae21b179899610af2e4465c51e0fdf7754f65fb430546c357",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev240-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH totals AS (SELECT p.degree_program_id, p.degree_summary_name, COUNT(*) AS n FROM Degree_Programs p JOIN Student_Enrolment e ON e.degree_program_id=p.degree_program_id GROUP BY p.degree_program_id,p.degree_summary_name) SELECT degree_program_id,degree_summary_name FROM totals WHERE n=(SELECT MIN(n) FROM totals) ORDER BY degree_program_id",
+      "questions": [
+        {
+          "id": "dev240_turn1",
+          "user": "Find the program which most number of students are enrolled in. List both the id and the summary."
+        },
+        {
+          "id": "dev240_turn2",
+          "user": "Which program has the most enrollment records? Return only the program ID."
+        },
+        {
+          "id": "dev240_turn3",
+          "user": "How many students are in program 9"
+        },
+        {
+          "id": "dev240_turn4",
+          "user": "In program ID 9, how many distinct students are enrolled in it as a Master's program?"
+        },
+        {
+          "id": "dev240_turn5",
+          "user": "Among programs with at least one enrollment, which have the fewest enrollment records? Return the program ID and degree summary, including ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "degree_program_id",
+        "degree_summary_name"
+      ],
+      "first_rows": [
+        [
+          3,
+          "Master"
+        ],
+        [
+          5,
+          "Master"
+        ],
+        [
+          8,
+          "Master"
+        ]
+      ],
+      "table_sha256": "a32d3a161abb99dae21b179899610af2e4465c51e0fdf7754f65fb430546c357",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

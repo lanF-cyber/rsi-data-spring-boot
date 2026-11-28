@@ -1,0 +1,144 @@
+{
+  "id": "dev269_turn2",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent=t.ContId LEFT JOIN car_makers m ON m.Country=c.CountryId WHERE t.Continent='Europe' COLLATE NOCASE GROUP BY c.CountryId,c.CountryName ORDER BY c.CountryName",
+      "references": [
+        "SELECT c.CountryName, COUNT(m.Id) FROM Countries c JOIN Continents co ON co.ContId = c.Continent LEFT JOIN Car_Makers m ON m.Country = c.CountryId WHERE co.Continent = 'europe' GROUP BY c.CountryId"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryName",
+          "ManufacturerCount"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            "france",
+            3
+          ],
+          [
+            "germany",
+            4
+          ],
+          [
+            "italy",
+            1
+          ]
+        ],
+        "table_sha256": "e568d2b449b9bd1461d79e96f02d0f22c566fa49e5bc975ff8bdeedf7d636114",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryName",
+            "COUNT(m.Id)"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "germany",
+              4
+            ],
+            [
+              "france",
+              3
+            ],
+            [
+              "italy",
+              1
+            ]
+          ],
+          "table_sha256": "c32e816a03637b4433417844e946e33495f2c93b8c7f1d26d32f997aba1be139"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent = t.ContId LEFT JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE t.Continent = 'europe' GROUP BY c.CountryId, c.CountryName ORDER BY c.CountryName",
+      "references": [
+        "SELECT c.CountryName, COUNT(m.Id) FROM Countries c JOIN Continents co ON co.ContId = c.Continent LEFT JOIN Car_Makers m ON m.Country = c.CountryId WHERE co.Continent = 'europe' GROUP BY c.CountryId"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryName",
+          "ManufacturerCount"
+        ],
+        "rows": 6,
+        "first_rows": [
+          [
+            "france",
+            3
+          ],
+          [
+            "germany",
+            4
+          ],
+          [
+            "italy",
+            1
+          ]
+        ],
+        "table_sha256": "e568d2b449b9bd1461d79e96f02d0f22c566fa49e5bc975ff8bdeedf7d636114",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryName",
+            "COUNT(m.Id)"
+          ],
+          "rows": 6,
+          "first_rows": [
+            [
+              "germany",
+              4
+            ],
+            [
+              "france",
+              3
+            ],
+            [
+              "italy",
+              1
+            ]
+          ],
+          "table_sha256": "c32e816a03637b4433417844e946e33495f2c93b8c7f1d26d32f997aba1be139"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

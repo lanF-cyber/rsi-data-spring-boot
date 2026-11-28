@@ -299,12 +299,22 @@
     {
       "id": "teachers-new-query",
       "table": "teachers",
-      "live_only": true,
       "question": "New topic. Show only the titles of all courses in the database.",
       "expect": {
         "action": "new_query",
         "reference": "SELECT Course FROM course",
         "unordered": true
+      },
+      "plan": {
+        "action": "new_query",
+        "method": "none",
+        "columns": [],
+        "label": "",
+        "grain": "",
+        "source_turn": 2,
+        "cue": "Show only the titles of all courses in the database.",
+        "facts_sql": "",
+        "question": ""
       }
     }
   ]

@@ -1,0 +1,127 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV181_TURN5",
+  "ticket": "a264f9cb6a5e4d829106bcdc684f9991",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0404c9741e9134c6aba162e3bd4e5730720960fd8c4940fefd396fabe0e94d2a",
+  "case": "dev181_turn5",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT series_name FROM TV_Channel WHERE Language = 'Italian' AND Content = 'music' ORDER BY series_name",
+      "questions": [
+        {
+          "id": "dev181_turn1",
+          "user": "Can you please tell me the language used on the least number of TV Channels?"
+        },
+        {
+          "id": "dev181_turn2",
+          "user": "What language is used on the most number of TV channels?"
+        },
+        {
+          "id": "dev181_turn3",
+          "user": "What is the most common content of those TV channels?"
+        },
+        {
+          "id": "dev181_turn4",
+          "user": "What is the least common content?"
+        },
+        {
+          "id": "dev181_turn5",
+          "user": "Can you please tell me the series name of those TV Channels?"
+        }
+      ],
+      "note": "Italian-language TV channels with music content.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        12
+      ],
+      "rows": 12,
+      "columns": [
+        "series_name"
+      ],
+      "first_rows": [
+        [
+          "Classica"
+        ],
+        [
+          "Hip Hop TV"
+        ],
+        [
+          "MTV Classic"
+        ]
+      ],
+      "table_sha256": "339d15d2834a793978788441ef7cc23f3a5a555dc7a4f3176d77848b15655b49",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT series_name FROM TV_Channel WHERE Language = 'Italian' AND Content = 'music'",
+      "questions": [
+        {
+          "id": "dev181_turn1",
+          "user": "Can you please tell me the language used on the least number of TV Channels?"
+        },
+        {
+          "id": "dev181_turn2",
+          "user": "What language is used on the most number of TV channels?"
+        },
+        {
+          "id": "dev181_turn3",
+          "user": "What is the most common content of those TV channels?"
+        },
+        {
+          "id": "dev181_turn4",
+          "user": "What is the least common content?"
+        },
+        {
+          "id": "dev181_turn5",
+          "user": "Can you please tell me the series name of those TV Channels?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        12
+      ],
+      "rows": 12,
+      "columns": [
+        "series_name"
+      ],
+      "first_rows": [
+        [
+          "Sky Radio"
+        ],
+        [
+          "Sky Music"
+        ],
+        [
+          "Music Box Italia"
+        ]
+      ],
+      "table_sha256": "244475047cbc0972d274492d6aebdf10e6749243958ba822ad6120fafd6db4ae",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 24,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

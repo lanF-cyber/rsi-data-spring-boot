@@ -2,7 +2,7 @@
   "case": 5,
   "question_id": "dev111_turn2",
   "database": "flight_2",
-  "title": "从抵达切换为始发",
+  "title": "统计从 Aberdeen 始发的航班",
   "questions": [
     {
       "id": "dev111_turn1",
@@ -13,7 +13,7 @@
       "user": "How many flights are there departing Aberdeen?"
     }
   ],
-  "reason": "城市沿用 Aberdeen，方向由抵达改为始发。旧查询方向正确，但始发机场码没有对齐。修正存值后，从 0 班变为 21 班。",
+  "reason": "上一问统计抵达 Aberdeen 的航班。本轮沿用城市，将航向改为始发。旧查询已切换到始发字段，但机场代码未匹配。修正代码的比较方式后，按始发地计数。",
   "before": {
     "ticket": "636d73688ecf595e9b0982470a996a62",
     "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airports a ON f.SourceAirport = a.AirportCode WHERE a.City = 'Aberdeen'",
@@ -41,7 +41,7 @@
   "flow": "@training.cosql/FLOW_CASE5",
   "replay": {
     "mode": "replay",
-    "ticket": "d8c392e1c63f40a1b85745d8746c1309",
+    "ticket": "cd43117b7bd44d9786d6f8789551a5c5",
     "receipt_checked": true,
     "model": null,
     "model_calls": 0,
@@ -65,10 +65,10 @@
   },
   "live": {
     "mode": "live",
-    "ticket": "49b5c2eb3f844c30814a35513eebfe6f",
+    "ticket": "b5941aafe5ff47da85fb336126bfb12e",
     "receipt_checked": true,
     "model": "gpt-6.2-sol",
-    "model_calls": 3,
+    "model_calls": 2,
     "sql": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND TRIM(a.City)='Aberdeen')",
     "columns": [
       "departing_flights"
@@ -86,5 +86,6 @@
       "requested": "How many flights"
     },
     "output_span": ""
-  }
+  },
+  "result_summary": "始发航班数由 0 班变为 21 班。"
 }

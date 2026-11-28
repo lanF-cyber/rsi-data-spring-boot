@@ -1,0 +1,128 @@
+{
+  "id": "dev157_turn2",
+  "database": "cre_Doc_Template_Mgt",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev157_turn1",
+          "user": "How many documents have template type code BK?"
+        },
+        {
+          "id": "dev157_turn2",
+          "user": "And their names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT d.Document_Name FROM Documents AS d JOIN Templates AS t ON d.Template_ID = t.Template_ID WHERE t.Template_Type_Code = 'BK';",
+      "references": [
+        "SELECT T2.document_name FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id   =   T2.template_id WHERE T1.template_type_code   =   \"BK\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Document_Name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Robbin CV"
+          ],
+          [
+            "Data base"
+          ],
+          [
+            "How to read a book"
+          ]
+        ],
+        "table_sha256": "deb947ed92d43b1dff305d456727bc0b8b16acf06b8dad20c94782ac1d99a8ff",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Document_Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Robbin CV"
+            ],
+            [
+              "Data base"
+            ],
+            [
+              "How to read a book"
+            ]
+          ],
+          "table_sha256": "deb947ed92d43b1dff305d456727bc0b8b16acf06b8dad20c94782ac1d99a8ff"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev157_turn1",
+          "user": "How many documents have template type code BK?"
+        },
+        {
+          "id": "dev157_turn2",
+          "user": "And their names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT d.Document_Name FROM Documents d JOIN Templates t ON d.Template_ID = t.Template_ID WHERE t.Template_Type_Code = 'BK'",
+      "references": [
+        "SELECT T2.document_name FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id   =   T2.template_id WHERE T1.template_type_code   =   \"BK\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Document_Name"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Robbin CV"
+          ],
+          [
+            "Data base"
+          ],
+          [
+            "How to read a book"
+          ]
+        ],
+        "table_sha256": "deb947ed92d43b1dff305d456727bc0b8b16acf06b8dad20c94782ac1d99a8ff",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Document_Name"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Robbin CV"
+            ],
+            [
+              "Data base"
+            ],
+            [
+              "How to read a book"
+            ]
+          ],
+          "table_sha256": "deb947ed92d43b1dff305d456727bc0b8b16acf06b8dad20c94782ac1d99a8ff"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

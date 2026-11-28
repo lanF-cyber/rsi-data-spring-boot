@@ -1,0 +1,161 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV76_TURN4",
+  "ticket": "b4466f4058f64e6abb4b28fda82b706b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e7d6431789f84934ecb330d93c570ae8b5a97bfb1eaab00cf3637da7034578b0",
+  "case": "dev76_turn4",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students WHERE student_id = 7",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        },
+        {
+          "id": "dev76_turn4",
+          "user": "what about id 7?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "first_name",
+        "middle_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Frida",
+          "Aisha",
+          "Huel"
+        ]
+      ],
+      "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students WHERE student_id = 7",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        },
+        {
+          "id": "dev76_turn4",
+          "user": "what about id 7?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "first_name",
+        "middle_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Frida",
+          "Aisha",
+          "Huel"
+        ]
+      ],
+      "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students WHERE student_id = 7",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        },
+        {
+          "id": "dev76_turn4",
+          "user": "what about id 7?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "first_name",
+        "middle_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Frida",
+          "Aisha",
+          "Huel"
+        ]
+      ],
+      "table_sha256": "70a1e8904a14730411ce7c193317113a48f80a8ff601a41f4bd8185cf71b3ce7",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 3,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

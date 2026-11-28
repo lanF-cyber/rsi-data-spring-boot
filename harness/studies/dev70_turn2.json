@@ -1,0 +1,160 @@
+{
+  "id": "dev70_turn2",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev70_turn1",
+          "user": "Hello!  Can you tell me how many students in total there are on this list?"
+        },
+        {
+          "id": "dev70_turn2",
+          "user": "Excellent!  Can you show me a list of all 15 students and list their first names, middle names, and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students ORDER BY student_id",
+      "references": [
+        "SELECT first_name,middle_name,last_name  FROM Students"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "middle_name",
+          "last_name"
+        ],
+        "rows": 15,
+        "first_rows": [
+          [
+            "Timmothy",
+            "Anna",
+            "Ward"
+          ],
+          [
+            "Hobart",
+            "Lorenz",
+            "Balistreri"
+          ],
+          [
+            "Warren",
+            "Violet",
+            "Gleichner"
+          ]
+        ],
+        "table_sha256": "09aae0f3b449907277bb86e925f9c79f5f3d418cfb11512e2d315b4dd91d289c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "middle_name",
+            "last_name"
+          ],
+          "rows": 15,
+          "first_rows": [
+            [
+              "Timmothy",
+              "Anna",
+              "Ward"
+            ],
+            [
+              "Hobart",
+              "Lorenz",
+              "Balistreri"
+            ],
+            [
+              "Warren",
+              "Violet",
+              "Gleichner"
+            ]
+          ],
+          "table_sha256": "09aae0f3b449907277bb86e925f9c79f5f3d418cfb11512e2d315b4dd91d289c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev70_turn1",
+          "user": "Hello!  Can you tell me how many students in total there are on this list?"
+        },
+        {
+          "id": "dev70_turn2",
+          "user": "Excellent!  Can you show me a list of all 15 students and list their first names, middle names, and last names?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students;",
+      "references": [
+        "SELECT first_name,middle_name,last_name  FROM Students"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "middle_name",
+          "last_name"
+        ],
+        "rows": 15,
+        "first_rows": [
+          [
+            "Timmothy",
+            "Anna",
+            "Ward"
+          ],
+          [
+            "Hobart",
+            "Lorenz",
+            "Balistreri"
+          ],
+          [
+            "Warren",
+            "Violet",
+            "Gleichner"
+          ]
+        ],
+        "table_sha256": "09aae0f3b449907277bb86e925f9c79f5f3d418cfb11512e2d315b4dd91d289c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "middle_name",
+            "last_name"
+          ],
+          "rows": 15,
+          "first_rows": [
+            [
+              "Timmothy",
+              "Anna",
+              "Ward"
+            ],
+            [
+              "Hobart",
+              "Lorenz",
+              "Balistreri"
+            ],
+            [
+              "Warren",
+              "Violet",
+              "Gleichner"
+            ]
+          ],
+          "table_sha256": "09aae0f3b449907277bb86e925f9c79f5f3d418cfb11512e2d315b4dd91d289c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

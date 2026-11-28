@@ -1,0 +1,71 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV91_TURN3",
+  "ticket": "edbba110cd7e4721878d8c223d35a028",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "1dbb2a069dcd045153e82761b0b6eb4ff2d939aa9910f180d3ef868304416063",
+  "case": "dev91_turn3",
+  "database": "real_estate_properties",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT property_name, room_count FROM Properties WHERE TRIM(property_type_code) = 'House' OR (TRIM(property_type_code) = 'Apartment' AND CAST(room_count AS NUMERIC) > 1)",
+      "questions": [
+        {
+          "id": "dev91_turn1",
+          "user": "What are the names of the properties with more that one room?"
+        },
+        {
+          "id": "dev91_turn2",
+          "user": "List the property names of all houses, plus apartments that have more than one room. Apply the room-count condition only to apartments."
+        },
+        {
+          "id": "dev91_turn3",
+          "user": "For those properties, list each property name and its room count."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        8
+      ],
+      "rows": 8,
+      "columns": [
+        "property_name",
+        "room_count"
+      ],
+      "first_rows": [
+        [
+          "park",
+          7
+        ],
+        [
+          "the cole",
+          1
+        ],
+        [
+          "parc east",
+          5
+        ]
+      ],
+      "table_sha256": "e29aed0a3a98a99df368eb7ba7949fd2ed0dfc2c39ce8737d0f2cc1438402d57",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

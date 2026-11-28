@@ -1,0 +1,87 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV76_TURN5",
+  "ticket": "960fbeaf769a427f9513da69b66fce52",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0abd446f625ec220ee3ae55596dcd05ce6a6f9f54c69efe841dea4cfc446ce9f",
+  "case": "dev76_turn5",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT s.first_name,s.middle_name,s.last_name,d.degree_summary_name FROM Students s JOIN Student_Enrolment e ON e.student_id=s.student_id JOIN Degree_Programs d ON d.degree_program_id=e.degree_program_id WHERE TRIM(d.degree_summary_name)='Bachelor' GROUP BY s.student_id,d.degree_summary_name ORDER BY s.last_name,s.first_name",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        },
+        {
+          "id": "dev76_turn4",
+          "user": "what about id 7?"
+        },
+        {
+          "id": "dev76_turn5",
+          "user": "For students enrolled in a Bachelor's program, give their first, middle and last names and the summary name of their Bachelor's program."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "first_name",
+        "middle_name",
+        "last_name",
+        "degree_summary_name"
+      ],
+      "first_rows": [
+        [
+          "Jarvis",
+          "Aaliyah",
+          "Carroll",
+          "Bachelor"
+        ],
+        [
+          "Milton",
+          "Vaughn",
+          "Christiansen",
+          "Bachelor"
+        ],
+        [
+          "Frida",
+          "Aisha",
+          "Huel",
+          "Bachelor"
+        ]
+      ],
+      "table_sha256": "4d6819f2c326ad00e2ae0be3b376f666a965544f4260456c5ed0057ddbe9e856",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 5,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

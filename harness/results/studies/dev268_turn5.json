@@ -1,0 +1,69 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV268_TURN5",
+  "ticket": "8cfe01d1f1e045be8023db57b5ebcbaf",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "b8058e8b8a83430492c64874f1b8262c8840fb521bb321bfa0bbe3bc2b67fb84",
+  "case": "dev268_turn5",
+  "database": "network_1",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT h.name FROM Friend k JOIN Highschooler j ON j.ID=k.friend_id JOIN Friend f ON f.student_id=j.ID JOIN Highschooler h ON h.ID=f.friend_id WHERE k.student_id=1934 AND trim(j.name)='Jordan' AND h.ID<>1934",
+      "questions": [
+        {
+          "id": "dev268_turn1",
+          "user": "Show the names of all of the high schoolers."
+        },
+        {
+          "id": "dev268_turn2",
+          "user": "From the directed Friend records, who does Kyle list as a friend? Return the listed names."
+        },
+        {
+          "id": "dev268_turn3",
+          "user": "What is Kyle's ID?"
+        },
+        {
+          "id": "dev268_turn4",
+          "user": "Who has the ID 1709?"
+        },
+        {
+          "id": "dev268_turn5",
+          "user": "For the Jordan that Kyle listed as a friend, who does Jordan list as friends other than Kyle? Return their names."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "name"
+      ],
+      "first_rows": [
+        [
+          "Logan"
+        ]
+      ],
+      "table_sha256": "ca72e7f5df56c9f9be35843908314aea3cc8153a777eb271ef2b54b15abf794e",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

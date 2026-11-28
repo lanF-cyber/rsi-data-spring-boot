@@ -1,0 +1,299 @@
+{
+  "id": "dev92_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · dd58d28f4401596a922bc6d06e147875",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE f.SourceAirport = a.AirportCode)",
+      "references": [
+        "SELECT count ( distinct sourceairport )  from flights"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "airport_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct sourceairport )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · c80b178d9a445dda9e95ddf71fccefad",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airports_with_departing_flights FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+      "references": [
+        "SELECT count ( distinct sourceairport )  from flights"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "airports_with_departing_flights"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            100
+          ]
+        ],
+        "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct sourceairport )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airports_with_departures FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+      "references": [
+        "SELECT count ( distinct sourceairport )  from flights"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "airports_with_departures"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            100
+          ]
+        ],
+        "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct sourceairport )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE f.SourceAirport = a.AirportCode)",
+      "references": [
+        "SELECT count ( distinct sourceairport )  from flights"
+      ],
+      "historical_match": false,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "airport_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct sourceairport )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+      "references": [
+        "SELECT count ( distinct sourceairport )  from flights"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "airport_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            100
+          ]
+        ],
+        "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct sourceairport )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "答后补问",
+      "questions": [
+        {
+          "id": "dev92_turn1",
+          "user": "How many airports are there?"
+        },
+        {
+          "id": "dev92_turn2",
+          "user": "How many have departing flights?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS airports_with_departures FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+      "references": [
+        "SELECT count ( distinct sourceairport )  from flights"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "airports_with_departures"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            100
+          ]
+        ],
+        "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( distinct sourceairport )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              100
+            ]
+          ],
+          "table_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": 2,
+  "category": "专项问次"
+}

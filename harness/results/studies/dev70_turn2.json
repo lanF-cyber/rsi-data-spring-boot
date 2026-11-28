@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV70_TURN2",
+  "ticket": "ab748d5964424056b4445b69f3adb0b8",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a3486c2d9e35a15ca1d0a090c0aff371a202564aadcb4f4d8e3159651e9108ec",
+  "case": "dev70_turn2",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students ORDER BY student_id",
+      "questions": [
+        {
+          "id": "dev70_turn1",
+          "user": "Hello!  Can you tell me how many students in total there are on this list?"
+        },
+        {
+          "id": "dev70_turn2",
+          "user": "Excellent!  Can you show me a list of all 15 students and list their first names, middle names, and last names?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        15
+      ],
+      "rows": 15,
+      "columns": [
+        "first_name",
+        "middle_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Timmothy",
+          "Anna",
+          "Ward"
+        ],
+        [
+          "Hobart",
+          "Lorenz",
+          "Balistreri"
+        ],
+        [
+          "Warren",
+          "Violet",
+          "Gleichner"
+        ]
+      ],
+      "table_sha256": "09aae0f3b449907277bb86e925f9c79f5f3d418cfb11512e2d315b4dd91d289c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students;",
+      "questions": [
+        {
+          "id": "dev70_turn1",
+          "user": "Hello!  Can you tell me how many students in total there are on this list?"
+        },
+        {
+          "id": "dev70_turn2",
+          "user": "Excellent!  Can you show me a list of all 15 students and list their first names, middle names, and last names?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        15
+      ],
+      "rows": 15,
+      "columns": [
+        "first_name",
+        "middle_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Timmothy",
+          "Anna",
+          "Ward"
+        ],
+        [
+          "Hobart",
+          "Lorenz",
+          "Balistreri"
+        ],
+        [
+          "Warren",
+          "Violet",
+          "Gleichner"
+        ]
+      ],
+      "table_sha256": "09aae0f3b449907277bb86e925f9c79f5f3d418cfb11512e2d315b4dd91d289c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 30,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

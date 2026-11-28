@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV202_TURN4",
+  "ticket": "87c9ddb2f14d4a5089e21c6a71182548",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a9425ae97046b4b5b605738303bf6cb123ce7bc234b9e8730527a048e235ec82",
+  "case": "dev202_turn4",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name FROM Semesters s WHERE NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.semester_id = s.semester_id) ORDER BY s.semester_name",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        },
+        {
+          "id": "dev202_turn3",
+          "user": "Across all semesters, list the student enrollment ID and degree program ID for each enrollment."
+        },
+        {
+          "id": "dev202_turn4",
+          "user": "Hmm, which semesters do not have any student enrolled? I want the semester names."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "semester_name"
+      ],
+      "first_rows": [
+        [
+          "fall 2010"
+        ],
+        [
+          "spring 2013"
+        ],
+        [
+          "spring 2014"
+        ]
+      ],
+      "table_sha256": "2a9b0be13010e418c30b4db3b37c17691bf19b8b30ae08f3df1886c3aff8e9f2",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name FROM Semesters s WHERE NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.semester_id = s.semester_id) ORDER BY s.semester_name, s.semester_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        },
+        {
+          "id": "dev202_turn3",
+          "user": "Across all semesters, list the student enrollment ID and degree program ID for each enrollment."
+        },
+        {
+          "id": "dev202_turn4",
+          "user": "Hmm, which semesters do not have any student enrolled? I want the semester names."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "semester_name"
+      ],
+      "first_rows": [
+        [
+          "fall 2010"
+        ],
+        [
+          "spring 2013"
+        ],
+        [
+          "spring 2014"
+        ]
+      ],
+      "table_sha256": "2a9b0be13010e418c30b4db3b37c17691bf19b8b30ae08f3df1886c3aff8e9f2",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

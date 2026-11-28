@@ -1,0 +1,76 @@
+{
+  "id": "dev23_turn2",
+  "database": "concert_singer",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev23_turn1",
+          "user": "how many concert are presented on the table"
+        },
+        {
+          "id": "dev23_turn2",
+          "user": "show the stadium name and the number of concerts in each stadium"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT s.Name AS stadium_name, COUNT(c.concert_ID) AS concert_count FROM stadium s LEFT JOIN concert c ON CAST(TRIM(c.Stadium_ID) AS INTEGER)=s.Stadium_ID GROUP BY s.Stadium_ID,s.Name ORDER BY concert_count DESC,s.Name",
+      "references": [
+        "SELECT s.Name, COUNT(c.concert_ID) FROM Stadium s LEFT JOIN Concert c ON c.Stadium_ID = s.Stadium_ID GROUP BY s.Stadium_ID"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "stadium_name",
+          "concert_count"
+        ],
+        "rows": 9,
+        "first_rows": [
+          [
+            "Somerset Park",
+            2
+          ],
+          [
+            "Balmoor",
+            1
+          ],
+          [
+            "Glebe Park",
+            1
+          ]
+        ],
+        "table_sha256": "9a1fbc764d892420167c5b598db3f5ccbe5fb64a6a3fb95e368c71f2b317333e",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "COUNT(c.concert_ID)"
+          ],
+          "rows": 9,
+          "first_rows": [
+            [
+              "Stark's Park",
+              1
+            ],
+            [
+              "Somerset Park",
+              2
+            ],
+            [
+              "Bayview Stadium",
+              0
+            ]
+          ],
+          "table_sha256": "b1dc500558d078c16bb637e101d6c2899dbdb6ff45d4e41073ab8e603daa11f1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

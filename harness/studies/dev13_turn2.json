@@ -1,0 +1,203 @@
+{
+  "id": "dev13_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name AS country_or_territory, LocalName AS local_name FROM country WHERE Continent = 'Asia' ORDER BY Name",
+      "references": [
+        "SELECT LocalName FROM country"
+      ],
+      "historical_match": null,
+      "note": "The database stores local names for countries and territories, not for continents.",
+      "verified": {
+        "columns": [
+          "country_or_territory",
+          "local_name"
+        ],
+        "rows": 51,
+        "first_rows": [
+          [
+            "Afghanistan",
+            "Afganistan/Afqanestan"
+          ],
+          [
+            "Armenia",
+            "Hajastan"
+          ],
+          [
+            "Azerbaijan",
+            "Azärbaycan"
+          ]
+        ],
+        "table_sha256": "2e3a12be66be68f3a8b6fd32f19524ae72b3cebc380c03c58d95f065413952d4",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "LocalName"
+          ],
+          "rows": 239,
+          "first_rows": [
+            [
+              "Aruba"
+            ],
+            [
+              "Afganistan/Afqanestan"
+            ],
+            [
+              "Angola"
+            ]
+          ],
+          "table_sha256": "fa7d965ecaf2a1379353450f404947dbd8f2e68998d15c8e80781934f0af2212"
+        }
+      ],
+      "analysis": "查询返回 51 行、2 列，参考结果为 239 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name AS Country, LocalName FROM country WHERE Continent = 'Asia' ORDER BY Name",
+      "references": [
+        "SELECT LocalName FROM country"
+      ],
+      "historical_match": null,
+      "note": "The database stores local names for countries, not for Asia as a continent.",
+      "verified": {
+        "columns": [
+          "Country",
+          "LocalName"
+        ],
+        "rows": 51,
+        "first_rows": [
+          [
+            "Afghanistan",
+            "Afganistan/Afqanestan"
+          ],
+          [
+            "Armenia",
+            "Hajastan"
+          ],
+          [
+            "Azerbaijan",
+            "Azärbaycan"
+          ]
+        ],
+        "table_sha256": "2e3a12be66be68f3a8b6fd32f19524ae72b3cebc380c03c58d95f065413952d4",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "LocalName"
+          ],
+          "rows": 239,
+          "first_rows": [
+            [
+              "Aruba"
+            ],
+            [
+              "Afganistan/Afqanestan"
+            ],
+            [
+              "Angola"
+            ]
+          ],
+          "table_sha256": "fa7d965ecaf2a1379353450f404947dbd8f2e68998d15c8e80781934f0af2212"
+        }
+      ],
+      "analysis": "查询返回 51 行、2 列，参考结果为 239 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name AS country, LocalName AS local_name FROM country WHERE Continent = 'Asia' ORDER BY Name",
+      "references": [
+        "SELECT LocalName FROM country"
+      ],
+      "historical_match": null,
+      "note": "The database stores local names for countries, not for Asia itself.",
+      "verified": {
+        "columns": [
+          "country",
+          "local_name"
+        ],
+        "rows": 51,
+        "first_rows": [
+          [
+            "Afghanistan",
+            "Afganistan/Afqanestan"
+          ],
+          [
+            "Armenia",
+            "Hajastan"
+          ],
+          [
+            "Azerbaijan",
+            "Azärbaycan"
+          ]
+        ],
+        "table_sha256": "2e3a12be66be68f3a8b6fd32f19524ae72b3cebc380c03c58d95f065413952d4",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "LocalName"
+          ],
+          "rows": 239,
+          "first_rows": [
+            [
+              "Aruba"
+            ],
+            [
+              "Afganistan/Afqanestan"
+            ],
+            [
+              "Angola"
+            ]
+          ],
+          "table_sha256": "fa7d965ecaf2a1379353450f404947dbd8f2e68998d15c8e80781934f0af2212"
+        }
+      ],
+      "analysis": "查询返回 51 行、2 列，参考结果为 239 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE3",
   "name": "FLOW_CASE3",
   "type": "flow",
-  "title": "续问改查抵达 ASY",
+  "title": "统计抵达 ASY 的航班",
   "description": "dev92_turn3 · flight_2",
   "params": [
     {

@@ -2,14 +2,14 @@
   "case": 1,
   "question_id": "dev85_turn1",
   "database": "museum_visit",
-  "title": "会员姓名的存值",
+  "title": "按姓名查询会员等级",
   "questions": [
     {
       "id": "dev85_turn1",
       "user": "What is the membership level of Gonzalo Higuaín ?"
     }
   ],
-  "reason": "会员表中的姓名末尾有空格。旧查询只忽略大小写，漏掉了这名会员。v3 核对实际存值后查出等级 8。",
+  "reason": "会员姓名在 visitor.Name 中带有尾随空格。旧查询仅忽略大小写，未匹配到 Gonzalo Higuaín。按数据库实际存值去除首尾空格后，只返回用户所问的会员等级。",
   "before": {
     "ticket": "fe3de9d39367581aa4641180c2d1bd33",
     "sql": "SELECT Level_of_membership FROM visitor WHERE Name = 'Gonzalo Higuaín' COLLATE NOCASE",
@@ -33,7 +33,7 @@
   "flow": "@training.cosql/FLOW_CASE1",
   "replay": {
     "mode": "replay",
-    "ticket": "c47b9653a4264896959915d8bbc4b047",
+    "ticket": "597e6defb17540c0b6bacc2e088ecbd5",
     "receipt_checked": true,
     "model": null,
     "model_calls": 0,
@@ -57,7 +57,7 @@
   },
   "live": {
     "mode": "live",
-    "ticket": "8caced81a86243608c31646e3dfb5fe0",
+    "ticket": "fc69a1f26de8493f8d8b3d63499318b6",
     "receipt_checked": true,
     "model": "gpt-6.2-sol",
     "model_calls": 1,
@@ -78,5 +78,6 @@
       "requested": "membership level"
     },
     "output_span": ""
-  }
+  },
+  "result_summary": "旧查询返回空表，调整后返回等级 8。"
 }

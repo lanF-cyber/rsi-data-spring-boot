@@ -1,0 +1,60 @@
+{
+  "id": "dev23_turn3",
+  "database": "concert_singer",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev23_turn1",
+          "user": "how many concert are presented on the table"
+        },
+        {
+          "id": "dev23_turn2",
+          "user": "show the stadium name and the number of concerts in each stadium"
+        },
+        {
+          "id": "dev23_turn3",
+          "user": "what is the capacity of Stark's Park"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Capacity FROM stadium WHERE TRIM(Name) = 'Stark''s Park'",
+      "references": [
+        "SELECT Capacity FROM Stadium WHERE Name = 'Stark''s Park'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Capacity"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            10104
+          ]
+        ],
+        "table_sha256": "aeb808a7b934bc99d19b0eb6a9ec2f1a809b26e62117fa9fbf7c95131653f34c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Capacity"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              10104
+            ]
+          ],
+          "table_sha256": "aeb808a7b934bc99d19b0eb6a9ec2f1a809b26e62117fa9fbf7c95131653f34c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

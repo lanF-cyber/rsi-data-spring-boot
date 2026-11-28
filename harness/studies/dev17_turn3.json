@@ -1,0 +1,175 @@
+{
+  "id": "dev17_turn3",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        },
+        {
+          "id": "dev17_turn3",
+          "user": "what is the name of the id 2?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT 'Vehicle ID' AS ID_type, TRIM(Make) AS Name FROM car_names WHERE MakeId=2 UNION ALL SELECT 'Model ID', TRIM(Model) FROM model_list WHERE ModelId=2 UNION ALL SELECT 'Maker ID', FullName FROM car_makers WHERE Id=2",
+      "references": [
+        "SELECT FullName FROM Car_Makers WHERE Id = 2"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "ID_type",
+          "Name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Vehicle ID",
+            "buick skylark 320"
+          ],
+          [
+            "Model ID",
+            "audi"
+          ],
+          [
+            "Maker ID",
+            "Volkswagen"
+          ]
+        ],
+        "table_sha256": "71d8984e785f13d4e91a3b99b3fc1f5ccd3ed428931c8c9930d851e3452205b0",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FullName"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Volkswagen"
+            ]
+          ],
+          "table_sha256": "37c93464bf1fd44b99dea13ae0ed890bff8362b84d540608b879c704e9440d7e"
+        }
+      ],
+      "analysis": "查询返回 3 行、2 列，参考结果为 1 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        },
+        {
+          "id": "dev17_turn3",
+          "user": "what is the name of the id 2?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Make FROM car_names WHERE MakeId=2",
+      "references": [
+        "SELECT FullName FROM Car_Makers WHERE Id = 2"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Make"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "buick skylark 320"
+          ]
+        ],
+        "table_sha256": "bf7eb04be8438da8d1ffea40c538c989ec11a60b5a18ff1da8cb8b881e081557",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FullName"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Volkswagen"
+            ]
+          ],
+          "table_sha256": "37c93464bf1fd44b99dea13ae0ed890bff8362b84d540608b879c704e9440d7e"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev17_turn1",
+          "user": "which models are lighter than 3500?"
+        },
+        {
+          "id": "dev17_turn2",
+          "user": "what is the weight of  BMW?"
+        },
+        {
+          "id": "dev17_turn3",
+          "user": "what is the name of the id 2?",
+          "follow": "carmaker?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT FullName FROM car_makers WHERE Id = 2",
+      "references": [
+        "SELECT FullName FROM Car_Makers WHERE Id = 2"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "FullName"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Volkswagen"
+          ]
+        ],
+        "table_sha256": "37c93464bf1fd44b99dea13ae0ed890bff8362b84d540608b879c704e9440d7e",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "FullName"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Volkswagen"
+            ]
+          ],
+          "table_sha256": "37c93464bf1fd44b99dea13ae0ed890bff8362b84d540608b879c704e9440d7e"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

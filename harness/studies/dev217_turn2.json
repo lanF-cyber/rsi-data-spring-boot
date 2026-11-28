@@ -1,0 +1,104 @@
+{
+  "id": "dev217_turn2",
+  "database": "network_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev217_turn1",
+          "user": "How many students in this table?"
+        },
+        {
+          "id": "dev217_turn2",
+          "user": "To find average grade of these students?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT AVG(grade) AS average_grade FROM Highschooler",
+      "references": [
+        "SELECT avg ( grade )  FROM Highschooler"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "average_grade"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            10.5
+          ]
+        ],
+        "table_sha256": "c85c533bb1dc88ee389a717f24a03c0438ca428414c71aa78dfc9d26569c42bd",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( grade )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              10.5
+            ]
+          ],
+          "table_sha256": "c85c533bb1dc88ee389a717f24a03c0438ca428414c71aa78dfc9d26569c42bd"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev217_turn1",
+          "user": "How many students in this table?"
+        },
+        {
+          "id": "dev217_turn2",
+          "user": "To find average grade of these students?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT AVG(NULLIF(TRIM(grade), '')) AS average_grade FROM Highschooler",
+      "references": [
+        "SELECT avg ( grade )  FROM Highschooler"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "average_grade"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            10.5
+          ]
+        ],
+        "table_sha256": "c85c533bb1dc88ee389a717f24a03c0438ca428414c71aa78dfc9d26569c42bd",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( grade )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              10.5
+            ]
+          ],
+          "table_sha256": "c85c533bb1dc88ee389a717f24a03c0438ca428414c71aa78dfc9d26569c42bd"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

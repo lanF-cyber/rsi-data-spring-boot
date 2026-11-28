@@ -1,0 +1,227 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV86_TURN2",
+  "ticket": "a30f8e7b0add4453ad3c2648e281e0bf",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e3474c975a7114f6ea016436cf43f2da1cf1f68b2159422a5d1c769f6ffc877a",
+  "case": "dev86_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 1 次",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT l.Language) AS language_count FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name='Canada'",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "language_count"
+      ],
+      "first_rows": [
+        [
+          12
+        ]
+      ],
+      "table_sha256": "bd9f136b622b85cf21ee24ea2aad17d5131a056dbc482a5c3d3a26e54753d667",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 2 次",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT l.Language) AS language_count FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name='Canada'",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "language_count"
+      ],
+      "first_rows": [
+        [
+          12
+        ]
+      ],
+      "table_sha256": "bd9f136b622b85cf21ee24ea2aad17d5131a056dbc482a5c3d3a26e54753d667",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "北美范围自然对话",
+      "condition": "第 3 次",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT l.Language) AS language_count FROM countrylanguage l JOIN country c ON l.CountryCode=c.Code WHERE c.Name='Canada'",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "language_count"
+      ],
+      "first_rows": [
+        [
+          12
+        ]
+      ],
+      "table_sha256": "bd9f136b622b85cf21ee24ea2aad17d5131a056dbc482a5c3d3a26e54753d667",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Language) AS language_count FROM countrylanguage WHERE CountryCode = (SELECT Code FROM country WHERE Name = 'Canada')",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "language_count"
+      ],
+      "first_rows": [
+        [
+          12
+        ]
+      ],
+      "table_sha256": "bd9f136b622b85cf21ee24ea2aad17d5131a056dbc482a5c3d3a26e54753d667",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev86-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT l.Language) AS language_count FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name='Canada'",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "language_count"
+      ],
+      "first_rows": [
+        [
+          12
+        ]
+      ],
+      "table_sha256": "bd9f136b622b85cf21ee24ea2aad17d5131a056dbc482a5c3d3a26e54753d667",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev86-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT Language) AS language_count FROM countrylanguage WHERE CountryCode='CAN'",
+      "questions": [
+        {
+          "id": "dev86_turn1",
+          "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most."
+        },
+        {
+          "id": "dev86_turn2",
+          "user": "How many languages are spoken in Canada?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "language_count"
+      ],
+      "first_rows": [
+        [
+          12
+        ]
+      ],
+      "table_sha256": "bd9f136b622b85cf21ee24ea2aad17d5131a056dbc482a5c3d3a26e54753d667",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 6,
+  "graded": 6,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

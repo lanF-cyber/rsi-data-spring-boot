@@ -2,7 +2,7 @@
   "case": 8,
   "question_id": "dev235_turn2",
   "database": "flight_2",
-  "title": "这些航班属于哪些航司",
+  "title": "查询 AHD 始发航班所属航司",
   "questions": [
     {
       "id": "dev235_turn1",
@@ -13,7 +13,7 @@
       "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
     }
   ],
-  "reason": "“这些航班”指从 AHD 起飞的航班。续问保留始发地约束并核实机场码，得到 8 家不同航司。只凭航班号关联可能带入别处的同号航班。",
+  "reason": "those flight numbers 指上一问从 AHD 起飞的航班。旧查询在子查询中沿用未处理空格的始发机场码。修正查询保留 AHD 始发条件，再关联航司并去重，避免其他机场的同号航班进入结果。",
   "before": {
     "ticket": "bdc6999f742b50bea4030d6b8e9ccbef",
     "sql": "SELECT DISTINCT a.Airline FROM airlines a JOIN flights f ON a.uid = f.Airline WHERE f.FlightNo IN (SELECT FlightNo FROM flights WHERE SourceAirport = 'AHD')",
@@ -37,7 +37,7 @@
   "flow": "@training.cosql/FLOW_CASE8",
   "replay": {
     "mode": "replay",
-    "ticket": "a06cfd0c53144d8f8dd7fdacb91b6413",
+    "ticket": "aebdf621664a4dd2915c785fef633988",
     "receipt_checked": true,
     "model": null,
     "model_calls": 0,
@@ -82,11 +82,11 @@
   },
   "live": {
     "mode": "live",
-    "ticket": "3ada6baadb6c4cc68880c85cc28c80c8",
+    "ticket": "46944ae16c904b21a5c54d67e8f9ec3a",
     "receipt_checked": true,
     "model": "gpt-6.2-sol",
-    "model_calls": 2,
-    "sql": "SELECT DISTINCT TRIM(a.Airline) AS Airline FROM flights f JOIN airlines a ON a.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD' ORDER BY 1",
+    "model_calls": 3,
+    "sql": "SELECT DISTINCT TRIM(a.Airline) AS Airline FROM flights f JOIN airlines a ON f.Airline=a.uid WHERE TRIM(f.SourceAirport)='AHD' ORDER BY 1",
     "columns": [
       "Airline"
     ],
@@ -124,5 +124,6 @@
       "requested": "the names of all the unique airlines"
     },
     "output_span": ""
-  }
+  },
+  "result_summary": "旧查询返回空表，调整后列出 8 家不同航司。"
 }

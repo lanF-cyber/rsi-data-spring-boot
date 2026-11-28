@@ -1,0 +1,62 @@
+{
+  "id": "dev253_turn2",
+  "database": "network_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev253_turn1",
+          "user": "Using Friend records in their recorded direction, what is the average grade of students who appear as the student listing a friend in at least one record?"
+        },
+        {
+          "id": "dev253_turn2",
+          "user": "Using that same direction, list the IDs of students who never appear as the student listing a friend."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT h.ID FROM Highschooler h WHERE NOT EXISTS (SELECT 1 FROM Friend f WHERE f.student_id = h.ID) ORDER BY h.ID",
+      "references": [
+        "SELECT h.ID FROM Highschooler AS h\nWHERE NOT EXISTS (SELECT 1 FROM Friend AS f WHERE f.Student_ID = h.ID)"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "ID"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            1025
+          ],
+          [
+            1641
+          ]
+        ],
+        "table_sha256": "f625d7bd1fc5b61cb1a3ad44d2dfb9229929396c446e24b74c0330a9ff4e6e39",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "ID"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              1025
+            ],
+            [
+              1641
+            ]
+          ],
+          "table_sha256": "f625d7bd1fc5b61cb1a3ad44d2dfb9229929396c446e24b74c0330a9ff4e6e39"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,176 @@
+{
+  "id": "dev71_turn2",
+  "database": "pets_1",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        },
+        {
+          "id": "dev71_turn2",
+          "user": "How old is the student whose last name is 'Smith’?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Age FROM Student WHERE LName = 'Smith'",
+      "references": [
+        "SELECT Age  FROM student where LName = 'Smith'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Age"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            18
+          ],
+          [
+            20
+          ]
+        ],
+        "table_sha256": "0d406274e87aeec0318921b14ddd8e29c08db9cab38c3861db5b1a446291ab3f",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Age"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              18
+            ],
+            [
+              20
+            ]
+          ],
+          "table_sha256": "0d406274e87aeec0318921b14ddd8e29c08db9cab38c3861db5b1a446291ab3f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        },
+        {
+          "id": "dev71_turn2",
+          "user": "How old is the student whose last name is 'Smith’?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Fname || ' ' || LName AS candidate, Age FROM Student WHERE LName = 'Smith' ORDER BY Fname",
+      "references": [
+        "SELECT Age  FROM student where LName = 'Smith'"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "candidate",
+          "Age"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Linda Smith",
+            18
+          ],
+          [
+            "Sarah Smith",
+            20
+          ]
+        ],
+        "table_sha256": "79c66d3ac8e25eeb4884b895015a768a842248c7ee71b2faa39d640388f45b39",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Age"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              18
+            ],
+            [
+              20
+            ]
+          ],
+          "table_sha256": "0d406274e87aeec0318921b14ddd8e29c08db9cab38c3861db5b1a446291ab3f"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev71_turn1",
+          "user": "How many students are there?"
+        },
+        {
+          "id": "dev71_turn2",
+          "user": "How old is the student whose last name is 'Smith’?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Fname AS candidate, Age FROM Student WHERE trim(LName) COLLATE NOCASE = 'Smith'",
+      "references": [
+        "SELECT Age  FROM student where LName = 'Smith'"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "candidate",
+          "Age"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Linda",
+            18
+          ],
+          [
+            "Sarah",
+            20
+          ]
+        ],
+        "table_sha256": "f52a18228c4ba68859c37352147cfa48613c13027b773c0dea9c122cd9742682",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Age"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              18
+            ],
+            [
+              20
+            ]
+          ],
+          "table_sha256": "0d406274e87aeec0318921b14ddd8e29c08db9cab38c3861db5b1a446291ab3f"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

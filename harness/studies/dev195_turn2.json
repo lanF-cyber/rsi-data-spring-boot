@@ -1,0 +1,56 @@
+{
+  "id": "dev195_turn2",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev195_turn1",
+          "user": "Who is the youngest teacher?"
+        },
+        {
+          "id": "dev195_turn2",
+          "user": "What is his hometown?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Hometown FROM teacher WHERE Name = 'Vicente Carretero' AND CAST(Age AS INTEGER) = (SELECT MIN(CAST(Age AS INTEGER)) FROM teacher)",
+      "references": [
+        "select Hometown from teacher order by Age asc limit 1"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Hometown"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Farnworth Municipal Borough"
+          ]
+        ],
+        "table_sha256": "3f2a5bf613cd68efc7db4ce59851c01f2ac352f0c0fb64b21018e565fe6aa7d6",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Hometown"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Farnworth Municipal Borough"
+            ]
+          ],
+          "table_sha256": "3f2a5bf613cd68efc7db4ce59851c01f2ac352f0c0fb64b21018e565fe6aa7d6"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

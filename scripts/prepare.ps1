@@ -24,8 +24,8 @@ $null = New-Item -ItemType Directory -Force -Path "$tools/jdk8", "$tools/maven",
 if (!(Test-Path -LiteralPath $front)) {
     git clone --branch homework --single-branch https://github.com/lanF-cyber/rsi-data-platform.git $front
 }
-if (!(Test-Path -LiteralPath "$front/app/harness/cases/page.tsx")) {
-    throw "Case 1-10 is missing in $front. Update the homework branch of the personal frontend before preparing."
+if (!(Test-Path -LiteralPath "$front/public/cases/index.json") -or !(Test-Path -LiteralPath "$front/public/studies/index.json")) {
+    throw "The study catalogue is missing in $front. Update the homework branch of the personal frontend before preparing."
 }
 $visualRevision = 'b80f121c3752f5cb2b566983f0ba664c57c9d13c'
 if (!(Test-Path -LiteralPath $visual)) {
@@ -64,7 +64,19 @@ Push-Location $visual
 try {
     & $node $esbuild src/index.ts --bundle --platform=browser --format=cjs --packages=external --loader:.svg=dataurl --outfile=dist/index.js
 } finally { Pop-Location }
-& $node $pnpm --dir $front install --frozen-lockfile --store-dir "$Cache/pnpm-store"
+$pnpmStore = Join-Path $Cache 'pnpm-store'
+$modulesFile = Join-Path $front 'node_modules/.modules.yaml'
+if ((Test-Path -LiteralPath $modulesFile) -and !$PSBoundParameters.ContainsKey('Cache')) {
+    # The pinned pnpm 11 writes its module metadata in JSON (valid YAML).
+    $metadata = Get-Content -LiteralPath $modulesFile -Raw
+    if ($metadata.TrimStart().StartsWith('{')) {
+        $installedStore = ($metadata | ConvertFrom-Json).storeDir
+        if ($installedStore -and (Split-Path -Leaf $installedStore) -eq 'v11' -and (Test-Path -LiteralPath $installedStore)) {
+            $pnpmStore = Split-Path -Parent $installedStore
+        }
+    }
+}
+& $node $pnpm --dir $front install --frozen-lockfile --store-dir $pnpmStore
 if ((Get-FileHash "$visual/dist/index.js").Hash -ne (Get-FileHash "$front/node_modules/@horsecoder/visual-core/dist/index.js").Hash) {
     throw 'Installed visual-core differs from the course build'
 }
@@ -73,8 +85,8 @@ try {
     & $node node_modules/typescript/bin/tsc -p tsconfig.harness.json
     & $node node_modules/next/dist/bin/next build
 } finally { Pop-Location }
-$dbArgs = @()
-if ($DatabaseRoot) { $dbArgs = @('--database-root', $DatabaseRoot) }
+$dbArgs = @('--studies')
+if ($DatabaseRoot) { $dbArgs += @('--database-root', $DatabaseRoot) }
 $dbDir = python -B "$back/harness/datasets.py" @dbArgs
 @{cache=$Cache; databaseRoot=$dbDir; frontend=$front} | ConvertTo-Json | Set-Content -Encoding utf8NoBOM "$back/.rsi/setup.json"
 Write-Host "Ready. Start the platform with ./scripts/start.ps1"

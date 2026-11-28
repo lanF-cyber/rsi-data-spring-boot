@@ -1,0 +1,59 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV112_TURN1",
+  "ticket": "2988cdd931724e11a4257b39d164478d",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "4bfc04ebd4f48f3d2a5ca31cecac8508db61f1b74dbc902c190d117262cf3f77",
+  "case": "dev112_turn1",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Africa' AND Population < (SELECT MAX(Population) FROM country WHERE Continent = 'Asia') ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev112_turn1",
+          "user": "List African countries whose population is smaller than the population of at least one Asian country."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        58
+      ],
+      "rows": 58,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Algeria"
+        ],
+        [
+          "Angola"
+        ],
+        [
+          "Benin"
+        ]
+      ],
+      "table_sha256": "3958734b2da23831696e311451808e3a0fce566d0b6fe613bcf6bc6d21d2017c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 58,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

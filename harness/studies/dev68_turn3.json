@@ -1,0 +1,124 @@
+{
+  "id": "dev68_turn3",
+  "database": "poker_player",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev68_turn1",
+          "user": "How many poker players are there ?"
+        },
+        {
+          "id": "dev68_turn2",
+          "user": "How many of them earning more than 300000"
+        },
+        {
+          "id": "dev68_turn3",
+          "user": "May i get the name detail of both players"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT p.Name FROM poker_player AS pp JOIN people AS p ON p.People_ID = pp.People_ID WHERE pp.Earnings > 300000",
+      "references": [
+        "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID WHERE T2.Earnings  >  300000"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Aleksey Ostapenko"
+          ],
+          [
+            "Maksim Botin"
+          ]
+        ],
+        "table_sha256": "b0ea845d408b49801b0771b9c61a9a88fab1d62fef2e6e3e27cccb309e682ba9",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Aleksey Ostapenko"
+            ],
+            [
+              "Maksim Botin"
+            ]
+          ],
+          "table_sha256": "b0ea845d408b49801b0771b9c61a9a88fab1d62fef2e6e3e27cccb309e682ba9"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev68_turn1",
+          "user": "How many poker players are there ?"
+        },
+        {
+          "id": "dev68_turn2",
+          "user": "How many of them earning more than 300000"
+        },
+        {
+          "id": "dev68_turn3",
+          "user": "May i get the name detail of both players"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT pe.Name FROM poker_player AS pp JOIN people AS pe ON pp.People_ID = pe.People_ID WHERE pp.Earnings > 300000",
+      "references": [
+        "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID WHERE T2.Earnings  >  300000"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Aleksey Ostapenko"
+          ],
+          [
+            "Maksim Botin"
+          ]
+        ],
+        "table_sha256": "b0ea845d408b49801b0771b9c61a9a88fab1d62fef2e6e3e27cccb309e682ba9",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Aleksey Ostapenko"
+            ],
+            [
+              "Maksim Botin"
+            ]
+          ],
+          "table_sha256": "b0ea845d408b49801b0771b9c61a9a88fab1d62fef2e6e3e27cccb309e682ba9"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

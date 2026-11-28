@@ -1,0 +1,203 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV245_TURN1",
+  "ticket": "1cdddc385ad44a6dbe3b06f4a479efab",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "93bacf17b4557d083c58226b566cd6724f4eb721a6b6996a123885c1e94f60e1",
+  "case": "dev245_turn1",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT SUM(v.Total_spent) AS total_spent FROM visit AS v JOIN visitor AS p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_spent"
+      ],
+      "first_rows": [
+        [
+          570.84
+        ]
+      ],
+      "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT SUM(v.Total_spent) AS total_amount_spent FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_amount_spent"
+      ],
+      "first_rows": [
+        [
+          570.84
+        ]
+      ],
+      "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COALESCE(SUM(v.Total_spent), 0) AS total_spent FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_spent"
+      ],
+      "first_rows": [
+        [
+          570.84
+        ]
+      ],
+      "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT SUM(t.Total_spent) AS total_spent FROM visit t JOIN visitor v ON CAST(t.visitor_ID AS INTEGER)=v.ID WHERE v.Level_of_membership=1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_spent"
+      ],
+      "first_rows": [
+        [
+          570.84
+        ]
+      ],
+      "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT SUM(v.Total_spent) AS total_amount_spent FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_amount_spent"
+      ],
+      "first_rows": [
+        [
+          570.84
+        ]
+      ],
+      "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT SUM(v.Total_spent) AS total_amount_spent FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "total_amount_spent"
+      ],
+      "first_rows": [
+        [
+          570.84
+        ]
+      ],
+      "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 6,
+  "graded": 6,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

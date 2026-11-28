@@ -1,0 +1,123 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV147_TURN6",
+  "ticket": "522d234fe08a4367a687ddf16bf8732d",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e4cc2fa99cc4e4ee5e2965c1fb4d1089f4cc274757cf35b4e4fb3b04cdd6003a",
+  "case": "dev147_turn6",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT cl.CountryCode) AS CountryCount FROM countrylanguage cl JOIN country c ON c.Code=cl.CountryCode WHERE cl.Language='Dari' AND c.Name<>'Afghanistan'",
+      "questions": [
+        {
+          "id": "dev147_turn1",
+          "user": "What is the population of Afghanistan?"
+        },
+        {
+          "id": "dev147_turn2",
+          "user": "And for Aruba?"
+        },
+        {
+          "id": "dev147_turn3",
+          "user": "What languages are spoken in Aruba?"
+        },
+        {
+          "id": "dev147_turn4",
+          "user": "Is there an official language for the country?"
+        },
+        {
+          "id": "dev147_turn5",
+          "user": "What about for Afghanistan?"
+        },
+        {
+          "id": "dev147_turn6",
+          "user": "How many other countries speak Dari?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "CountryCount"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT c.Code) AS CountryCount FROM country c JOIN countrylanguage cl ON c.Code = cl.CountryCode WHERE cl.Language = 'Dari' AND c.Name <> 'Afghanistan'",
+      "questions": [
+        {
+          "id": "dev147_turn1",
+          "user": "What is the population of Afghanistan?"
+        },
+        {
+          "id": "dev147_turn2",
+          "user": "And for Aruba?"
+        },
+        {
+          "id": "dev147_turn3",
+          "user": "What languages are spoken in Aruba?"
+        },
+        {
+          "id": "dev147_turn4",
+          "user": "Is there an official language for the country?"
+        },
+        {
+          "id": "dev147_turn5",
+          "user": "What about for Afghanistan?"
+        },
+        {
+          "id": "dev147_turn6",
+          "user": "How many other countries speak Dari?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "CountryCount"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,53 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV215_TURN1",
+  "ticket": "e6c60dbd943e44358713c1310c0157bd",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "6d98c009fcc2e3111177e47ca49d68e32888438160154104643a859864f808dc",
+  "case": "dev215_turn1",
+  "database": "concert_singer",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT Age FROM singer WHERE trim(Name) = 'Joe sharp' COLLATE NOCASE",
+      "questions": [
+        {
+          "id": "dev215_turn1",
+          "user": "what is the age of Joe sharp"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Age"
+      ],
+      "first_rows": [
+        [
+          52
+        ]
+      ],
+      "table_sha256": "4a15a2c33bb4c1ec17cb02032ce4c3cbf6a0de5db5f7dcb6d74a6c7ee4aae755",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

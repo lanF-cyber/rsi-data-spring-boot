@@ -1,0 +1,65 @@
+{
+  "id": "dev150_turn1",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev150_turn1",
+          "user": "What are the regions that use English, please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT c.Region FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE l.Language='English' ORDER BY c.Region",
+      "references": [
+        "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"English\""
+      ],
+      "historical_match": true,
+      "note": "These regions have at least one country or territory where English is listed as a spoken language, whether or not it is official.",
+      "verified": {
+        "columns": [
+          "Region"
+        ],
+        "rows": 20,
+        "first_rows": [
+          [
+            "Australia and New Zealand"
+          ],
+          [
+            "British Islands"
+          ],
+          [
+            "Caribbean"
+          ]
+        ],
+        "table_sha256": "b9da1ea72d016b7d255288fc772174ab9c116004d776d6509a07cbaf886263e5",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Region"
+          ],
+          "rows": 20,
+          "first_rows": [
+            [
+              "Caribbean"
+            ],
+            [
+              "Polynesia"
+            ],
+            [
+              "Australia and New Zealand"
+            ]
+          ],
+          "table_sha256": "976071396f458d1e6e4dd48cda339bb12a4548c0928fd4b1efd31d8b6d5400f6"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

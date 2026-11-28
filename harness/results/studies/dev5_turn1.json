@@ -1,0 +1,107 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV5_TURN1",
+  "ticket": "c343df61a96a433a8f22251644cd5ff3",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "cf63e66807b10a5c4c54ac2f646093a355e2152c69e04d7b3b56ad2ee926ee94",
+  "case": "dev5_turn1",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS female_dogs_treated FROM Dogs d WHERE lower(trim(d.gender)) IN ('f','female') AND EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id)",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "female_dogs_treated"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "ask_user",
+      "sql": "",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        }
+      ],
+      "note": "Is female coded as `0` or `1` in the Dogs table?",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外",
+      "reference_rows": [],
+      "rows": 0,
+      "columns": [],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "答后补问",
+      "action": "submit_answer",
+      "sql": "SELECT gender AS gender_code, SUM(CASE WHEN EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id) THEN 1 ELSE 0 END) AS treated_dogs FROM Dogs d GROUP BY gender ORDER BY gender",
+      "questions": [
+        {
+          "id": "dev5_turn1",
+          "user": "how many female dogs have gone through treatment"
+        }
+      ],
+      "note": "Each dog with at least one treatment is counted once. The database does not identify which gender code means female.",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。现行题单外",
+      "reference_rows": [],
+      "rows": 2,
+      "columns": [
+        "gender_code",
+        "treated_dogs"
+      ],
+      "first_rows": [
+        [
+          "0",
+          6
+        ],
+        [
+          "1",
+          3
+        ]
+      ],
+      "table_sha256": "607f6a512925cb642b0a86842998677305e97dc0691d48e321905c5cd857f62f",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 0,
+  "set_match": false,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

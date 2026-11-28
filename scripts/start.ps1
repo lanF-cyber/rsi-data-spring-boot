@@ -58,6 +58,7 @@ try {
     @($started | ForEach-Object { @{id=$_.Id; started=$_.StartTime.ToUniversalTime().Ticks.ToString()} }) |
         ConvertTo-Json | Set-Content -Encoding utf8NoBOM -LiteralPath $state
     Write-Host 'http://127.0.0.1:3000/harness/cases'
+    Write-Host 'http://127.0.0.1:3000/harness/studies'
     Write-Host 'http://127.0.0.1:3000/harness'
     Write-Host 'http://127.0.0.1:3000/harness/versions'
     Write-Host 'http://127.0.0.1:3000/harness/scope'

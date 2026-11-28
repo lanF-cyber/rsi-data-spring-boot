@@ -1,0 +1,72 @@
+{
+  "id": "dev150_turn3",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev150_turn1",
+          "user": "What are the regions that use English, please?"
+        },
+        {
+          "id": "dev150_turn2",
+          "user": "What are the regions that use Dutch, please?"
+        },
+        {
+          "id": "dev150_turn3",
+          "user": "Among countries in those regions with a recorded Dutch language entry, list their distinct national life expectancy values."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT c.LifeExpectancy FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE c.Region IN ('Caribbean','North America','Western Europe') AND l.Language='Dutch' AND c.LifeExpectancy IS NOT NULL ORDER BY c.LifeExpectancy",
+      "references": [
+        "SELECT DISTINCT T1.LifeExpectancy FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"Dutch\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "LifeExpectancy"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            74.7
+          ],
+          [
+            77.8
+          ],
+          [
+            78.3
+          ]
+        ],
+        "table_sha256": "c721090470ea3c222cb926b92e67e334d976f0e94b383f449b7fc28ff6930877",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "LifeExpectancy"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              78.4
+            ],
+            [
+              74.7
+            ],
+            [
+              77.8
+            ]
+          ],
+          "table_sha256": "92209e8cfb36cf5ee44329a193cf85d9d374ea05c2d9c25c41ecc58a8af7b69b"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,71 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV186_TURN2",
+  "ticket": "148b2cd2fe6a44e090a31476460ed7b6",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "b89292d09dfae7563fc1f81ba27d91fd52069e3235a8cb74f3cbc02579ca3664",
+  "case": "dev186_turn2",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(v.Name) AS Name, v.ID AS Visitor_ID, v.Age FROM visitor v JOIN visit r ON CAST(r.visitor_ID AS INTEGER)=v.ID GROUP BY v.ID,v.Name,v.Age HAVING COUNT(*)>1 ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev186_turn1",
+          "user": "List the names of visitors who have more than one recorded museum visit in total, across any museums."
+        },
+        {
+          "id": "dev186_turn2",
+          "user": "For those visitors, list their names, visitor IDs and ages."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "Name",
+        "Visitor_ID",
+        "Age"
+      ],
+      "first_rows": [
+        [
+          "Arjen Robben",
+          3,
+          27
+        ],
+        [
+          "Fernando Gago",
+          5,
+          36
+        ],
+        [
+          "Rafael van der Vaart",
+          6,
+          25
+        ]
+      ],
+      "table_sha256": "008636d97c079241660136bbbba1b768e64121a22063b6b701d80275214ec36a",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

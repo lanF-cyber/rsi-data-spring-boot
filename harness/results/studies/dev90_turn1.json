@@ -1,0 +1,143 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV90_TURN1",
+  "ticket": "c3d0cd5e6cb74f96a4628a1c7d771496",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "8af92985b258bc41145c790337f069205238eeafba921df001128e5c0417d31b",
+  "case": "dev90_turn1",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COALESCE(MAX(transcript_count), 0) AS max_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id)",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "max_distinct_transcripts"
+      ],
+      "first_rows": [
+        [
+          4
+        ]
+      ],
+      "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT COALESCE(MAX(n),0) AS max_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS n FROM Transcript_Contents GROUP BY student_course_id)",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        }
+      ],
+      "note": "This is the maximum observed in the database.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "max_distinct_transcripts"
+      ],
+      "first_rows": [
+        [
+          4
+        ]
+      ],
+      "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COALESCE(MAX(transcript_count), 0) AS max_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id)",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        }
+      ],
+      "note": "This is the maximum observed in the database.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "max_distinct_transcripts"
+      ],
+      "first_rows": [
+        [
+          4
+        ]
+      ],
+      "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT MAX(transcript_count) AS max_transcripts FROM (SELECT student_course_id, COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id)",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        }
+      ],
+      "note": "This is the maximum observed in the database.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "max_transcripts"
+      ],
+      "first_rows": [
+        [
+          4
+        ]
+      ],
+      "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 4,
+  "graded": 4,
+  "set_match": true,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

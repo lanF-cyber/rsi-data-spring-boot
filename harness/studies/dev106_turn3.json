@@ -1,0 +1,355 @@
+{
+  "id": "dev106_turn3",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · ee66af08814252a29fa3a57a87c0efaf",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, SUM(Population) AS TotalPopulation FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "TotalPopulation"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            3947000
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            1972000
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            82516000
+          ]
+        ],
+        "table_sha256": "c12731de070433db26ee8893972db27b6b0110c640293bdc55577632133c9f81",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( Population )",
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              3947000,
+              "Commonwealth of the US"
+            ],
+            [
+              1972000,
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              82516000,
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "84cd0e90ff34d3d92261411812f20baa3fa1c2edbd30372d19f5113334a3aaf8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 5dbdec85085b5a3c8722a65866d7762f",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, SUM(Population) AS TotalPopulation FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "TotalPopulation"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            3947000
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            1972000
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            82516000
+          ]
+        ],
+        "table_sha256": "c12731de070433db26ee8893972db27b6b0110c640293bdc55577632133c9f81",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( Population )",
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              3947000,
+              "Commonwealth of the US"
+            ],
+            [
+              1972000,
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              82516000,
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "84cd0e90ff34d3d92261411812f20baa3fa1c2edbd30372d19f5113334a3aaf8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, SUM(Population) AS TotalPopulation FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": true,
+      "note": "Population is summed across all countries and territories in each qualifying government form.",
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "TotalPopulation"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            3947000
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            1972000
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            82516000
+          ]
+        ],
+        "table_sha256": "c12731de070433db26ee8893972db27b6b0110c640293bdc55577632133c9f81",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( Population )",
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              3947000,
+              "Commonwealth of the US"
+            ],
+            [
+              1972000,
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              82516000,
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "84cd0e90ff34d3d92261411812f20baa3fa1c2edbd30372d19f5113334a3aaf8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, SUM(Population) AS TotalPopulation FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72",
+      "references": [
+        "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": true,
+      "note": "Total population of all countries and territories in each qualifying government form.",
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "TotalPopulation"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            3947000
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            1972000
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            82516000
+          ]
+        ],
+        "table_sha256": "c12731de070433db26ee8893972db27b6b0110c640293bdc55577632133c9f81",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( Population )",
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              3947000,
+              "Commonwealth of the US"
+            ],
+            [
+              1972000,
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              82516000,
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "84cd0e90ff34d3d92261411812f20baa3fa1c2edbd30372d19f5113334a3aaf8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        },
+        {
+          "id": "dev106_turn3",
+          "user": "What is the population of each of those?"
+        }
+      ],
+      "action": "ask_user",
+      "sql": "",
+      "references": [
+        "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": false,
+      "note": "Do you want the total population for each of those government forms, or the population of each country under those forms?",
+      "verified": {
+        "columns": [],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( Population )",
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              3947000,
+              "Commonwealth of the US"
+            ],
+            [
+              1972000,
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              82516000,
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "84cd0e90ff34d3d92261411812f20baa3fa1c2edbd30372d19f5113334a3aaf8"
+        }
+      ],
+      "analysis": "历史动作为 ask_user，没有提交查询表。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

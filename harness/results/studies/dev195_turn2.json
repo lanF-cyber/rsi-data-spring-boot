@@ -1,0 +1,57 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV195_TURN2",
+  "ticket": "9637ba86a8ef46ccaaf0c1395478a3f6",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "78ced7aa276beddfe1d677d5ae47b4e6fc6be62de7c8790a5bfd8eb4c73535dc",
+  "case": "dev195_turn2",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT Hometown FROM teacher WHERE Name = 'Vicente Carretero' AND CAST(Age AS INTEGER) = (SELECT MIN(CAST(Age AS INTEGER)) FROM teacher)",
+      "questions": [
+        {
+          "id": "dev195_turn1",
+          "user": "Who is the youngest teacher?"
+        },
+        {
+          "id": "dev195_turn2",
+          "user": "What is his hometown?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Hometown"
+      ],
+      "first_rows": [
+        [
+          "Farnworth Municipal Borough"
+        ]
+      ],
+      "table_sha256": "3f2a5bf613cd68efc7db4ce59851c01f2ac352f0c0fb64b21018e565fe6aa7d6",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

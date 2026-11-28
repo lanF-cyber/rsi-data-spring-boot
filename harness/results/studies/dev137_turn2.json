@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV137_TURN2",
+  "ticket": "d689429fd1154894b4119017c4223835",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "2ef81fba754fecea3a5cd3ad7d53302e6b611d5c915f5e0d8ded4d442efe7620",
+  "case": "dev137_turn2",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 4611001922cf59e394dc34a47e2bc0a3",
+      "action": "submit_answer",
+      "sql": "SELECT uid AS airline_id FROM airlines WHERE Airline = 'United Airlines'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        },
+        {
+          "id": "dev137_turn2",
+          "user": "What is the airline ID of United Airlines?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airline_id"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · a6b4f68267e45fb19b029839ae428016",
+      "action": "submit_answer",
+      "sql": "SELECT uid AS airline_id FROM airlines WHERE Airline = 'United Airlines'",
+      "questions": [
+        {
+          "id": "dev137_turn1",
+          "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+        },
+        {
+          "id": "dev137_turn2",
+          "user": "What is the airline ID of United Airlines?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "airline_id"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

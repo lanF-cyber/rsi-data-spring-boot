@@ -1,0 +1,65 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV76_TURN3",
+  "ticket": "3e4c52d33bab44ab9f0a22af78afb71d",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "f7602dd345eb63dda413f3dd155f5398431ccb31c2b5623fde3bc9bd582c8576",
+  "case": "dev76_turn3",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students WHERE student_id = 9",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "first_name",
+        "middle_name",
+        "last_name"
+      ],
+      "first_rows": [
+        [
+          "Reva",
+          "Golda",
+          "Osinski"
+        ]
+      ],
+      "table_sha256": "7ce00d05504d1a193ced08701581e725957316adbae0651436ca5600eae74cd8",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

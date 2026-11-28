@@ -1,0 +1,52 @@
+{
+  "id": "dev195_turn1",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev195_turn1",
+          "user": "Who is the youngest teacher?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM teacher WHERE CAST(Age AS INTEGER) = (SELECT MIN(CAST(Age AS INTEGER)) FROM teacher)",
+      "references": [
+        "select name from teacher order by Age asc limit 1"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Vicente Carretero"
+          ]
+        ],
+        "table_sha256": "2da0e571649cbcfd0f97273be1feec07bdd8f093e5e52e1a44d95e45540a134b",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Vicente Carretero"
+            ]
+          ],
+          "table_sha256": "2da0e571649cbcfd0f97273be1feec07bdd8f093e5e52e1a44d95e45540a134b"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

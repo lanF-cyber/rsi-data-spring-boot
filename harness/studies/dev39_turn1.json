@@ -1,0 +1,108 @@
+{
+  "id": "dev39_turn1",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 6d21e4602bdd50989fa0a19118bfb7f9",
+      "questions": [
+        {
+          "id": "dev39_turn1",
+          "user": "Show the name of the teacher for the math course please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Name FROM course c JOIN course_arrange a ON a.Course_ID=c.Course_ID JOIN teacher t ON t.Teacher_ID=a.Teacher_ID WHERE c.Course = 'math' COLLATE NOCASE",
+      "references": [
+        "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID WHERE T2.Course   =   \"Math\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Kearsley Brown"
+          ],
+          [
+            "Vicente Carretero"
+          ]
+        ],
+        "table_sha256": "1a8a7120822e4caa1153c50150397aee5b9ffe9e174f2f44f6f1e6b65eb01f80",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Kearsley Brown"
+            ],
+            [
+              "Vicente Carretero"
+            ]
+          ],
+          "table_sha256": "1a8a7120822e4caa1153c50150397aee5b9ffe9e174f2f44f6f1e6b65eb01f80"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 6ea4dac2b2d350c2aaa30e23abf7e9a8",
+      "questions": [
+        {
+          "id": "dev39_turn1",
+          "user": "Show the name of the teacher for the math course please?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT t.Name FROM course c JOIN course_arrange a ON a.Course_ID=c.Course_ID JOIN teacher t ON t.Teacher_ID=a.Teacher_ID WHERE trim(c.Course) COLLATE NOCASE IN ('math','mathematics');",
+      "references": [
+        "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID WHERE T2.Course   =   \"Math\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Kearsley Brown"
+          ],
+          [
+            "Vicente Carretero"
+          ]
+        ],
+        "table_sha256": "1a8a7120822e4caa1153c50150397aee5b9ffe9e174f2f44f6f1e6b65eb01f80",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Kearsley Brown"
+            ],
+            [
+              "Vicente Carretero"
+            ]
+          ],
+          "table_sha256": "1a8a7120822e4caa1153c50150397aee5b9ffe9e174f2f44f6f1e6b65eb01f80"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,137 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV252_TURN5",
+  "ticket": "2b557565910b41c3a945b800948e8ec2",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "04c357a571db6d071afbbc107ad617d1b9246e0642c0ae1dad3b8135bfef84ab",
+  "case": "dev252_turn5",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.last_name) AS last_name, AVG(r.ranking) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' WHERE p.hand = 'L' GROUP BY p.player_id ORDER BY last_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        },
+        {
+          "id": "dev252_turn4",
+          "user": "Could you just show their last names, please?"
+        },
+        {
+          "id": "dev252_turn5",
+          "user": "Would you also add in their rankings?",
+          "follow": "Their average rankings."
+        }
+      ],
+      "note": "Each average uses all recorded rankings for that player. NULL means no ranking records.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        487
+      ],
+      "rows": 487,
+      "columns": [
+        "last_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Ababii",
+          null
+        ],
+        [
+          "Abaeva",
+          null
+        ],
+        [
+          "Able",
+          null
+        ]
+      ],
+      "table_sha256": "fba394892a54c1096367bfc3d07d4470af5efdd01a03f3303fb1ff8d1ebb9ac5",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验/dev252全段 · dev252-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT p.last_name, AVG(NULLIF(TRIM(r.ranking), '')) AS average_ranking FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' WHERE TRIM(p.hand) = 'L' GROUP BY p.player_id ORDER BY p.first_name, p.last_name, p.player_id",
+      "questions": [
+        {
+          "id": "dev252_turn1",
+          "user": "Could you list the average ranking for each player with their first name?"
+        },
+        {
+          "id": "dev252_turn2",
+          "user": "Could you add in their last names please?"
+        },
+        {
+          "id": "dev252_turn3",
+          "user": "For all left-handed players with hand code L, return the first and last names in separate columns."
+        },
+        {
+          "id": "dev252_turn4",
+          "user": "Could you just show their last names, please?"
+        },
+        {
+          "id": "dev252_turn5",
+          "user": "Would you also add in their rankings?",
+          "follow": "Their average rankings."
+        }
+      ],
+      "note": "All left-handed players are included, with a blank average for those without usable ranking data.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        487
+      ],
+      "rows": 487,
+      "columns": [
+        "last_name",
+        "average_ranking"
+      ],
+      "first_rows": [
+        [
+          "Chouhan",
+          null
+        ],
+        [
+          "Eskenazi",
+          null
+        ],
+        [
+          "Chen",
+          null
+        ]
+      ],
+      "table_sha256": "b4f0b99a96487e93c8934b8192192b52fd11def1fc84c1f0e658808f9f6f04a2",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 974,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

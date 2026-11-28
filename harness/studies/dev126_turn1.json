@@ -1,0 +1,58 @@
+{
+  "id": "dev126_turn1",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev126_turn1",
+          "user": "Which country tv channels some cartoon written by todd casey?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT t.Country FROM TV_Channel t JOIN Cartoon c ON c.Channel=t.id WHERE lower(c.Written_by) LIKE '%todd casey%'",
+      "references": [
+        "SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id  =  T2.Channel WHERE T2.written_by   =   'Todd Casey'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Country"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "United Kingdom"
+          ],
+          [
+            "Italy"
+          ]
+        ],
+        "table_sha256": "3fa422f49aa3a94b24d7bccf92d1e23716bbdda3babaa057a6572d236be44dd8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Country"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "United Kingdom"
+            ],
+            [
+              "Italy"
+            ]
+          ],
+          "table_sha256": "3fa422f49aa3a94b24d7bccf92d1e23716bbdda3babaa057a6572d236be44dd8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

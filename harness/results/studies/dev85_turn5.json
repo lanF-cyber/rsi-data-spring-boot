@@ -1,0 +1,115 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV85_TURN5",
+  "ticket": "b3153d4590dc4bcfa78b55786e8fd64f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "1fdfbd4f66f1e1faed2005f5e51f35b6f0bcc345eb65b5a509153e0bb390ad06",
+  "case": "dev85_turn5",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership > 4",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        },
+        {
+          "id": "dev85_turn4",
+          "user": "What is the age of membership level 8?"
+        },
+        {
+          "id": "dev85_turn5",
+          "user": "how many persons who have membership level greater than 4?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "visitor_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS visitor_count FROM visitor WHERE Level_of_membership > 4",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        },
+        {
+          "id": "dev85_turn4",
+          "user": "What is the age of membership level 8?"
+        },
+        {
+          "id": "dev85_turn5",
+          "user": "how many persons who have membership level greater than 4?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "visitor_count"
+      ],
+      "first_rows": [
+        [
+          3
+        ]
+      ],
+      "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

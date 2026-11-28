@@ -1,0 +1,203 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV238_TURN1",
+  "ticket": "850a76851bc1461aa2321bcae1d2df47",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "424148bece8adfbc7b4d5d3f493b89d215252030a117377ff7d2da4e66ad75e0",
+  "case": "dev238_turn1",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · e15a77f818de57debb8add9897ef2026",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS dogs_without_treatment FROM Dogs AS d WHERE NOT EXISTS (SELECT 1 FROM Treatments AS t WHERE t.dog_id = d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 62911742da7a54d4a72d30b488c74263",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS dogs_without_treatment FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id = d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev238-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS dogs_without_treatment FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id = d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev238-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS dogs_without_treatment FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id=d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS dogs_without_treatment FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id = d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS dogs_without_treatment FROM Dogs d WHERE NOT EXISTS (SELECT 1 FROM Treatments t WHERE t.dog_id = d.dog_id)",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "dogs_without_treatment"
+      ],
+      "first_rows": [
+        [
+          6
+        ]
+      ],
+      "table_sha256": "a9aa85acf18adf4f2e42f1cb876a854cf82b70587922457d888db0e2df100099",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 6,
+  "graded": 6,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

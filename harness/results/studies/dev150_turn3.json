@@ -1,0 +1,67 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV150_TURN3",
+  "ticket": "57adb849f77c48c7b27670bc65517573",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "1b45f7b5e424559d32100f11ce2c513edaa2427576b8572ddb0ccfcbd93a597d",
+  "case": "dev150_turn3",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT c.LifeExpectancy FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE c.Region IN ('Caribbean','North America','Western Europe') AND l.Language='Dutch' AND c.LifeExpectancy IS NOT NULL ORDER BY c.LifeExpectancy",
+      "questions": [
+        {
+          "id": "dev150_turn1",
+          "user": "What are the regions that use English, please?"
+        },
+        {
+          "id": "dev150_turn2",
+          "user": "What are the regions that use Dutch, please?"
+        },
+        {
+          "id": "dev150_turn3",
+          "user": "Among countries in those regions with a recorded Dutch language entry, list their distinct national life expectancy values."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "LifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          74.7
+        ],
+        [
+          77.8
+        ],
+        [
+          78.3
+        ]
+      ],
+      "table_sha256": "c721090470ea3c222cb926b92e67e334d976f0e94b383f449b7fc28ff6930877",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 5,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

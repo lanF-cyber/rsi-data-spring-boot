@@ -1,0 +1,68 @@
+{
+  "id": "dev118_turn5",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        },
+        {
+          "id": "dev118_turn2",
+          "user": "What is the official language in Belgium?"
+        },
+        {
+          "id": "dev118_turn3",
+          "user": "What are the countries where arabic language is spoken"
+        },
+        {
+          "id": "dev118_turn4",
+          "user": "Please tell me all the languages spoken in Egypt."
+        },
+        {
+          "id": "dev118_turn5",
+          "user": "Can you tell me the number of countries where Arabic is the official language."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT CountryCode) AS country_count FROM countrylanguage WHERE Language='Arabic' AND IsOfficial='T'",
+      "references": [
+        "SELECT count ( T1.name )  FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T2.Language  =  \"Arabic\" and T2.isOfficial  =  \"T\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "country_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            22
+          ]
+        ],
+        "table_sha256": "570e59f0f75c2522415e145e6f64a95a0a4ce65729f7e71e517a4cd71ff4c467",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( T1.name )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              22
+            ]
+          ],
+          "table_sha256": "570e59f0f75c2522415e145e6f64a95a0a4ce65729f7e71e517a4cd71ff4c467"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

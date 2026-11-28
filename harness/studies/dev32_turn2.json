@@ -1,0 +1,104 @@
+{
+  "id": "dev32_turn2",
+  "database": "wta_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev32_turn1",
+          "user": "What is the average age of the losers from all matches?"
+        },
+        {
+          "id": "dev32_turn2",
+          "user": "What about the average age of the winners from all matches?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT AVG(winner_age) AS average_winner_age FROM matches",
+      "references": [
+        "SELECT avg ( winner_age )   FROM matches"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "average_winner_age"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            27.062177773183812
+          ]
+        ],
+        "table_sha256": "18a4f669ffb7abb5538eef7a08c3153f5de5d50aff22b70e1674fd897ec597b2",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( winner_age )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              27.062177773183812
+            ]
+          ],
+          "table_sha256": "18a4f669ffb7abb5538eef7a08c3153f5de5d50aff22b70e1674fd897ec597b2"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev32_turn1",
+          "user": "What is the average age of the losers from all matches?"
+        },
+        {
+          "id": "dev32_turn2",
+          "user": "What about the average age of the winners from all matches?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT AVG(NULLIF(winner_age, '')) AS average_winner_age FROM matches",
+      "references": [
+        "SELECT avg ( winner_age )   FROM matches"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "average_winner_age"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            27.062177773183812
+          ]
+        ],
+        "table_sha256": "18a4f669ffb7abb5538eef7a08c3153f5de5d50aff22b70e1674fd897ec597b2",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( winner_age )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              27.062177773183812
+            ]
+          ],
+          "table_sha256": "18a4f669ffb7abb5538eef7a08c3153f5de5d50aff22b70e1674fd897ec597b2"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

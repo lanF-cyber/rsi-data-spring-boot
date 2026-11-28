@@ -1,0 +1,87 @@
+{
+  "case": 14,
+  "question_id": "dev137_turn1",
+  "database": "flight_2",
+  "questions": [
+    {
+      "id": "dev137_turn1",
+      "user": "How many 'United Airlines' flights go to the Airport 'ASY'?"
+    }
+  ],
+  "before": {
+    "ticket": "4611001922cf59e394dc34a47e2bc0a3",
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights AS f JOIN airlines AS a ON a.uid = f.Airline WHERE a.Airline = 'United Airlines' AND f.DestAirport = 'ASY'",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，使用对应 CoSQL 原始 SQLite 数据库。",
+    "sql": [
+      "SELECT COUNT(*) FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE l.Airline = 'United Airlines' AND TRIM(f.DestAirport) = 'ASY'"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": true,
+    "after_passed": false
+  },
+  "title": "统计联合航空飞往 ASY 的航班",
+  "reason": "用户给定联合航空和目的地 ASY。航司可以直接匹配，但目的地代码包含空格。修正查询保留航司筛选，并在比较前去除目的地代码两端的空格。",
+  "result_summary": "联合航空飞往 ASY 的航班数由 0 班变为 1 班。",
+  "flow": "@training.cosql/FLOW_CASE14",
+  "live": {
+    "mode": "live",
+    "ticket": "8329f3e3b3b940f4a3ba0f892178fd64",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE TRIM(a.Airline) = 'United Airlines' AND TRIM(f.DestAirport) = 'ASY'",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        1
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many"
+    },
+    "output_span": ""
+  },
+  "replay": {
+    "mode": "replay",
+    "ticket": "0a8ebc0bdee843b5abe4f28b8350ce42",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY'",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        1
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many"
+    },
+    "output_span": ""
+  }
+}

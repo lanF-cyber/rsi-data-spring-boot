@@ -1,0 +1,57 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV112_TURN2",
+  "ticket": "a5939745d2c74e0ab9de59e91f03f4f8",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "81fe9b00673a56d91313bd49aa6c44113a1b320c1c60b1b06f71bdfc62155cfa",
+  "case": "dev112_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT Continent FROM country WHERE Name = 'Aruba'",
+      "questions": [
+        {
+          "id": "dev112_turn1",
+          "user": "List African countries whose population is smaller than the population of at least one Asian country."
+        },
+        {
+          "id": "dev112_turn2",
+          "user": "FROM WHICH CONTINENT IS ARUBA"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Continent"
+      ],
+      "first_rows": [
+        [
+          "North America"
+        ]
+      ],
+      "table_sha256": "6b1bf658dce35e6e9f94a32775a0b35f3bba64977669f172d7c37dfe84096639",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

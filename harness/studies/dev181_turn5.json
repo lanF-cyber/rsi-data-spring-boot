@@ -1,0 +1,153 @@
+{
+  "id": "dev181_turn5",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev181_turn1",
+          "user": "Can you please tell me the language used on the least number of TV Channels?"
+        },
+        {
+          "id": "dev181_turn2",
+          "user": "What language is used on the most number of TV channels?"
+        },
+        {
+          "id": "dev181_turn3",
+          "user": "What is the most common content of those TV channels?"
+        },
+        {
+          "id": "dev181_turn4",
+          "user": "What is the least common content?"
+        },
+        {
+          "id": "dev181_turn5",
+          "user": "Can you please tell me the series name of those TV Channels?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT series_name FROM TV_Channel WHERE Language = 'Italian' AND Content = 'music' ORDER BY series_name",
+      "references": [
+        "WITH language_counts AS (\n    SELECT Language, COUNT(*) AS n FROM TV_Channel GROUP BY Language\n)\nSELECT t.series_name\nFROM TV_Channel AS t\nJOIN language_counts AS c ON c.Language = t.Language\nWHERE c.n = (SELECT MAX(n) FROM language_counts)"
+      ],
+      "historical_match": true,
+      "note": "Italian-language TV channels with music content.",
+      "verified": {
+        "columns": [
+          "series_name"
+        ],
+        "rows": 12,
+        "first_rows": [
+          [
+            "Classica"
+          ],
+          [
+            "Hip Hop TV"
+          ],
+          [
+            "MTV Classic"
+          ]
+        ],
+        "table_sha256": "339d15d2834a793978788441ef7cc23f3a5a555dc7a4f3176d77848b15655b49",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "series_name"
+          ],
+          "rows": 12,
+          "first_rows": [
+            [
+              "Sky Radio"
+            ],
+            [
+              "Sky Music"
+            ],
+            [
+              "Music Box Italia"
+            ]
+          ],
+          "table_sha256": "244475047cbc0972d274492d6aebdf10e6749243958ba822ad6120fafd6db4ae"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev181_turn1",
+          "user": "Can you please tell me the language used on the least number of TV Channels?"
+        },
+        {
+          "id": "dev181_turn2",
+          "user": "What language is used on the most number of TV channels?"
+        },
+        {
+          "id": "dev181_turn3",
+          "user": "What is the most common content of those TV channels?"
+        },
+        {
+          "id": "dev181_turn4",
+          "user": "What is the least common content?"
+        },
+        {
+          "id": "dev181_turn5",
+          "user": "Can you please tell me the series name of those TV Channels?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT series_name FROM TV_Channel WHERE Language = 'Italian' AND Content = 'music'",
+      "references": [
+        "WITH language_counts AS (\n    SELECT Language, COUNT(*) AS n FROM TV_Channel GROUP BY Language\n)\nSELECT t.series_name\nFROM TV_Channel AS t\nJOIN language_counts AS c ON c.Language = t.Language\nWHERE c.n = (SELECT MAX(n) FROM language_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "series_name"
+        ],
+        "rows": 12,
+        "first_rows": [
+          [
+            "Sky Radio"
+          ],
+          [
+            "Sky Music"
+          ],
+          [
+            "Music Box Italia"
+          ]
+        ],
+        "table_sha256": "244475047cbc0972d274492d6aebdf10e6749243958ba822ad6120fafd6db4ae",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "series_name"
+          ],
+          "rows": 12,
+          "first_rows": [
+            [
+              "Sky Radio"
+            ],
+            [
+              "Sky Music"
+            ],
+            [
+              "Music Box Italia"
+            ]
+          ],
+          "table_sha256": "244475047cbc0972d274492d6aebdf10e6749243958ba822ad6120fafd6db4ae"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

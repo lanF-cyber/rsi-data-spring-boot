@@ -1,0 +1,89 @@
+{
+  "id": "dev134_turn4",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev134_turn1",
+          "user": "who are the students enrolled in 2 degree programs in one semester?"
+        },
+        {
+          "id": "dev134_turn2",
+          "user": "what are their student_id?"
+        },
+        {
+          "id": "dev134_turn3",
+          "user": "what is student_id 4 email address"
+        },
+        {
+          "id": "dev134_turn4",
+          "user": "what is Timothy Anna Ward's date first registered?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT date_first_registered FROM Students WHERE first_name = 'Timothy' COLLATE NOCASE AND middle_name = 'Anna' COLLATE NOCASE AND last_name = 'Ward' COLLATE NOCASE",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "date_first_registered"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev134_turn1",
+          "user": "who are the students enrolled in 2 degree programs in one semester?"
+        },
+        {
+          "id": "dev134_turn2",
+          "user": "what are their student_id?"
+        },
+        {
+          "id": "dev134_turn3",
+          "user": "what is student_id 4 email address"
+        },
+        {
+          "id": "dev134_turn4",
+          "user": "what is Timothy Anna Ward's date first registered?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT date_first_registered FROM Students WHERE first_name = 'Timmothy' AND middle_name = 'Anna' AND last_name = 'Ward'",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "note": "The first name is spelled “Timmothy” in the database.",
+      "verified": {
+        "columns": [
+          "date_first_registered"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "1971-02-05 07:28:23"
+          ]
+        ],
+        "table_sha256": "c9da422d8ae7e33e4e8d56e0d0c855ac49e51d9559699df36bbb0aa0ec549f74",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

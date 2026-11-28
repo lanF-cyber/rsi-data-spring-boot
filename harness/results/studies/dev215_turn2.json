@@ -1,0 +1,57 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV215_TURN2",
+  "ticket": "cb1821cd374d4d5db6d2220bd14f0ac3",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "04b60e06da536cd0c3cf4f131003a8bd8d7358eab8e584f8ed8346281f558da1",
+  "case": "dev215_turn2",
+  "database": "concert_singer",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS us_singers FROM singer WHERE trim(Country) = 'United States'",
+      "questions": [
+        {
+          "id": "dev215_turn1",
+          "user": "what is the age of Joe sharp"
+        },
+        {
+          "id": "dev215_turn2",
+          "user": "How many US Singers?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "us_singers"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

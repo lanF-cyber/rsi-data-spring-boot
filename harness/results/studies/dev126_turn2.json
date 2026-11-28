@@ -1,0 +1,60 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV126_TURN2",
+  "ticket": "385b4f829e3a412b80fc3b840993e171",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "650b7f57e70d183e77fe3d1df309208ec06c468b911ad2b4adc2f76e235428a6",
+  "case": "dev126_turn2",
+  "database": "tvshow",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT Title FROM Cartoon WHERE lower(Written_by) LIKE '%todd casey%'",
+      "questions": [
+        {
+          "id": "dev126_turn1",
+          "user": "Which country tv channels some cartoon written by todd casey?"
+        },
+        {
+          "id": "dev126_turn2",
+          "user": "What is the title of cartoon written by todd casey?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Title"
+      ],
+      "first_rows": [
+        [
+          "Enter the Outsiders!"
+        ],
+        [
+          "Return of the Fearsome Fangs!"
+        ]
+      ],
+      "table_sha256": "1025d034f4295b752ed125d7a205e608d4dbe4a6499b3726accdc2e3fa49d89a",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

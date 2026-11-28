@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV243_TURN3",
+  "ticket": "73ebba6d73c54642b0df721afdec5440",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "c55ef177bf991947a02afdb44d29795c3e405fc4d556c45a040d6fa190a85fb9",
+  "case": "dev243_turn3",
+  "database": "cre_Doc_Template_Mgt",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Paragraph_Text FROM Paragraphs WHERE Other_Details IS NOT NULL AND Other_Details <> 'NULL'",
+      "questions": [
+        {
+          "id": "dev243_turn1",
+          "user": "Hello!  How are you?  First, I'll start with a straightforward request...  Can you show me all document IDs and their corresponding document names and number of paragraphs?"
+        },
+        {
+          "id": "dev243_turn2",
+          "user": "Okay...  I'll ask something different.  Can you show me a list of all of the paragraph text values?"
+        },
+        {
+          "id": "dev243_turn3",
+          "user": "Thanks!  Can you filter this list to show the Paragraph_Texts which have something other than \"NULL\" as the Other Details?"
+        }
+      ],
+      "note": "No paragraphs match: Other Details is NULL for all 15 paragraphs.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        0
+      ],
+      "rows": 0,
+      "columns": [
+        "Paragraph_Text"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Paragraph_Text FROM Paragraphs WHERE Other_Details IS NOT NULL ORDER BY Paragraph_ID",
+      "questions": [
+        {
+          "id": "dev243_turn1",
+          "user": "Hello!  How are you?  First, I'll start with a straightforward request...  Can you show me all document IDs and their corresponding document names and number of paragraphs?"
+        },
+        {
+          "id": "dev243_turn2",
+          "user": "Okay...  I'll ask something different.  Can you show me a list of all of the paragraph text values?"
+        },
+        {
+          "id": "dev243_turn3",
+          "user": "Thanks!  Can you filter this list to show the Paragraph_Texts which have something other than \"NULL\" as the Other Details?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        0
+      ],
+      "rows": 0,
+      "columns": [
+        "Paragraph_Text"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 0,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

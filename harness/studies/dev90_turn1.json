@@ -1,0 +1,187 @@
+{
+  "id": "dev90_turn1",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COALESCE(MAX(transcript_count), 0) AS max_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id)",
+      "references": [
+        "SELECT count ( * )   FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "max_distinct_transcripts"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            4
+          ]
+        ],
+        "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              4
+            ]
+          ],
+          "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COALESCE(MAX(n),0) AS max_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS n FROM Transcript_Contents GROUP BY student_course_id)",
+      "references": [
+        "SELECT count ( * )   FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": null,
+      "note": "This is the maximum observed in the database.",
+      "verified": {
+        "columns": [
+          "max_distinct_transcripts"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            4
+          ]
+        ],
+        "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              4
+            ]
+          ],
+          "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · v3",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COALESCE(MAX(transcript_count), 0) AS max_distinct_transcripts FROM (SELECT COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id)",
+      "references": [
+        "SELECT count ( * )   FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "note": "This is the maximum observed in the database.",
+      "verified": {
+        "columns": [
+          "max_distinct_transcripts"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            4
+          ]
+        ],
+        "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              4
+            ]
+          ],
+          "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT MAX(transcript_count) AS max_transcripts FROM (SELECT student_course_id, COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id)",
+      "references": [
+        "SELECT count ( * )   FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+      ],
+      "historical_match": true,
+      "note": "This is the maximum observed in the database.",
+      "verified": {
+        "columns": [
+          "max_transcripts"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            4
+          ]
+        ],
+        "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              4
+            ]
+          ],
+          "table_sha256": "119b714d831408db2dfd9a9ccdade9ed156f595018f81525bcfe504b51097278"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

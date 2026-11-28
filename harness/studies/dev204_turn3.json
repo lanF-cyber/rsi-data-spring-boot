@@ -1,0 +1,178 @@
+{
+  "id": "dev204_turn3",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        },
+        {
+          "id": "dev204_turn3",
+          "user": "Which airlines have flight from CVO?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT a.Airline FROM airlines a WHERE EXISTS (SELECT 1 FROM flights f WHERE f.Airline = a.uid AND f.SourceAirport = 'CVO')",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        },
+        {
+          "id": "dev204_turn3",
+          "user": "Which airlines have flight from CVO?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT a.Airline FROM airlines AS a WHERE EXISTS (SELECT 1 FROM flights AS f WHERE f.Airline = a.uid AND f.SourceAirport = ' CVO')",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 11,
+        "first_rows": [
+          [
+            "United Airlines"
+          ],
+          [
+            "US Airways"
+          ],
+          [
+            "Delta Airlines"
+          ]
+        ],
+        "table_sha256": "398145fced248d85d2dc7fd93bcbf0277496a04169fabd46da92c4b80999e828",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        },
+        {
+          "id": "dev204_turn3",
+          "user": "Which airlines have flight from CVO?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline AS airline FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE TRIM(f.SourceAirport)='CVO' ORDER BY airline",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "airline"
+        ],
+        "rows": 11,
+        "first_rows": [
+          [
+            "AirTran Airways"
+          ],
+          [
+            "Allegiant Air"
+          ],
+          [
+            "American Airlines"
+          ]
+        ],
+        "table_sha256": "8067525259d942e08a871340a47df8f5f4c885e0f1a9131ae59b694f6f58795a",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev204_turn1",
+          "user": "Find Flight from CVO to SNA"
+        },
+        {
+          "id": "dev204_turn2",
+          "user": "Flight from CVO to DFW"
+        },
+        {
+          "id": "dev204_turn3",
+          "user": "Which airlines have flight from CVO?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(a.Airline) AS airline_name, f.Airline AS airline_id FROM flights f LEFT JOIN airlines a ON a.uid=f.Airline WHERE TRIM(f.SourceAirport)='CVO' ORDER BY airline_name, airline_id",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "airline_name",
+          "airline_id"
+        ],
+        "rows": 11,
+        "first_rows": [
+          [
+            "AirTran Airways",
+            10
+          ],
+          [
+            "Allegiant Air",
+            11
+          ],
+          [
+            "American Airlines",
+            5
+          ]
+        ],
+        "table_sha256": "cf194dddaed02636d08138427c6e4192c1208c7e080523bdcf3f27b589f94a15",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "dev285_turn3",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev285_turn1",
+          "user": "how many course id numbers"
+        },
+        {
+          "id": "dev285_turn2",
+          "user": "what are the courses"
+        },
+        {
+          "id": "dev285_turn3",
+          "user": "How many teachers are listed in the teacher table, including those without a course assignment?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS teacher_count FROM teacher",
+      "references": [
+        "SELECT count ( Teacher_ID )  FROM teacher"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "teacher_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            7
+          ]
+        ],
+        "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( Teacher_ID )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              7
+            ]
+          ],
+          "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

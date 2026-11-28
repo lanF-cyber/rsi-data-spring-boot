@@ -10,7 +10,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures"
-DATABASES = json.loads((HERE / "data" / "manifest.json").read_bytes())
+CORE_DATABASES = json.loads((HERE / "data" / "manifest.json").read_bytes())
+STUDY_DATABASES = json.loads((HERE / "data" / "study-manifest.json").read_bytes())
+DATABASES = {**CORE_DATABASES, **STUDY_DATABASES}
 
 
 def digest(path):
@@ -21,13 +23,12 @@ def digest(path):
     return h.hexdigest()
 
 
-def databases(root=None):
+def databases(root=None, *, studies=False):
     """An explicit directory must contain originals. Populate the bundled cache atomically."""
     bundled = root is None
     root = Path(root or HERE.parent / ".rsi" / "database").expanduser().resolve()
-    if bundled:
-        archive = HERE / "data" / "cosql-original.zip"
-    for name, expected in DATABASES.items():
+    for name, expected in (DATABASES if studies else CORE_DATABASES).items():
+        archive = HERE / "data" / ("study-original.zip" if name in STUDY_DATABASES else "cosql-original.zip")
         relative = name + "/" + name + ".sqlite"
         target = root / relative
         if target.is_file() and digest(target) == expected:
@@ -51,4 +52,6 @@ def databases(root=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database-root", type=Path)
-    print(databases(parser.parse_args().database_root))
+    parser.add_argument("--studies", action="store_true", help="Include all databases used in the 4.2 study")
+    args = parser.parse_args()
+    print(databases(args.database_root, studies=args.studies))

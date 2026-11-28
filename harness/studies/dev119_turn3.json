@@ -1,0 +1,73 @@
+{
+  "id": "dev119_turn3",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev119_turn1",
+          "user": "What are the populations of every country in Africa?"
+        },
+        {
+          "id": "dev119_turn2",
+          "user": "What are the names and populations of every country in Asia?"
+        },
+        {
+          "id": "dev119_turn3",
+          "user": "List the Asian countries whose population is larger than that of at least one African country."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT a.Name AS Country FROM country a WHERE a.Continent='Asia' AND EXISTS (SELECT 1 FROM country f WHERE f.Continent='Africa' AND f.Population<a.Population) ORDER BY a.Name",
+      "references": [
+        "SELECT Name FROM country WHERE Continent   =   \"Asia\"  AND population  >   ( SELECT min ( population )  FROM country WHERE Continent   =   \"Africa\" ) "
+      ],
+      "historical_match": null,
+      "note": "The database classifies the British Indian Ocean Territory as part of Africa and records its population as 0, so every Asian country with a positive recorded population qualifies.",
+      "verified": {
+        "columns": [
+          "Country"
+        ],
+        "rows": 51,
+        "first_rows": [
+          [
+            "Afghanistan"
+          ],
+          [
+            "Armenia"
+          ],
+          [
+            "Azerbaijan"
+          ]
+        ],
+        "table_sha256": "7824c6ea8a6f74eb01754d2e18c815952203c7e428837f659ac4b18558fa92a8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 51,
+          "first_rows": [
+            [
+              "Afghanistan"
+            ],
+            [
+              "United Arab Emirates"
+            ],
+            [
+              "Armenia"
+            ]
+          ],
+          "table_sha256": "2ad1f98164ad88bb78f75e5fb471eb8b651472f8ee08b21b93a9ee67a2c5c83f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

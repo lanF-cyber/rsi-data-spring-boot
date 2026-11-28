@@ -1,0 +1,202 @@
+{
+  "id": "dev111_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 636d73688ecf595e9b0982470a996a62",
+      "questions": [
+        {
+          "id": "dev111_turn1",
+          "user": "How many flights are arriving in the city called Aberdeen?"
+        },
+        {
+          "id": "dev111_turn2",
+          "user": "How many flights are there departing Aberdeen?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airports a ON f.SourceAirport = a.AirportCode WHERE a.City = 'Aberdeen'",
+      "references": [
+        "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.SourceAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "flight_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              21
+            ]
+          ],
+          "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · f04cb4d3434e506c995bc30a23b2086c",
+      "questions": [
+        {
+          "id": "dev111_turn1",
+          "user": "How many flights are arriving in the city called Aberdeen?"
+        },
+        {
+          "id": "dev111_turn2",
+          "user": "How many flights are there departing Aberdeen?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND TRIM(a.City)='Aberdeen')",
+      "references": [
+        "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.SourceAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "departing_flights"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            21
+          ]
+        ],
+        "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              21
+            ]
+          ],
+          "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev111_turn1",
+          "user": "How many flights are arriving in the city called Aberdeen?"
+        },
+        {
+          "id": "dev111_turn2",
+          "user": "How many flights are there departing Aberdeen?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS departing_flights FROM flights f JOIN airports a ON f.SourceAirport = a.AirportCode WHERE a.City = 'Aberdeen'",
+      "references": [
+        "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.SourceAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+      ],
+      "historical_match": false,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "departing_flights"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            0
+          ]
+        ],
+        "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              21
+            ]
+          ],
+          "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf"
+        }
+      ],
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev111_turn1",
+          "user": "How many flights are arriving in the city called Aberdeen?"
+        },
+        {
+          "id": "dev111_turn2",
+          "user": "How many flights are there departing Aberdeen?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND a.City='Aberdeen ')",
+      "references": [
+        "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.SourceAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "departing_flights"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            21
+          ]
+        ],
+        "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              21
+            ]
+          ],
+          "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": 5,
+  "category": "专项问次"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "@training.cosql/FLOW_STUDY_DEV240_TURN3",
+  "name": "FLOW_STUDY_DEV240_TURN3",
+  "type": "flow",
+  "title": "How many students are in program 9",
+  "description": "student_transcripts_tracking · dev240_turn3",
+  "params": [
+    {"name": "caseInput", "title": "前端画布及运行参数", "type": "String", "notnull": true}
+  ],
+  "results": [
+    {"name": "result", "title": "验收回执", "type": "String", "notnull": true}
+  ],
+  "nodes": [
+    {
+      "id": "BIND",
+      "type": "event",
+      "title": "绑定案例的目标问次与画布",
+      "reference": "FLOW_CODE_COSQL_BIND_CASE",
+      "params": [
+        {"name": "caseInput", "title": "前端画布及运行参数", "type": "String", "notnull": true},
+        {"name": "expectedView", "title": "案例编号", "type": "String", "defaultValue": "study-dev240_turn3", "notnull": false},
+        {"name": "questionId", "title": "问次", "type": "String", "defaultValue": "dev240_turn3", "notnull": false},
+        {"name": "strategy", "title": "人工选择的流程", "type": "String", "defaultValue": "study", "notnull": false}
+      ],
+      "results": [
+        {"name": "structure", "title": "可执行画布", "type": "String", "notnull": true}
+      ]
+    },
+    {
+      "id": "RUN",
+      "type": "flow",
+      "title": "执行并核对原库回执",
+      "reference": "@training.cosql/FLOW_HARNESS",
+      "params": [
+        {"name": "structure", "title": "可执行画布", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "result", "title": "验收回执", "type": "String", "notnull": true}
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "BIND",
+      "condition": "true"
+    },
+    {
+      "source": "BIND",
+      "target": "RUN",
+      "condition": "true"
+    },
+    {
+      "source": "RUN",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

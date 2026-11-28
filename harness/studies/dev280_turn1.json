@@ -1,0 +1,52 @@
+{
+  "id": "dev280_turn1",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev280_turn1",
+          "user": "Which countries have television channels but none of their channels airs a cartoon written by Todd Casey?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT t.Country FROM TV_Channel t WHERE NULLIF(TRIM(t.Country),'') IS NOT NULL AND NOT EXISTS (SELECT 1 FROM TV_Channel c JOIN Cartoon a ON TRIM(a.Channel)=TRIM(c.id) WHERE TRIM(c.Country)=TRIM(t.Country) AND a.Written_by LIKE '%Todd Casey%') ORDER BY t.Country",
+      "references": [
+        "SELECT country FROM TV_Channel EXCEPT SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id  =  T2.Channel WHERE T2.written_by   =   'Todd Casey'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Country"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Poland"
+          ]
+        ],
+        "table_sha256": "9ff9dfdf6b207543aec73dd545816ad4ae4709633d211572e93f84a598325e9f",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Country"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Poland"
+            ]
+          ],
+          "table_sha256": "9ff9dfdf6b207543aec73dd545816ad4ae4709633d211572e93f84a598325e9f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

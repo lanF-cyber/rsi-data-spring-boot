@@ -1,0 +1,128 @@
+{
+  "id": "dev199_turn2",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev199_turn1",
+          "user": "Show me the date and id of the transcript with at least 2 course results."
+        },
+        {
+          "id": "dev199_turn2",
+          "user": "Show me other details of those transcripts"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT other_details FROM Transcripts WHERE transcript_id IN (5,6,8,15) ORDER BY transcript_id",
+      "references": [
+        "SELECT T2.other_details FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id   =   T2.transcript_id GROUP BY T1.transcript_id HAVING count ( * )    >=    2"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "other_details"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "table_sha256": "3fe7c7d958d4252d4d0b1c0f3a852e8097c134bf84f3b68b7c2dcc76d62bee62",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "other_details"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              null
+            ],
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ],
+          "table_sha256": "3fe7c7d958d4252d4d0b1c0f3a852e8097c134bf84f3b68b7c2dcc76d62bee62"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev199_turn1",
+          "user": "Show me the date and id of the transcript with at least 2 course results."
+        },
+        {
+          "id": "dev199_turn2",
+          "user": "Show me other details of those transcripts"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT other_details FROM Transcripts WHERE transcript_id IN (5, 6, 8, 15) ORDER BY transcript_id",
+      "references": [
+        "SELECT T2.other_details FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id   =   T2.transcript_id GROUP BY T1.transcript_id HAVING count ( * )    >=    2"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "other_details"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "table_sha256": "3fe7c7d958d4252d4d0b1c0f3a852e8097c134bf84f3b68b7c2dcc76d62bee62",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "other_details"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              null
+            ],
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ],
+          "table_sha256": "3fe7c7d958d4252d4d0b1c0f3a852e8097c134bf84f3b68b7c2dcc76d62bee62"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

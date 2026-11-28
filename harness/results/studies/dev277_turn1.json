@@ -1,0 +1,95 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV277_TURN1",
+  "ticket": "e2554a7bc8764fe9bda756f630056abd",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "31225c573bc26fb88ee2b74269dd4db34e700f9a71589a9feb23f822cc96ef9b",
+  "case": "dev277_turn1",
+  "database": "cre_Doc_Template_Mgt",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev277-1 · v3",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT d.Document_ID, COUNT(*) AS paragraph_count FROM Documents d JOIN Paragraphs p ON p.Document_ID = d.Document_ID GROUP BY d.Document_ID) SELECT Document_ID FROM counts WHERE paragraph_count = (SELECT MIN(paragraph_count) FROM counts) ORDER BY Document_ID",
+      "questions": [
+        {
+          "id": "dev277_turn1",
+          "user": "Among documents with at least one recorded paragraph, list the IDs of the documents with the fewest paragraphs. Include ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "Document_ID"
+      ],
+      "first_rows": [
+        [
+          3
+        ],
+        [
+          3830
+        ],
+        [
+          33930
+        ]
+      ],
+      "table_sha256": "5765161e87eaa06504cf4707aa351b3bd8984d34f2e79c0f091e3a31674fc849",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev277-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT d.Document_ID, COUNT(*) AS n FROM Documents d JOIN Paragraphs p ON p.Document_ID=d.Document_ID GROUP BY d.Document_ID) SELECT Document_ID FROM counts WHERE n=(SELECT MIN(n) FROM counts) ORDER BY Document_ID",
+      "questions": [
+        {
+          "id": "dev277_turn1",
+          "user": "Among documents with at least one recorded paragraph, list the IDs of the documents with the fewest paragraphs. Include ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "Document_ID"
+      ],
+      "first_rows": [
+        [
+          3
+        ],
+        [
+          3830
+        ],
+        [
+          33930
+        ]
+      ],
+      "table_sha256": "5765161e87eaa06504cf4707aa351b3bd8984d34f2e79c0f091e3a31674fc849",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

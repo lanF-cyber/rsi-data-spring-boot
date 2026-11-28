@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV217_TURN2",
+  "ticket": "de8d545632ea4a65a20069433980c0b9",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "50d6b5e344599dd77004bd1b70b3cc9ac15bdfaad281c024bb2cda177ee57c62",
+  "case": "dev217_turn2",
+  "database": "network_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT AVG(grade) AS average_grade FROM Highschooler",
+      "questions": [
+        {
+          "id": "dev217_turn1",
+          "user": "How many students in this table?"
+        },
+        {
+          "id": "dev217_turn2",
+          "user": "To find average grade of these students?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "average_grade"
+      ],
+      "first_rows": [
+        [
+          10.5
+        ]
+      ],
+      "table_sha256": "c85c533bb1dc88ee389a717f24a03c0438ca428414c71aa78dfc9d26569c42bd",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT AVG(NULLIF(TRIM(grade), '')) AS average_grade FROM Highschooler",
+      "questions": [
+        {
+          "id": "dev217_turn1",
+          "user": "How many students in this table?"
+        },
+        {
+          "id": "dev217_turn2",
+          "user": "To find average grade of these students?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "average_grade"
+      ],
+      "first_rows": [
+        [
+          10.5
+        ]
+      ],
+      "table_sha256": "c85c533bb1dc88ee389a717f24a03c0438ca428414c71aa78dfc9d26569c42bd",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

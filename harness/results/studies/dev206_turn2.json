@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV206_TURN2",
+  "ticket": "80c57197849042739e8a1f3a41b96d32",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "12c945dc8dca135b3d6b1ad36361c9dd48f8f3acaa3687781be73077890e5ee4",
+  "case": "dev206_turn2",
+  "database": "wta_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MIN(birth_date) FROM players)",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        },
+        {
+          "id": "dev206_turn2",
+          "user": "What about the oldest?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "player_id"
+      ],
+      "first_rows": [
+        [
+          216626
+        ]
+      ],
+      "table_sha256": "506a0fd090344a0ed3a77d8ad58a5eb2abca75965d4434506f37732866c4a440",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MIN(birth_date) FROM players WHERE typeof(birth_date) = 'integer') ORDER BY player_id",
+      "questions": [
+        {
+          "id": "dev206_turn1",
+          "user": "What is the player id for the youngest player?"
+        },
+        {
+          "id": "dev206_turn2",
+          "user": "What about the oldest?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "player_id"
+      ],
+      "first_rows": [
+        [
+          216626
+        ]
+      ],
+      "table_sha256": "506a0fd090344a0ed3a77d8ad58a5eb2abca75965d4434506f37732866c4a440",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

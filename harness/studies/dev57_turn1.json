@@ -1,0 +1,97 @@
+{
+  "id": "dev57_turn1",
+  "database": "voter_1",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev57-1 · v3",
+      "questions": [
+        {
+          "id": "dev57_turn1",
+          "user": "Can you tell me what the total number of votes are for the states of \"NY\" and \"CA\"?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS total_votes FROM VOTES WHERE TRIM(state, char(9,10,13,32)) IN ('NY','CA')",
+      "references": [
+        "SELECT count ( * )  FROM votes WHERE state   =   'NY' or  state   =   'CA'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "total_votes"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            3
+          ]
+        ],
+        "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              3
+            ]
+          ],
+          "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev57-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev57_turn1",
+          "user": "Can you tell me what the total number of votes are for the states of \"NY\" and \"CA\"?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS total_votes FROM VOTES WHERE TRIM(state, ' ' || char(9) || char(10) || char(13)) IN ('NY','CA')",
+      "references": [
+        "SELECT count ( * )  FROM votes WHERE state   =   'NY' or  state   =   'CA'"
+      ],
+      "historical_match": true,
+      "note": "This is the combined total for NY and CA.",
+      "verified": {
+        "columns": [
+          "total_votes"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            3
+          ]
+        ],
+        "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              3
+            ]
+          ],
+          "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

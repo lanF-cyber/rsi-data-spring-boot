@@ -1,0 +1,160 @@
+{
+  "id": "dev275_turn4",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev275_turn1",
+          "user": "Hi, what is the population of the Caribbean?"
+        },
+        {
+          "id": "dev275_turn2",
+          "user": "What continents have an average life expectancy shorter than 72?"
+        },
+        {
+          "id": "dev275_turn3",
+          "user": "Can you give me the total population for each of those continents?"
+        },
+        {
+          "id": "dev275_turn4",
+          "user": "What is the average life expectancy of those continents?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Continent, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72 ORDER BY Continent",
+      "references": [
+        "SELECT avg ( LifeExpectancy )  ,  Continent FROM country GROUP BY Continent HAVING avg ( LifeExpectancy )   <  72"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Continent",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            "Africa",
+            52.5719298245614
+          ],
+          [
+            "Asia",
+            67.44117647058823
+          ],
+          [
+            "Oceania",
+            69.715
+          ]
+        ],
+        "table_sha256": "8adefbaecc189f16ea8677d6f07c3cfe55633223989aece956986053096b2404",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( LifeExpectancy )",
+            "Continent"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              52.5719298245614,
+              "Africa"
+            ],
+            [
+              67.44117647058823,
+              "Asia"
+            ],
+            [
+              69.715,
+              "Oceania"
+            ]
+          ],
+          "table_sha256": "306a3f3348657e971b79c0e60119432cc8b1c372de9bd8d33bed79a27a8cbb17"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev275_turn1",
+          "user": "Hi, what is the population of the Caribbean?"
+        },
+        {
+          "id": "dev275_turn2",
+          "user": "What continents have an average life expectancy shorter than 72?"
+        },
+        {
+          "id": "dev275_turn3",
+          "user": "Can you give me the total population for each of those continents?"
+        },
+        {
+          "id": "dev275_turn4",
+          "user": "What is the average life expectancy of those continents?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Continent, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72 ORDER BY Continent",
+      "references": [
+        "SELECT avg ( LifeExpectancy )  ,  Continent FROM country GROUP BY Continent HAVING avg ( LifeExpectancy )   <  72"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Continent",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 4,
+        "first_rows": [
+          [
+            "Africa",
+            52.5719298245614
+          ],
+          [
+            "Asia",
+            67.44117647058823
+          ],
+          [
+            "Oceania",
+            69.715
+          ]
+        ],
+        "table_sha256": "8adefbaecc189f16ea8677d6f07c3cfe55633223989aece956986053096b2404",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "avg ( LifeExpectancy )",
+            "Continent"
+          ],
+          "rows": 4,
+          "first_rows": [
+            [
+              52.5719298245614,
+              "Africa"
+            ],
+            [
+              67.44117647058823,
+              "Asia"
+            ],
+            [
+              69.715,
+              "Oceania"
+            ]
+          ],
+          "table_sha256": "306a3f3348657e971b79c0e60119432cc8b1c372de9bd8d33bed79a27a8cbb17"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

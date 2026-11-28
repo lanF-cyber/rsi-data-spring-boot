@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE4",
   "name": "FLOW_CASE4",
   "type": "flow",
-  "title": "“其他城市”排除哪里",
+  "title": "列出联合航空的其他目的地城市",
   "description": "dev38_turn2 · flight_2",
   "params": [
     {

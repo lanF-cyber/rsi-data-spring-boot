@@ -1,0 +1,203 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV202_TURN2",
+  "ticket": "f345214e9b7b4f838b0598cbb69bbf07",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "d430b4a2a009680356aa717ff04987cde6d18960588dfd04b52574ef15d27e74",
+  "case": "dev202_turn2",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters s JOIN Student_Enrolment e ON e.semester_id=s.semester_id GROUP BY s.semester_id,s.semester_name) SELECT semester_name,enrollment_count FROM counts WHERE enrollment_count=(SELECT MAX(enrollment_count) FROM counts)",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "summer 2010",
+          4
+        ]
+      ],
+      "table_sha256": "df6e3d52c757e350557915aca32ebb15e9f18d1fcacd2c0a5bb547811c91a6a4",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · v3",
+      "action": "submit_answer",
+      "sql": "WITH c AS (SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters s JOIN Student_Enrolment e ON e.semester_id=s.semester_id GROUP BY s.semester_id,s.semester_name) SELECT semester_name,enrollment_count FROM c WHERE enrollment_count=(SELECT MAX(enrollment_count) FROM c)",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "summer 2010",
+          4
+        ]
+      ],
+      "table_sha256": "df6e3d52c757e350557915aca32ebb15e9f18d1fcacd2c0a5bb547811c91a6a4",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH c AS (SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters s JOIN Student_Enrolment e ON e.semester_id=s.semester_id GROUP BY s.semester_id,s.semester_name) SELECT semester_name,enrollment_count FROM c WHERE enrollment_count=(SELECT MAX(enrollment_count) FROM c)",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "summer 2010",
+          4
+        ]
+      ],
+      "table_sha256": "df6e3d52c757e350557915aca32ebb15e9f18d1fcacd2c0a5bb547811c91a6a4",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev202-1 · v3",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters s JOIN Student_Enrolment e ON e.semester_id=s.semester_id GROUP BY s.semester_id,s.semester_name) SELECT semester_name,enrollment_count FROM counts WHERE enrollment_count=(SELECT MAX(enrollment_count) FROM counts)",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "summer 2010",
+          4
+        ]
+      ],
+      "table_sha256": "df6e3d52c757e350557915aca32ebb15e9f18d1fcacd2c0a5bb547811c91a6a4",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev202-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters s JOIN Student_Enrolment e ON e.semester_id=s.semester_id GROUP BY s.semester_id,s.semester_name) SELECT semester_name,enrollment_count FROM counts WHERE enrollment_count=(SELECT MAX(enrollment_count) FROM counts)",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "summer 2010",
+          4
+        ]
+      ],
+      "table_sha256": "df6e3d52c757e350557915aca32ebb15e9f18d1fcacd2c0a5bb547811c91a6a4",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 5,
+  "set_match": false,
+  "rows": 5,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

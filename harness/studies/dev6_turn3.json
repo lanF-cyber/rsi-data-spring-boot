@@ -1,0 +1,369 @@
+{
+  "id": "dev6_turn3",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "For each teacher with a scheduled assignment, give their name and the number of scheduled courses they teach."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Name, COUNT(*) AS scheduled_courses FROM teacher AS t JOIN course_arrange AS a ON a.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID, t.Name ORDER BY t.Name",
+      "references": [
+        "SELECT T2.Name , COUNT ( * )  FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name",
+          "scheduled_courses"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Anne Walker",
+            2
+          ],
+          [
+            "Gustaaf Deloor",
+            1
+          ],
+          [
+            "Kearsley Brown",
+            1
+          ]
+        ],
+        "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "COUNT ( * )"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Anne Walker",
+              2
+            ],
+            [
+              "Gustaaf Deloor",
+              1
+            ],
+            [
+              "Kearsley Brown",
+              1
+            ]
+          ],
+          "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev6-1 · v3",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "Can you tell me the names of teachers and the number of courses they teach?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Name AS teacher_name, COUNT(a.Course_ID) AS course_count FROM teacher t LEFT JOIN course_arrange a ON a.Teacher_ID=t.Teacher_ID GROUP BY t.Teacher_ID,t.Name ORDER BY t.Name",
+      "references": [
+        "SELECT T2.Name , COUNT ( * )  FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "teacher_name",
+          "course_count"
+        ],
+        "rows": 7,
+        "first_rows": [
+          [
+            "Anne Walker",
+            2
+          ],
+          [
+            "Gustaaf Deloor",
+            1
+          ],
+          [
+            "John Deloor",
+            0
+          ]
+        ],
+        "table_sha256": "bcec1f1b88428783153dc0b2164858887916a7c6b9b0e56ad0b626c6a46573fc",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "COUNT ( * )"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Anne Walker",
+              2
+            ],
+            [
+              "Gustaaf Deloor",
+              1
+            ],
+            [
+              "Kearsley Brown",
+              1
+            ]
+          ],
+          "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73"
+        }
+      ],
+      "analysis": "查询返回 7 行、2 列，参考结果为 5 行、2 列。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev6-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "Can you tell me the names of teachers and the number of courses they teach?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Name, COUNT(*) AS course_count FROM teacher t JOIN course_arrange a ON a.Teacher_ID=t.Teacher_ID JOIN course c ON c.Course_ID=a.Course_ID GROUP BY t.Teacher_ID,t.Name ORDER BY t.Name",
+      "references": [
+        "SELECT T2.Name , COUNT ( * )  FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name"
+      ],
+      "historical_match": true,
+      "note": "Only teachers with recorded course assignments are listed. Of 7 entities in scope, 2 had no matching record and 0 had records but no usable value.",
+      "verified": {
+        "columns": [
+          "Name",
+          "course_count"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Anne Walker",
+            2
+          ],
+          [
+            "Gustaaf Deloor",
+            1
+          ],
+          [
+            "Kearsley Brown",
+            1
+          ]
+        ],
+        "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "COUNT ( * )"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Anne Walker",
+              2
+            ],
+            [
+              "Gustaaf Deloor",
+              1
+            ],
+            [
+              "Kearsley Brown",
+              1
+            ]
+          ],
+          "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev6-1 · v3",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "For each teacher with a scheduled assignment, give their name and the number of scheduled courses they teach."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Name AS teacher_name, COUNT(*) AS scheduled_courses FROM teacher t JOIN course_arrange a ON a.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID, t.Name ORDER BY t.Name",
+      "references": [
+        "SELECT T2.Name , COUNT ( * )  FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "teacher_name",
+          "scheduled_courses"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Anne Walker",
+            2
+          ],
+          [
+            "Gustaaf Deloor",
+            1
+          ],
+          [
+            "Kearsley Brown",
+            1
+          ]
+        ],
+        "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "COUNT ( * )"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Anne Walker",
+              2
+            ],
+            [
+              "Gustaaf Deloor",
+              1
+            ],
+            [
+              "Kearsley Brown",
+              1
+            ]
+          ],
+          "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev6-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "For each teacher with a scheduled assignment, give their name and the number of scheduled courses they teach."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT t.Name, COUNT(*) AS scheduled_courses FROM teacher t JOIN course_arrange a ON a.Teacher_ID=t.Teacher_ID GROUP BY t.Teacher_ID,t.Name ORDER BY t.Name",
+      "references": [
+        "SELECT T2.Name , COUNT ( * )  FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name",
+          "scheduled_courses"
+        ],
+        "rows": 5,
+        "first_rows": [
+          [
+            "Anne Walker",
+            2
+          ],
+          [
+            "Gustaaf Deloor",
+            1
+          ],
+          [
+            "Kearsley Brown",
+            1
+          ]
+        ],
+        "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "COUNT ( * )"
+          ],
+          "rows": 5,
+          "first_rows": [
+            [
+              "Anne Walker",
+              2
+            ],
+            [
+              "Gustaaf Deloor",
+              1
+            ],
+            [
+              "Kearsley Brown",
+              1
+            ]
+          ],
+          "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

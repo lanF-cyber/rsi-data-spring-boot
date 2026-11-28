@@ -1,0 +1,11 @@
+{
+  "ticket": "3f954d4d2bb64c90a45c56f049be3203",
+  "sql": "SELECT Course FROM course",
+  "columns": [
+    "Course"
+  ],
+  "rows": 10,
+  "table_sha256": "1b9d95a87467c3be86a18163568b4dd2fd29ea9ae8ff47491966eaf82d57f3c3",
+  "database": "course_teach",
+  "question": "New topic. Show only the titles of all courses in the database."
+}

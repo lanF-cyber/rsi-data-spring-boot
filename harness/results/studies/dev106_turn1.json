@@ -1,0 +1,223 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV106_TURN1",
+  "ticket": "084ec606604c45e2aae121a1931d6dd9",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "de8eb1b05353aa86299e716e5661ae04dbd08ea6738ab69c14d90d6753129589",
+  "case": "dev106_turn1",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · ee66af08814252a29fa3a57a87c0efaf",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm ORDER BY GovernmentForm",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "GovernmentForm",
+        "AverageLifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Administrated by the UN",
+          46.0
+        ],
+        [
+          "Autonomous Area",
+          71.4
+        ],
+        [
+          "Co-administrated",
+          null
+        ]
+      ],
+      "table_sha256": "c27371e073d531a4512024d4f8e3f850df6e09dc6f16241f6d607b02f2ab796c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 5dbdec85085b5a3c8722a65866d7762f",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm ORDER BY GovernmentForm",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "GovernmentForm",
+        "AverageLifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Administrated by the UN",
+          46.0
+        ],
+        [
+          "Autonomous Area",
+          71.4
+        ],
+        [
+          "Co-administrated",
+          null
+        ]
+      ],
+      "table_sha256": "c27371e073d531a4512024d4f8e3f850df6e09dc6f16241f6d607b02f2ab796c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm ORDER BY GovernmentForm",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        }
+      ],
+      "note": "The averages are in years and exclude missing life expectancy values.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "GovernmentForm",
+        "AverageLifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Administrated by the UN",
+          46.0
+        ],
+        [
+          "Autonomous Area",
+          71.4
+        ],
+        [
+          "Co-administrated",
+          null
+        ]
+      ],
+      "table_sha256": "c27371e073d531a4512024d4f8e3f850df6e09dc6f16241f6d607b02f2ab796c",
+      "match": true,
+      "historical_match": null
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev106-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm ORDER BY GovernmentForm",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        }
+      ],
+      "note": "Life expectancy is measured in years; NULL values are excluded from the averages.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 35,
+      "columns": [
+        "GovernmentForm",
+        "AverageLifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Administrated by the UN",
+          46.0
+        ],
+        [
+          "Autonomous Area",
+          71.4
+        ],
+        [
+          "Co-administrated",
+          null
+        ]
+      ],
+      "table_sha256": "c27371e073d531a4512024d4f8e3f850df6e09dc6f16241f6d607b02f2ab796c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev106-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm HAVING COUNT(LifeExpectancy)>0 ORDER BY GovernmentForm",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        }
+      ],
+      "note": "The averages exclude countries with no recorded life expectancy and list only government forms with at least one recorded value. Of 35 entities in scope, 0 had no matching record and 5 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "查询返回 30 行、2 列，参考结果为 35 行、2 列。",
+      "reference_rows": [
+        35
+      ],
+      "rows": 30,
+      "columns": [
+        "GovernmentForm",
+        "AverageLifeExpectancy"
+      ],
+      "first_rows": [
+        [
+          "Administrated by the UN",
+          46.0
+        ],
+        [
+          "Autonomous Area",
+          71.4
+        ],
+        [
+          "Commonwealth of the US",
+          75.55
+        ]
+      ],
+      "table_sha256": "8098a54c02d98715818b9cd883eb986e3b46576c3777a0474b1ef2a5c7c7d71b",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 4,
+  "graded": 5,
+  "set_match": false,
+  "rows": 170,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

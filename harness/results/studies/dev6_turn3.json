@@ -1,0 +1,263 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV6_TURN3",
+  "ticket": "ff5a2f9d89904ef9b14697e72b3cff76",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "f18fdb7c31c83ff8a69277144d5d4293dc7724d32437f0daa56e489eb6263648",
+  "case": "dev6_turn3",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT t.Name, COUNT(*) AS scheduled_courses FROM teacher AS t JOIN course_arrange AS a ON a.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID, t.Name ORDER BY t.Name",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "For each teacher with a scheduled assignment, give their name and the number of scheduled courses they teach."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "Name",
+        "scheduled_courses"
+      ],
+      "first_rows": [
+        [
+          "Anne Walker",
+          2
+        ],
+        [
+          "Gustaaf Deloor",
+          1
+        ],
+        [
+          "Kearsley Brown",
+          1
+        ]
+      ],
+      "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev6-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT t.Name AS teacher_name, COUNT(a.Course_ID) AS course_count FROM teacher t LEFT JOIN course_arrange a ON a.Teacher_ID=t.Teacher_ID GROUP BY t.Teacher_ID,t.Name ORDER BY t.Name",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "Can you tell me the names of teachers and the number of courses they teach?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 7 行、2 列，参考结果为 5 行、2 列。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 7,
+      "columns": [
+        "teacher_name",
+        "course_count"
+      ],
+      "first_rows": [
+        [
+          "Anne Walker",
+          2
+        ],
+        [
+          "Gustaaf Deloor",
+          1
+        ],
+        [
+          "John Deloor",
+          0
+        ]
+      ],
+      "table_sha256": "bcec1f1b88428783153dc0b2164858887916a7c6b9b0e56ad0b626c6a46573fc",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev6-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT t.Name, COUNT(*) AS course_count FROM teacher t JOIN course_arrange a ON a.Teacher_ID=t.Teacher_ID JOIN course c ON c.Course_ID=a.Course_ID GROUP BY t.Teacher_ID,t.Name ORDER BY t.Name",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "Can you tell me the names of teachers and the number of courses they teach?"
+        }
+      ],
+      "note": "Only teachers with recorded course assignments are listed. Of 7 entities in scope, 2 had no matching record and 0 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "Name",
+        "course_count"
+      ],
+      "first_rows": [
+        [
+          "Anne Walker",
+          2
+        ],
+        [
+          "Gustaaf Deloor",
+          1
+        ],
+        [
+          "Kearsley Brown",
+          1
+        ]
+      ],
+      "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev6-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT t.Name AS teacher_name, COUNT(*) AS scheduled_courses FROM teacher t JOIN course_arrange a ON a.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID, t.Name ORDER BY t.Name",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "For each teacher with a scheduled assignment, give their name and the number of scheduled courses they teach."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "teacher_name",
+        "scheduled_courses"
+      ],
+      "first_rows": [
+        [
+          "Anne Walker",
+          2
+        ],
+        [
+          "Gustaaf Deloor",
+          1
+        ],
+        [
+          "Kearsley Brown",
+          1
+        ]
+      ],
+      "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev6-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT t.Name, COUNT(*) AS scheduled_courses FROM teacher t JOIN course_arrange a ON a.Teacher_ID=t.Teacher_ID GROUP BY t.Teacher_ID,t.Name ORDER BY t.Name",
+      "questions": [
+        {
+          "id": "dev6_turn1",
+          "user": "How many teachers are there?"
+        },
+        {
+          "id": "dev6_turn2",
+          "user": "How many course assignments are recorded in the teaching schedule?"
+        },
+        {
+          "id": "dev6_turn3",
+          "user": "For each teacher with a scheduled assignment, give their name and the number of scheduled courses they teach."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "Name",
+        "scheduled_courses"
+      ],
+      "first_rows": [
+        [
+          "Anne Walker",
+          2
+        ],
+        [
+          "Gustaaf Deloor",
+          1
+        ],
+        [
+          "Kearsley Brown",
+          1
+        ]
+      ],
+      "table_sha256": "ae6586a37a5ac9910ad2f7749b073ffa0f867a6c114d6f352c8658b1536e2f73",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 4,
+  "graded": 5,
+  "set_match": false,
+  "rows": 27,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

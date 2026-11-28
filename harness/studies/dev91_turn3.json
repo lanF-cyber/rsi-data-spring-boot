@@ -1,0 +1,80 @@
+{
+  "id": "dev91_turn3",
+  "database": "real_estate_properties",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev91_turn1",
+          "user": "What are the names of the properties with more that one room?"
+        },
+        {
+          "id": "dev91_turn2",
+          "user": "List the property names of all houses, plus apartments that have more than one room. Apply the room-count condition only to apartments."
+        },
+        {
+          "id": "dev91_turn3",
+          "user": "For those properties, list each property name and its room count."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT property_name, room_count FROM Properties WHERE TRIM(property_type_code) = 'House' OR (TRIM(property_type_code) = 'Apartment' AND CAST(room_count AS NUMERIC) > 1)",
+      "references": [
+        "SELECT property_name, room_count FROM Properties WHERE property_type_code   =   \"House\" UNION SELECT property_name, room_count FROM Properties WHERE property_type_code   =   \"Apartment\" AND room_count  >  1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "property_name",
+          "room_count"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "park",
+            7
+          ],
+          [
+            "the cole",
+            1
+          ],
+          [
+            "parc east",
+            5
+          ]
+        ],
+        "table_sha256": "e29aed0a3a98a99df368eb7ba7949fd2ed0dfc2c39ce8737d0f2cc1438402d57",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "property_name",
+            "room_count"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "longacre",
+              5
+            ],
+            [
+              "parc coliseum",
+              3
+            ],
+            [
+              "parc east",
+              5
+            ]
+          ],
+          "table_sha256": "ae15a1f0fee60f601b2be5f021aafe1d47898611cc838b6f19bcfc1c36ea76ba"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

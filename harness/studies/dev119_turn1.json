@@ -1,0 +1,72 @@
+{
+  "id": "dev119_turn1",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev119_turn1",
+          "user": "What are the populations of every country in Africa?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name AS Country, Population FROM country WHERE Continent = 'Africa' ORDER BY Name",
+      "references": [
+        "SELECT name,population FROM country WHERE Continent   =   \"Africa\""
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "Country",
+          "Population"
+        ],
+        "rows": 58,
+        "first_rows": [
+          [
+            "Algeria",
+            31471000
+          ],
+          [
+            "Angola",
+            12878000
+          ],
+          [
+            "Benin",
+            6097000
+          ]
+        ],
+        "table_sha256": "9ccd68438be6c3e322d9a3349cc5c515e649efa7fe78967f58f972e432aceaf1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name",
+            "Population"
+          ],
+          "rows": 58,
+          "first_rows": [
+            [
+              "Angola",
+              12878000
+            ],
+            [
+              "Burundi",
+              6695000
+            ],
+            [
+              "Benin",
+              6097000
+            ]
+          ],
+          "table_sha256": "bbdcc0df1eb0b40ec796b7f020580dcdc4c862db732bbade07d399005a9f2a12"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

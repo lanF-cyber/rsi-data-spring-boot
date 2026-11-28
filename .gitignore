@@ -83,3 +83,4 @@ Dockerfile.prod*
 .rsi/
 __pycache__/
 !harness/data/cosql-original.zip
+!harness/data/study-original.zip

@@ -1,0 +1,64 @@
+{
+  "id": "dev112_turn1",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev112_turn1",
+          "user": "List African countries whose population is smaller than the population of at least one Asian country."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Africa' AND Population < (SELECT MAX(Population) FROM country WHERE Continent = 'Asia') ORDER BY Name",
+      "references": [
+        "SELECT Name FROM country WHERE Continent   =   \"Africa\"  AND population  <   ( SELECT max ( population )  FROM country WHERE Continent   =   \"Asia\" ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 58,
+        "first_rows": [
+          [
+            "Algeria"
+          ],
+          [
+            "Angola"
+          ],
+          [
+            "Benin"
+          ]
+        ],
+        "table_sha256": "3958734b2da23831696e311451808e3a0fce566d0b6fe613bcf6bc6d21d2017c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 58,
+          "first_rows": [
+            [
+              "Angola"
+            ],
+            [
+              "Burundi"
+            ],
+            [
+              "Benin"
+            ]
+          ],
+          "table_sha256": "f26ff67b46494bf2ae85280c62e56338af929d6c090f0de8c2d585ef27403008"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,272 @@
+{
+  "id": "dev245_turn1",
+  "database": "museum_visit",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · v3",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT SUM(v.Total_spent) AS total_spent FROM visit AS v JOIN visitor AS p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "references": [
+        "SELECT sum ( t2.Total_spent )  FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id WHERE t1.Level_of_membership   =   1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "total_spent"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            570.84
+          ]
+        ],
+        "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( t2.Total_spent )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              570.84
+            ]
+          ],
+          "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT SUM(v.Total_spent) AS total_amount_spent FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "references": [
+        "SELECT sum ( t2.Total_spent )  FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id WHERE t1.Level_of_membership   =   1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "total_amount_spent"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            570.84
+          ]
+        ],
+        "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( t2.Total_spent )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              570.84
+            ]
+          ],
+          "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · v3",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COALESCE(SUM(v.Total_spent), 0) AS total_spent FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "references": [
+        "SELECT sum ( t2.Total_spent )  FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id WHERE t1.Level_of_membership   =   1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "total_spent"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            570.84
+          ]
+        ],
+        "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( t2.Total_spent )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              570.84
+            ]
+          ],
+          "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT SUM(t.Total_spent) AS total_spent FROM visit t JOIN visitor v ON CAST(t.visitor_ID AS INTEGER)=v.ID WHERE v.Level_of_membership=1",
+      "references": [
+        "SELECT sum ( t2.Total_spent )  FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id WHERE t1.Level_of_membership   =   1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "total_spent"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            570.84
+          ]
+        ],
+        "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( t2.Total_spent )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              570.84
+            ]
+          ],
+          "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · v3",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT SUM(v.Total_spent) AS total_amount_spent FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "references": [
+        "SELECT sum ( t2.Total_spent )  FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id WHERE t1.Level_of_membership   =   1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "total_amount_spent"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            570.84
+          ]
+        ],
+        "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( t2.Total_spent )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              570.84
+            ]
+          ],
+          "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT SUM(v.Total_spent) AS total_amount_spent FROM visit v JOIN visitor p ON CAST(v.visitor_ID AS INTEGER) = p.ID WHERE p.Level_of_membership = 1",
+      "references": [
+        "SELECT sum ( t2.Total_spent )  FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id WHERE t1.Level_of_membership   =   1"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "total_amount_spent"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            570.84
+          ]
+        ],
+        "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "sum ( t2.Total_spent )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              570.84
+            ]
+          ],
+          "table_sha256": "095bae101f0a7ba183aff1cc4e1a663636067b80ceb141c4a5d06f5f0fda7447"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

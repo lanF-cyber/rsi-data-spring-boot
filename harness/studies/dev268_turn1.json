@@ -1,0 +1,64 @@
+{
+  "id": "dev268_turn1",
+  "database": "network_1",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev268_turn1",
+          "user": "Show the names of all of the high schoolers."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT name FROM Highschooler",
+      "references": [
+        "select name from highschooler"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "name"
+        ],
+        "rows": 16,
+        "first_rows": [
+          [
+            "Jordan"
+          ],
+          [
+            "Gabriel"
+          ],
+          [
+            "Tiffany"
+          ]
+        ],
+        "table_sha256": "e68e7e053181b4befaeb41582e26335554c02f33d95d223170714d3b0b84b1ef",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": 16,
+          "first_rows": [
+            [
+              "Jordan"
+            ],
+            [
+              "Gabriel"
+            ],
+            [
+              "Tiffany"
+            ]
+          ],
+          "table_sha256": "e68e7e053181b4befaeb41582e26335554c02f33d95d223170714d3b0b84b1ef"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

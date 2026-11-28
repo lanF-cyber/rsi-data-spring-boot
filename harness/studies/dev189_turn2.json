@@ -1,0 +1,122 @@
+{
+  "id": "dev189_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev189-1 · v3",
+      "questions": [
+        {
+          "id": "dev189_turn1",
+          "user": "Among airlines with recorded flights, which have the most flight records? List the names of all tied airlines."
+        },
+        {
+          "id": "dev189_turn2",
+          "user": "Among airlines with recorded flights, which have the fewest flight records? List the names of all tied airlines."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT a.uid, TRIM(a.Airline) AS name, COUNT(*) AS n FROM airlines a JOIN flights f ON a.uid=f.Airline GROUP BY a.uid,a.Airline), tied AS (SELECT name FROM counts WHERE n=(SELECT MIN(n) FROM counts) ORDER BY name) SELECT group_concat(name, ', ') AS Airlines FROM tied",
+      "references": [
+        "WITH flight_counts AS (\n    SELECT a.UID, a.Airline, COUNT(*) AS flight_count\n    FROM Airlines AS a JOIN Flights AS f ON f.Airline = a.UID\n    GROUP BY a.UID, a.Airline\n)\nSELECT Airline FROM flight_counts\nWHERE flight_count = (SELECT MIN(flight_count) FROM flight_counts)"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Airlines"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "AirTran Airways, Allegiant Air, American Airlines, Continental Airlines, Delta Airlines, Frontier Airlines, JetBlue Airways, Northwest Airlines, Southwest Airlines, US Airways, United Airlines, Virgin America"
+          ]
+        ],
+        "table_sha256": "ce52c8a9b0a8d24c02cce321ec3f81823e41e0ecb0ffd502f7c895c1347c6088",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 12,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "bd9b712436b68c4e640f14cf3e32bdcb8ea4a5dfb0a436a216f3b8d8df435e5f"
+        }
+      ],
+      "analysis": "查询返回 1 行、1 列，参考结果为 12 行、1 列。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev189-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev189_turn1",
+          "user": "Among airlines with recorded flights, which have the most flight records? List the names of all tied airlines."
+        },
+        {
+          "id": "dev189_turn2",
+          "user": "Among airlines with recorded flights, which have the fewest flight records? List the names of all tied airlines."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "WITH c AS (SELECT a.uid,a.Airline AS airline_name,COUNT(*) AS n FROM airlines a JOIN flights f ON f.Airline=a.uid GROUP BY a.uid,a.Airline) SELECT airline_name FROM c WHERE n=(SELECT MIN(n) FROM c) ORDER BY airline_name",
+      "references": [
+        "WITH flight_counts AS (\n    SELECT a.UID, a.Airline, COUNT(*) AS flight_count\n    FROM Airlines AS a JOIN Flights AS f ON f.Airline = a.UID\n    GROUP BY a.UID, a.Airline\n)\nSELECT Airline FROM flight_counts\nWHERE flight_count = (SELECT MIN(flight_count) FROM flight_counts)"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "airline_name"
+        ],
+        "rows": 12,
+        "first_rows": [
+          [
+            "AirTran Airways"
+          ],
+          [
+            "Allegiant Air"
+          ],
+          [
+            "American Airlines"
+          ]
+        ],
+        "table_sha256": "e2af282bc90372809a8d686b0cb69f1b67e704c37a100519c734d7178700fb65",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 12,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "bd9b712436b68c4e640f14cf3e32bdcb8ea4a5dfb0a436a216f3b8d8df435e5f"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

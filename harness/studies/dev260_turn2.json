@@ -1,0 +1,104 @@
+{
+  "id": "dev260_turn2",
+  "database": "pets_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev260_turn1",
+          "user": "Hi. What are the different types of pets?"
+        },
+        {
+          "id": "dev260_turn2",
+          "user": "Between the cats and dogs, how many of them are dogs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS dog_count FROM Pets WHERE PetType = 'dog'",
+      "references": [
+        "SELECT count ( * )   from Pets where PetType = \"dog\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "dog_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            2
+          ]
+        ],
+        "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              2
+            ]
+          ],
+          "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev260_turn1",
+          "user": "Hi. What are the different types of pets?"
+        },
+        {
+          "id": "dev260_turn2",
+          "user": "Between the cats and dogs, how many of them are dogs?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS dog_count FROM Pets WHERE PetType = 'dog';",
+      "references": [
+        "SELECT count ( * )   from Pets where PetType = \"dog\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "dog_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            2
+          ]
+        ],
+        "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( * )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              2
+            ]
+          ],
+          "table_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

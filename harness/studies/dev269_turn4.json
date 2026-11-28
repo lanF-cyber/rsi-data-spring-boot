@@ -1,0 +1,144 @@
+{
+  "id": "dev269_turn4",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent=t.ContId JOIN car_makers m ON m.Country=c.CountryId WHERE t.Continent='Europe' COLLATE NOCASE GROUP BY c.CountryId,c.CountryName HAVING COUNT(m.Id)>=3 ORDER BY c.CountryName",
+      "references": [
+        "SELECT T1.CountryName, count ( * )  FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'europe' GROUP BY T1.CountryName HAVING count ( * )    >=    3"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryName",
+          "ManufacturerCount"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "france",
+            3
+          ],
+          [
+            "germany",
+            4
+          ]
+        ],
+        "table_sha256": "327eb1380ca50fcaca28ddce691b0663460a22d0089d8c486a25b1e17cd43fd0",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryName",
+            "count ( * )"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "france",
+              3
+            ],
+            [
+              "germany",
+              4
+            ]
+          ],
+          "table_sha256": "327eb1380ca50fcaca28ddce691b0663460a22d0089d8c486a25b1e17cd43fd0"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        },
+        {
+          "id": "dev269_turn4",
+          "user": "how many do each of those have?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent = t.ContId JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE t.Continent = 'europe' GROUP BY c.CountryId, c.CountryName HAVING COUNT(m.Id) >= 3 ORDER BY c.CountryName",
+      "references": [
+        "SELECT T1.CountryName, count ( * )  FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'europe' GROUP BY T1.CountryName HAVING count ( * )    >=    3"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryName",
+          "ManufacturerCount"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "france",
+            3
+          ],
+          [
+            "germany",
+            4
+          ]
+        ],
+        "table_sha256": "327eb1380ca50fcaca28ddce691b0663460a22d0089d8c486a25b1e17cd43fd0",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryName",
+            "count ( * )"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "france",
+              3
+            ],
+            [
+              "germany",
+              4
+            ]
+          ],
+          "table_sha256": "327eb1380ca50fcaca28ddce691b0663460a22d0089d8c486a25b1e17cd43fd0"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

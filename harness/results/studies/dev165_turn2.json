@@ -1,0 +1,60 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV165_TURN2",
+  "ticket": "2fedf379bac243e394b9b9485522cc4a",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "086f8a4f3c150951b9420d5f8dd9e57d47aff18163fc89ef79ebc9edceab30ee",
+  "case": "dev165_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT Language FROM countrylanguage WHERE Percentage = 9.5",
+      "questions": [
+        {
+          "id": "dev165_turn1",
+          "user": "What is the population in Asian continent?"
+        },
+        {
+          "id": "dev165_turn2",
+          "user": "Across all countries, which language is recorded with a percentage of exactly 9.5? Give one name per matching language record."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "English"
+        ],
+        [
+          "Afrikaans"
+        ]
+      ],
+      "table_sha256": "d6a18b80b4ec9962e0fed1b5316103cb98f379c4c67abdd62e7469dfebf56e41",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

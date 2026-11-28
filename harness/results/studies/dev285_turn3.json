@@ -1,0 +1,61 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV285_TURN3",
+  "ticket": "ac5d2a65fe0e4d3b9d664b45b0ccc789",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "faa5c49010760fba1c5fb8e8b7ee0fddc777da2020401d2627270543b6a4242d",
+  "case": "dev285_turn3",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS teacher_count FROM teacher",
+      "questions": [
+        {
+          "id": "dev285_turn1",
+          "user": "how many course id numbers"
+        },
+        {
+          "id": "dev285_turn2",
+          "user": "what are the courses"
+        },
+        {
+          "id": "dev285_turn3",
+          "user": "How many teachers are listed in the teacher table, including those without a course assignment?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "teacher_count"
+      ],
+      "first_rows": [
+        [
+          7
+        ]
+      ],
+      "table_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

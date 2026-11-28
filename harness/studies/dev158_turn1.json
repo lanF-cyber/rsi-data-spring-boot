@@ -1,0 +1,179 @@
+{
+  "id": "dev158_turn1",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Code FROM country c WHERE NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND l.Language='English') ORDER BY Code",
+      "references": [
+        "SELECT c.Code FROM Country c WHERE NOT EXISTS (SELECT 1 FROM CountryLanguage l WHERE l.CountryCode = c.Code AND l.Language = 'English')"
+      ],
+      "historical_match": true,
+      "note": "These three-letter codes identify countries where English is not listed as a spoken language in the database.",
+      "verified": {
+        "columns": [
+          "Code"
+        ],
+        "rows": 179,
+        "first_rows": [
+          [
+            "AFG"
+          ],
+          [
+            "AGO"
+          ],
+          [
+            "ALB"
+          ]
+        ],
+        "table_sha256": "754f1a5ae53283092bfa9e222713c3f02fe5087ecaa304eaa8aa9ed624763d79",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 179,
+          "first_rows": [
+            [
+              "AFG"
+            ],
+            [
+              "AGO"
+            ],
+            [
+              "ALB"
+            ]
+          ],
+          "table_sha256": "754f1a5ae53283092bfa9e222713c3f02fe5087ecaa304eaa8aa9ed624763d79"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev158-1 · v3",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Code FROM country c WHERE NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND l.Language='English') ORDER BY Code",
+      "references": [
+        "SELECT c.Code FROM Country c WHERE NOT EXISTS (SELECT 1 FROM CountryLanguage l WHERE l.CountryCode = c.Code AND l.Language = 'English')"
+      ],
+      "historical_match": true,
+      "note": "These are the three-letter codes of countries where English is not listed as a spoken language in the database.",
+      "verified": {
+        "columns": [
+          "Code"
+        ],
+        "rows": 179,
+        "first_rows": [
+          [
+            "AFG"
+          ],
+          [
+            "AGO"
+          ],
+          [
+            "ALB"
+          ]
+        ],
+        "table_sha256": "754f1a5ae53283092bfa9e222713c3f02fe5087ecaa304eaa8aa9ed624763d79",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 179,
+          "first_rows": [
+            [
+              "AFG"
+            ],
+            [
+              "AGO"
+            ],
+            [
+              "ALB"
+            ]
+          ],
+          "table_sha256": "754f1a5ae53283092bfa9e222713c3f02fe5087ecaa304eaa8aa9ed624763d79"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev158-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev158_turn1",
+          "user": "What are the codes of the countries that do not speak English?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.Code FROM country c WHERE NOT EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND l.Language='English') ORDER BY c.Code",
+      "references": [
+        "SELECT c.Code FROM Country c WHERE NOT EXISTS (SELECT 1 FROM CountryLanguage l WHERE l.CountryCode = c.Code AND l.Language = 'English')"
+      ],
+      "historical_match": true,
+      "note": "These are countries for which the database does not list English as a spoken language.",
+      "verified": {
+        "columns": [
+          "Code"
+        ],
+        "rows": 179,
+        "first_rows": [
+          [
+            "AFG"
+          ],
+          [
+            "AGO"
+          ],
+          [
+            "ALB"
+          ]
+        ],
+        "table_sha256": "754f1a5ae53283092bfa9e222713c3f02fe5087ecaa304eaa8aa9ed624763d79",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 179,
+          "first_rows": [
+            [
+              "AFG"
+            ],
+            [
+              "AGO"
+            ],
+            [
+              "ALB"
+            ]
+          ],
+          "table_sha256": "754f1a5ae53283092bfa9e222713c3f02fe5087ecaa304eaa8aa9ed624763d79"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

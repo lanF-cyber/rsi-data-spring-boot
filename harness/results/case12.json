@@ -1,0 +1,87 @@
+{
+  "case": 12,
+  "question_id": "dev38_turn1",
+  "database": "flight_2",
+  "questions": [
+    {
+      "id": "dev38_turn1",
+      "user": "How many United Airlines flights go to the city called Aberdeen?"
+    }
+  ],
+  "before": {
+    "ticket": "8716eec9d80c5c10bd59110ee6fc7175",
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports d ON d.AirportCode=f.DestAirport WHERE a.Airline='United Airlines' AND d.City='Aberdeen'",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，使用对应 CoSQL 原始 SQLite 数据库。",
+    "sql": [
+      "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) JOIN Airlines l ON l.uid = f.Airline WHERE LOWER(TRIM(a.City)) = 'aberdeen' AND l.Airline = 'United Airlines'"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": true,
+    "after_passed": false
+  },
+  "title": "统计联合航空抵达 Aberdeen 的航班",
+  "reason": "题目同时指定航司和目的地城市。旧查询已经选择 United Airlines，但航班表目的地代码与机场表代码未匹配。核对实际存值并修正关联后，保留航司与城市两个条件。",
+  "result_summary": "联合航空抵达 Aberdeen 的航班数由 0 班变为 3 班。",
+  "flow": "@training.cosql/FLOW_CASE12",
+  "live": {
+    "mode": "live",
+    "ticket": "f03b503d5db34269a9ed806958f81681",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 2,
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid WHERE a.Airline='United Airlines' AND EXISTS (SELECT 1 FROM airports p WHERE TRIM(p.AirportCode)=TRIM(f.DestAirport) AND TRIM(p.City)='Aberdeen')",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        3
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many United Airlines flights"
+    },
+    "output_span": ""
+  },
+  "replay": {
+    "mode": "replay",
+    "ticket": "bd06af1ba2ac406598f510dbb195b43f",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE TRIM(a.Airline)='United Airlines' AND TRIM(p.City)='Aberdeen'",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        3
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many United Airlines flights"
+    },
+    "output_span": ""
+  }
+}

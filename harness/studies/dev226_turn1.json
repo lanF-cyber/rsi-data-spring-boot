@@ -1,0 +1,126 @@
+{
+  "id": "dev226_turn1",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev226_turn1",
+          "user": "List the distinct destination airport codes of all United Airlines flights. Omit surrounding spaces from the codes."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(f.DestAirport) AS DestinationAirportCode FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE TRIM(a.Airline) = 'United Airlines' ORDER BY 1",
+      "references": [
+        "SELECT DISTINCT TRIM(f.DestAirport)\nFROM Flights AS f JOIN Airlines AS a ON a.UID = f.Airline\nWHERE a.Airline = 'United Airlines'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "DestinationAirportCode"
+        ],
+        "rows": 62,
+        "first_rows": [
+          [
+            "AAF"
+          ],
+          [
+            "ABL"
+          ],
+          [
+            "ABQ"
+          ]
+        ],
+        "table_sha256": "0dc5e58f3201e8f306e1dd67ded2d84d11e9cfac6555c47d6f20e32e8ede9d05",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "TRIM(f.DestAirport)"
+          ],
+          "rows": 62,
+          "first_rows": [
+            [
+              "ASY"
+            ],
+            [
+              "APG"
+            ],
+            [
+              "ACV"
+            ]
+          ],
+          "table_sha256": "85ed25c22fa8d9a4474ccb3717cd5816e03b4d6557aebfd4f910ffb508c05402"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev226_turn1",
+          "user": "What is the destination airport of  United Airlines?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT p.AirportName FROM airlines a JOIN flights f ON f.Airline=a.uid JOIN airports p ON p.AirportCode=f.DestAirport WHERE a.Airline='United Airlines' ORDER BY p.AirportName",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "AirportName"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev226_turn1",
+          "user": "What is the destination airport of  United Airlines?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(a.AirportName) AS destination_airport FROM airlines l JOIN flights f ON f.Airline=l.uid JOIN airports a ON TRIM(a.AirportCode)=TRIM(f.DestAirport) WHERE l.Airline='United Airlines'",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "destination_airport"
+        ],
+        "rows": 54,
+        "first_rows": [
+          [
+            "Phillips AAF"
+          ],
+          [
+            "Municipal"
+          ],
+          [
+            "Dyess AFB"
+          ]
+        ],
+        "table_sha256": "efd02f982f3db82e53edef8ffd8fbcd2a84d7df0af507804c7573c355775954a",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,63 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV118_TURN2",
+  "ticket": "1113058cc47f4233b3210ff14e6cd63b",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a4fc307aa24a877c4c9a2ce72bf0178324dc01c63361790340ec0cd9b4262f42",
+  "case": "dev118_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT l.Language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name='Belgium' AND l.IsOfficial='T' ORDER BY l.Language",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        },
+        {
+          "id": "dev118_turn2",
+          "user": "What is the official language in Belgium?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "Language"
+      ],
+      "first_rows": [
+        [
+          "Dutch"
+        ],
+        [
+          "French"
+        ],
+        [
+          "German"
+        ]
+      ],
+      "table_sha256": "6a93199c8e28a26f7bd8ee0955125858ab75a5e3b2ee42fac0712cfc9c0271fc",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

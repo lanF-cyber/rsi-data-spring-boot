@@ -1,0 +1,179 @@
+{
+  "id": "dev21_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        },
+        {
+          "id": "dev21_turn2",
+          "user": "what is the destination airport of flight no 44?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(a.AirportName) AS DestinationAirport, TRIM(f.DestAirport) AS AirportCode FROM flights f LEFT JOIN airports a ON TRIM(f.DestAirport)=TRIM(a.AirportCode) WHERE f.FlightNo=44",
+      "references": [
+        "SELECT DestAirport FROM flights where FlightNo  =  44"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "DestinationAirport",
+          "AirportCode"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Arcata",
+            "ACV"
+          ],
+          [
+            "Municipal",
+            "ABR"
+          ]
+        ],
+        "table_sha256": "d326fa45b7ca678661e32cbfe4469b39160c61ed5d2205731e17b29969765352",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "DestAirport"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              " ACV"
+            ],
+            [
+              " ABR"
+            ]
+          ],
+          "table_sha256": "38631d0e19c27935ae496bfae7a33d0250e210a9cc148a17506b903e98faa8ae"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        },
+        {
+          "id": "dev21_turn2",
+          "user": "what is the destination airport of flight no 44?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT a.Airline AS Carrier, TRIM(p.AirportName) AS DestinationAirport FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE f.FlightNo=44 ORDER BY a.uid",
+      "references": [
+        "SELECT DestAirport FROM flights where FlightNo  =  44"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Carrier",
+          "DestinationAirport"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "United Airlines",
+            "Arcata"
+          ],
+          [
+            "Continental Airlines",
+            "Municipal"
+          ]
+        ],
+        "table_sha256": "9c1d9f5127818fffe26f6942a8e53ce46489311804e7cdc32b736b4a82bedddf",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "DestAirport"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              " ACV"
+            ],
+            [
+              " ABR"
+            ]
+          ],
+          "table_sha256": "38631d0e19c27935ae496bfae7a33d0250e210a9cc148a17506b903e98faa8ae"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev21_turn1",
+          "user": "delta airline is from which country?"
+        },
+        {
+          "id": "dev21_turn2",
+          "user": "what is the destination airport of flight no 44?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT a.Airline, TRIM(f.DestAirport) AS Destination FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE f.FlightNo=44",
+      "references": [
+        "SELECT DestAirport FROM flights where FlightNo  =  44"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Airline",
+          "Destination"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "United Airlines",
+            "ACV"
+          ],
+          [
+            "Continental Airlines",
+            "ABR"
+          ]
+        ],
+        "table_sha256": "323d4eb8d23deb65e0c60207ddb0fa7daef7cf704da3d81a1221bc28d452c34a",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "DestAirport"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              " ACV"
+            ],
+            [
+              " ABR"
+            ]
+          ],
+          "table_sha256": "38631d0e19c27935ae496bfae7a33d0250e210a9cc148a17506b903e98faa8ae"
+        }
+      ],
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

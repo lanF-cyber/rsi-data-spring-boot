@@ -1,0 +1,57 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV159_TURN2",
+  "ticket": "b9774ec8ad04418bb9e7ead9bb2bab04",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "7da928b3e66a87e4f02a973c0ea658b14da3cec166ddc4e6679889301b569121",
+  "case": "dev159_turn2",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT cell_number FROM Professionals WHERE professional_id = 1",
+      "questions": [
+        {
+          "id": "dev159_turn1",
+          "user": "Show every column of the records for professionals who live in Indiana."
+        },
+        {
+          "id": "dev159_turn2",
+          "user": "ok, I need to know the cell number of taryn"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "cell_number"
+      ],
+      "first_rows": [
+        [
+          "(275)939-2435x80863"
+        ]
+      ],
+      "table_sha256": "8d2f573b0bc2a46f4c0fdd6098d7cb0b64705b1ac61e12764ac6b52e11d55e9c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

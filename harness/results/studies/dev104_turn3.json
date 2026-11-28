@@ -1,0 +1,96 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV104_TURN3",
+  "ticket": "58482f092b5843789f267260a4d0170e",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "9be8f58f31038caca2571b519ff10139b0012088d14dedb2eefb530f47f97e16",
+  "case": "dev104_turn3",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights WHERE Airline = 1 AND DestAirport = 'ASY'",
+      "questions": [
+        {
+          "id": "dev104_turn1",
+          "user": "how many flights does United Airlines operate in USA?",
+          "follow": "how many flights does United Airlines have?"
+        },
+        {
+          "id": "dev104_turn2",
+          "user": "and how many destination airports do these flights have?"
+        },
+        {
+          "id": "dev104_turn3",
+          "user": "how many of those flights go to airport \"ASY\"?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。两版实际收到的用户消息不同",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY' AND EXISTS (SELECT 1 FROM airports s WHERE TRIM(s.AirportCode)=TRIM(f.SourceAirport) AND TRIM(s.CountryAbbrev)='US') AND EXISTS (SELECT 1 FROM airports d WHERE TRIM(d.AirportCode)=TRIM(f.DestAirport) AND TRIM(d.CountryAbbrev)='US')",
+      "questions": [
+        {
+          "id": "dev104_turn1",
+          "user": "how many flights does United Airlines operate in USA?"
+        },
+        {
+          "id": "dev104_turn2",
+          "user": "and how many destination airports do these flights have?"
+        },
+        {
+          "id": "dev104_turn3",
+          "user": "how many of those flights go to airport \"ASY\"?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。两版实际收到的用户消息不同",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          1
+        ]
+      ],
+      "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 0,
+  "set_match": false,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

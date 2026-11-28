@@ -1,0 +1,139 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_TENNIS_DETAIL",
+  "ticket": "de824e97ba9b411c8bb3719c1550ffb4",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "675ee802b9207483ef066a1bd9ee1cb6590a870586412286823a45597a17d7ea",
+  "action": "show_details",
+  "method": "detail",
+  "database": "wta_1",
+  "previous_rows": 487,
+  "columns": [
+    "last_name",
+    "ranking"
+  ],
+  "rows": 35615,
+  "first_rows": [
+    [
+      "Atucha Gomez",
+      1002
+    ],
+    [
+      "Atucha Gomez",
+      998
+    ],
+    [
+      "Atucha Gomez",
+      989
+    ],
+    [
+      "Atucha Gomez",
+      988
+    ],
+    [
+      "Atucha Gomez",
+      987
+    ],
+    [
+      "Atucha Gomez",
+      988
+    ],
+    [
+      "Atucha Gomez",
+      1014
+    ],
+    [
+      "Atucha Gomez",
+      1013
+    ]
+  ],
+  "table_sha256": "37c371217346eb39c305c2850425499ab04831543be40bedb73bc407a90cb1e9",
+  "set_match": true,
+  "clarification": "",
+  "evidence": {
+    "turn": 5,
+    "quote": "individual ranking record"
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "grain": "One row per recorded ranking",
+  "keys_unchanged": false,
+  "rows_without_source": 339,
+  "sql": "SELECT player_id, ranking AS metric_value, rowid AS source_id, ranking_date AS observed_at FROM rankings WHERE player_id != '' ORDER BY ranking_date, rowid",
+  "unordered_table_sha256": "f4a4d0d45402ea67976f3108c3b87428c02923d3dc6caf839d014ca7c1fdd560",
+  "case": "tennis-detail",
+  "steps": [
+    {
+      "case": "tennis-detail",
+      "action": "show_details",
+      "rows": 35615,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "9cd737d5faaa457c849e09f7dbf6e485",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "action": "show_details",
+    "method": "detail",
+    "columns": [
+      "last_name",
+      "Ranking"
+    ],
+    "rows": 35615,
+    "first_rows": [
+      [
+        "Atucha Gomez",
+        1002
+      ],
+      [
+        "Atucha Gomez",
+        998
+      ],
+      [
+        "Atucha Gomez",
+        989
+      ],
+      [
+        "Atucha Gomez",
+        988
+      ],
+      [
+        "Atucha Gomez",
+        987
+      ],
+      [
+        "Atucha Gomez",
+        988
+      ],
+      [
+        "Atucha Gomez",
+        1014
+      ],
+      [
+        "Atucha Gomez",
+        1013
+      ]
+    ],
+    "table_sha256": "37c371217346eb39c305c2850425499ab04831543be40bedb73bc407a90cb1e9",
+    "steps": [
+      {
+        "case": "tennis-detail",
+        "action": "show_details",
+        "rows": 35615,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

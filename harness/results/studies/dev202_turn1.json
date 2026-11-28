@@ -1,0 +1,303 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV202_TURN1",
+  "ticket": "9f62e74f2aa348a98469372d6e8fa24d",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0bbc1491e6c2c8293430f49a3e766de78aba7eff65eb250bc1fe97f5cc2ce598",
+  "case": "dev202_turn1",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters AS s JOIN Student_Enrolment AS e ON e.semester_id = s.semester_id GROUP BY s.semester_id, s.semester_name ORDER BY s.semester_name, s.semester_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "fall 2018",
+          3
+        ],
+        [
+          "spring 2010",
+          1
+        ],
+        [
+          "spring 2012",
+          1
+        ]
+      ],
+      "table_sha256": "b3c858ea9d06b155e04b28c0c38299d9142c5b94930377be535bc7540c30de77",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev202-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name, COUNT(e.student_enrolment_id) AS enrollment_count FROM Semesters s LEFT JOIN Student_Enrolment e ON e.semester_id=s.semester_id GROUP BY s.semester_id,s.semester_name ORDER BY s.semester_name,s.semester_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "Can you list the semester names and their enrollments?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 15 行、2 列，参考结果为 9 行、2 列。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 15,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "fall 2010",
+          0
+        ],
+        [
+          "fall 2018",
+          3
+        ],
+        [
+          "spring 2010",
+          1
+        ]
+      ],
+      "table_sha256": "8e0718b380fd9df4953adcfb0874ef86e386ad8ed60175a39432e42dde349211",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev202-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters s JOIN Student_Enrolment e ON e.semester_id=s.semester_id GROUP BY s.semester_id,s.semester_name ORDER BY s.semester_name,s.semester_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "Can you list the semester names and their enrollments?"
+        }
+      ],
+      "note": "Counts are enrollment records; semesters without enrollment records are excluded. Of 15 entities in scope, 6 had no matching record and 0 had records but no usable value.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "fall 2018",
+          3
+        ],
+        [
+          "spring 2010",
+          1
+        ],
+        [
+          "spring 2012",
+          1
+        ]
+      ],
+      "table_sha256": "b3c858ea9d06b155e04b28c0c38299d9142c5b94930377be535bc7540c30de77",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters AS s JOIN Student_Enrolment AS e ON e.semester_id = s.semester_id GROUP BY s.semester_id, s.semester_name ORDER BY s.semester_name, s.semester_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "fall 2018",
+          3
+        ],
+        [
+          "spring 2010",
+          1
+        ],
+        [
+          "spring 2012",
+          1
+        ]
+      ],
+      "table_sha256": "b3c858ea9d06b155e04b28c0c38299d9142c5b94930377be535bc7540c30de77",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters AS s JOIN Student_Enrolment AS e ON e.semester_id = s.semester_id GROUP BY s.semester_id, s.semester_name ORDER BY s.semester_name, s.semester_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "fall 2018",
+          3
+        ],
+        [
+          "spring 2010",
+          1
+        ],
+        [
+          "spring 2012",
+          1
+        ]
+      ],
+      "table_sha256": "b3c858ea9d06b155e04b28c0c38299d9142c5b94930377be535bc7540c30de77",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev202-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters AS s JOIN Student_Enrolment AS e ON e.semester_id = s.semester_id GROUP BY s.semester_id, s.semester_name ORDER BY s.semester_name, s.semester_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "fall 2018",
+          3
+        ],
+        [
+          "spring 2010",
+          1
+        ],
+        [
+          "spring 2012",
+          1
+        ]
+      ],
+      "table_sha256": "b3c858ea9d06b155e04b28c0c38299d9142c5b94930377be535bc7540c30de77",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev202-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT s.semester_name, COUNT(*) AS enrollment_count FROM Semesters AS s JOIN Student_Enrolment AS e ON e.semester_id = s.semester_id GROUP BY s.semester_id, s.semester_name ORDER BY s.semester_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        9
+      ],
+      "rows": 9,
+      "columns": [
+        "semester_name",
+        "enrollment_count"
+      ],
+      "first_rows": [
+        [
+          "spring 2010",
+          1
+        ],
+        [
+          "summer 2010",
+          4
+        ],
+        [
+          "winter 2010",
+          1
+        ]
+      ],
+      "table_sha256": "aeae8e2bf99ee078604d4e8fb19fab67f48591b6942d495dac790bca3921c769",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 6,
+  "graded": 7,
+  "set_match": false,
+  "rows": 69,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

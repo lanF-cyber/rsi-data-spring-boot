@@ -1,0 +1,57 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV249_TURN2",
+  "ticket": "e238023c11c547c38f12223a903552ef",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "b08df49d0f643295f1e4985ab2b741a7fb893b569ff46a2b52578cda0a185bcf",
+  "case": "dev249_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "action": "submit_answer",
+      "sql": "SELECT Population FROM country WHERE Name = 'Nigeria'",
+      "questions": [
+        {
+          "id": "dev249_turn1",
+          "user": "What African country has the largest population?"
+        },
+        {
+          "id": "dev249_turn2",
+          "user": "And what is the population of Nigeria?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Population"
+      ],
+      "first_rows": [
+        [
+          111506000
+        ]
+      ],
+      "table_sha256": "8a19ca291a56e1b21d65f8e8aa93762874713ef5afea89894237263c4bcd43a1",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

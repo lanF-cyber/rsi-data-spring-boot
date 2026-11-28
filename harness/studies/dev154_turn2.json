@@ -1,0 +1,68 @@
+{
+  "id": "dev154_turn2",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev154_turn1",
+          "user": "For each incident caused by a ship with tonnage code t, list the recorded number of people killed."
+        },
+        {
+          "id": "dev154_turn2",
+          "user": "For each of those incidents, list the recorded number of people injured, including zero counts."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT d.injured FROM death AS d JOIN ship AS s ON d.caused_by_ship_id = s.id WHERE TRIM(s.tonnage) = 't' ORDER BY d.id",
+      "references": [
+        "SELECT T1.injured FROM death AS T1 JOIN ship AS t2 ON T1.caused_by_ship_id  =  T2.id WHERE T2.tonnage  =  't'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "injured"
+        ],
+        "rows": 11,
+        "first_rows": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "table_sha256": "bdf936ba25c6a1b43a4ed7aee0aab67a897e7e0ea19e2ebccc4cdb2c452dd2c9",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "injured"
+          ],
+          "rows": 11,
+          "first_rows": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "table_sha256": "6d1ae728626bc0b856c69fb8e64d07449bf6c6422d73f45c68fb4b920f2ce701"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

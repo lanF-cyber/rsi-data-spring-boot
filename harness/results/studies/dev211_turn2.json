@@ -1,0 +1,83 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV211_TURN2",
+  "ticket": "9c186b45f59a4173908de37eff3e9677",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "5a9150259a2bfffd8e4ea59e463b139c774876dcfa7695d290d9b3f54f9a4079",
+  "case": "dev211_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Europe' AND Population = 80000 ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev211_turn1",
+          "user": "Can you please list all the names of the countries that are in the continent of Europe?"
+        },
+        {
+          "id": "dev211_turn2",
+          "user": "Can you please only show those countries with a population of 80000 in the table?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        0
+      ],
+      "rows": 0,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Europe' AND Population = 80000 ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev211_turn1",
+          "user": "Can you please list all the names of the countries that are in the continent of Europe?"
+        },
+        {
+          "id": "dev211_turn2",
+          "user": "Can you please only show those countries with a population of 80000 in the table?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        0
+      ],
+      "rows": 0,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 0,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

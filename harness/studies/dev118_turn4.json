@@ -1,0 +1,70 @@
+{
+  "id": "dev118_turn4",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        },
+        {
+          "id": "dev118_turn2",
+          "user": "What is the official language in Belgium?"
+        },
+        {
+          "id": "dev118_turn3",
+          "user": "What are the countries where arabic language is spoken"
+        },
+        {
+          "id": "dev118_turn4",
+          "user": "Please tell me all the languages spoken in Egypt."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT l.Language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name='Egypt' ORDER BY l.Language",
+      "references": [
+        "SELECT T2.language FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T1.name  =  \"Egypt\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Language"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "Arabic"
+          ],
+          [
+            "Sinaberberi"
+          ]
+        ],
+        "table_sha256": "19711f01d2a9611c647a9f272473cfe456add34975a5f6c23f7ecf4218b1d54c",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Language"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "Arabic"
+            ],
+            [
+              "Sinaberberi"
+            ]
+          ],
+          "table_sha256": "19711f01d2a9611c647a9f272473cfe456add34975a5f6c23f7ecf4218b1d54c"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

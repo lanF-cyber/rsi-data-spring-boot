@@ -1,0 +1,167 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV202_TURN3",
+  "ticket": "46ec0d549a694d0498924387031f6a57",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "dc28e701e4ee47f4d5b921a809dbd38ef42b23f1aea6bd4c00770fe4f034e0ee",
+  "case": "dev202_turn3",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT student_enrolment_id, degree_program_id FROM Student_Enrolment ORDER BY student_enrolment_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        },
+        {
+          "id": "dev202_turn3",
+          "user": "Across all semesters, list the student enrollment ID and degree program ID for each enrollment."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        15
+      ],
+      "rows": 15,
+      "columns": [
+        "student_enrolment_id",
+        "degree_program_id"
+      ],
+      "first_rows": [
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT student_enrolment_id, degree_program_id FROM Student_Enrolment ORDER BY student_enrolment_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        },
+        {
+          "id": "dev202_turn3",
+          "user": "Across all semesters, list the student enrollment ID and degree program ID for each enrollment."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        15
+      ],
+      "rows": 15,
+      "columns": [
+        "student_enrolment_id",
+        "degree_program_id"
+      ],
+      "first_rows": [
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev202-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT student_enrolment_id, degree_program_id FROM Student_Enrolment ORDER BY student_enrolment_id",
+      "questions": [
+        {
+          "id": "dev202_turn1",
+          "user": "For each semester that has at least one enrollment, show its name and the number of enrollment records."
+        },
+        {
+          "id": "dev202_turn2",
+          "user": "Which semester has the most enrollments?"
+        },
+        {
+          "id": "dev202_turn3",
+          "user": "Across all semesters, list the student enrollment ID and degree program ID for each enrollment."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        15
+      ],
+      "rows": 15,
+      "columns": [
+        "student_enrolment_id",
+        "degree_program_id"
+      ],
+      "first_rows": [
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "table_sha256": "a0f73f197ec3f4264254d091d3d4dc2e65679795058e8c628fa2094f2c30d52a",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 3,
+  "set_match": true,
+  "rows": 45,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

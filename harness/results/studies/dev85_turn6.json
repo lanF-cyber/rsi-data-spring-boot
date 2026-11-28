@@ -1,0 +1,147 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV85_TURN6",
+  "ticket": "843f6d5023344ccf9bf37b0bd6bd3f32",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a3997f5c6d53bd02c771fe77f9ab2dd4661e931b0ea268fbf6f27e27b239e263",
+  "case": "dev85_turn6",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name, Age, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC, Level_of_membership DESC, Name",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        },
+        {
+          "id": "dev85_turn4",
+          "user": "What is the age of membership level 8?"
+        },
+        {
+          "id": "dev85_turn5",
+          "user": "how many persons who have membership level greater than 4?"
+        },
+        {
+          "id": "dev85_turn6",
+          "user": "please sort the names of persons whose age from old to young according to the membership level?"
+        }
+      ],
+      "note": "Visitors with membership levels greater than 4, sorted from oldest to youngest.",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 3,
+      "columns": [
+        "Name",
+        "Age",
+        "Level_of_membership"
+      ],
+      "first_rows": [
+        [
+          "Fernando Gago",
+          36,
+          6
+        ],
+        [
+          "Gonzalo Higuaín",
+          35,
+          8
+        ],
+        [
+          "Guti Midfielder",
+          28,
+          5
+        ]
+      ],
+      "table_sha256": "1238d507fdd63fed493aeaf8c3eea1ba46ebc1ddc94b9e9e10dc30ae91056ba7",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name, Age, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC, Level_of_membership DESC, Name",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        },
+        {
+          "id": "dev85_turn3",
+          "user": "how many numbers of persons whose membership level is greater than 5?"
+        },
+        {
+          "id": "dev85_turn4",
+          "user": "What is the age of membership level 8?"
+        },
+        {
+          "id": "dev85_turn5",
+          "user": "how many persons who have membership level greater than 4?"
+        },
+        {
+          "id": "dev85_turn6",
+          "user": "please sort the names of persons whose age from old to young according to the membership level?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 3,
+      "columns": [
+        "Name",
+        "Age",
+        "Level_of_membership"
+      ],
+      "first_rows": [
+        [
+          "Fernando Gago",
+          36,
+          6
+        ],
+        [
+          "Gonzalo Higuaín",
+          35,
+          8
+        ],
+        [
+          "Guti Midfielder",
+          28,
+          5
+        ]
+      ],
+      "table_sha256": "1238d507fdd63fed493aeaf8c3eea1ba46ebc1ddc94b9e9e10dc30ae91056ba7",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 0,
+  "set_match": false,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV242_TURN2",
+  "ticket": "f5766205aba64a5da18cc69257dccb0a",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "b657ddb7aa7289eb77cc06c06d3ad1f94ca77d6991730c76749f70d5a2b64fc0",
+  "case": "dev242_turn2",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT c.Continent, COUNT(p.CountryId) AS country_count FROM continents c LEFT JOIN countries p ON p.Continent = c.ContId GROUP BY c.ContId, c.Continent",
+      "questions": [
+        {
+          "id": "dev242_turn1",
+          "user": "Show me continent IDs of each continent"
+        },
+        {
+          "id": "dev242_turn2",
+          "user": "Show me continent names and the number of countries they have"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "Continent",
+        "country_count"
+      ],
+      "first_rows": [
+        [
+          "america",
+          3
+        ],
+        [
+          "europe",
+          6
+        ],
+        [
+          "asia",
+          2
+        ]
+      ],
+      "table_sha256": "336bf689211db829fabc4469c3acfb5c7d3eac410b3f4b1516edf7de2c83ba8a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT c.Continent, COUNT(co.CountryId) AS country_count FROM continents c LEFT JOIN countries co ON co.Continent = c.ContId GROUP BY c.ContId, c.Continent",
+      "questions": [
+        {
+          "id": "dev242_turn1",
+          "user": "Show me continent IDs of each continent"
+        },
+        {
+          "id": "dev242_turn2",
+          "user": "Show me continent names and the number of countries they have"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "Continent",
+        "country_count"
+      ],
+      "first_rows": [
+        [
+          "america",
+          3
+        ],
+        [
+          "europe",
+          6
+        ],
+        [
+          "asia",
+          2
+        ]
+      ],
+      "table_sha256": "336bf689211db829fabc4469c3acfb5c7d3eac410b3f4b1516edf7de2c83ba8a",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 10,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

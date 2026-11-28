@@ -1,0 +1,99 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV130_TURN3",
+  "ticket": "18983ac5f9844fa6b15c4f72fdf74ed1",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "da334c5492cd5b303fa79b9d6eebb6db855138a8eca8df9296494f2250da670b",
+  "case": "dev130_turn3",
+  "database": "employee_hire_evaluation",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT MIN(Number_products) AS min_products FROM shop",
+      "questions": [
+        {
+          "id": "dev130_turn1",
+          "user": "How many stores are there?"
+        },
+        {
+          "id": "dev130_turn2",
+          "user": "What is the most products that one shop has?"
+        },
+        {
+          "id": "dev130_turn3",
+          "user": "What about the minimum number or products that one shop has?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "min_products"
+      ],
+      "first_rows": [
+        [
+          1600
+        ]
+      ],
+      "table_sha256": "3911548528bf4beec93d077d49cab4d77faaf59685fd3c87d20c09a9cebe453c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT MIN(Number_products) AS min_products FROM shop",
+      "questions": [
+        {
+          "id": "dev130_turn1",
+          "user": "How many stores are there?"
+        },
+        {
+          "id": "dev130_turn2",
+          "user": "What is the most products that one shop has?"
+        },
+        {
+          "id": "dev130_turn3",
+          "user": "What about the minimum number or products that one shop has?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "min_products"
+      ],
+      "first_rows": [
+        [
+          1600
+        ]
+      ],
+      "table_sha256": "3911548528bf4beec93d077d49cab4d77faaf59685fd3c87d20c09a9cebe453c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

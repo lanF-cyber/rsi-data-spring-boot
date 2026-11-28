@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV269_TURN2",
+  "ticket": "bfc9ade0334745ecba93aa117568845a",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "82a91170bdf078d44e083fa39d17c3b56094681f19377732b9032c0c5dfde358",
+  "case": "dev269_turn2",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent=t.ContId LEFT JOIN car_makers m ON m.Country=c.CountryId WHERE t.Continent='Europe' COLLATE NOCASE GROUP BY c.CountryId,c.CountryName ORDER BY c.CountryName",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "CountryName",
+        "ManufacturerCount"
+      ],
+      "first_rows": [
+        [
+          "france",
+          3
+        ],
+        [
+          "germany",
+          4
+        ],
+        [
+          "italy",
+          1
+        ]
+      ],
+      "table_sha256": "e568d2b449b9bd1461d79e96f02d0f22c566fa49e5bc975ff8bdeedf7d636114",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent = t.ContId LEFT JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE t.Continent = 'europe' GROUP BY c.CountryId, c.CountryName ORDER BY c.CountryName",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "CountryName",
+        "ManufacturerCount"
+      ],
+      "first_rows": [
+        [
+          "france",
+          3
+        ],
+        [
+          "germany",
+          4
+        ],
+        [
+          "italy",
+          1
+        ]
+      ],
+      "table_sha256": "e568d2b449b9bd1461d79e96f02d0f22c566fa49e5bc975ff8bdeedf7d636114",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

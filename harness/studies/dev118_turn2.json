@@ -1,0 +1,68 @@
+{
+  "id": "dev118_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev118_turn1",
+          "user": "List the names of the countries where English or Dutch is an official language. Return one row per country."
+        },
+        {
+          "id": "dev118_turn2",
+          "user": "What is the official language in Belgium?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT l.Language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name='Belgium' AND l.IsOfficial='T' ORDER BY l.Language",
+      "references": [
+        "SELECT T2.language FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T1.name  =  \"Belgium\" and T2.isofficial  =  \"T\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Language"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "Dutch"
+          ],
+          [
+            "French"
+          ],
+          [
+            "German"
+          ]
+        ],
+        "table_sha256": "6a93199c8e28a26f7bd8ee0955125858ab75a5e3b2ee42fac0712cfc9c0271fc",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Language"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "Dutch"
+            ],
+            [
+              "French"
+            ],
+            [
+              "German"
+            ]
+          ],
+          "table_sha256": "6a93199c8e28a26f7bd8ee0955125858ab75a5e3b2ee42fac0712cfc9c0271fc"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

@@ -1,0 +1,484 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV238_TURN3",
+  "ticket": "d21b6d5a69294cdc9152cd6b814268db",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e6f159fce606a3c893f0f5245f9284d86066be7be4dcf0d9ce8c643cc6b3194d",
+  "case": "dev238_turn3",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · e15a77f818de57debb8add9897ef2026",
+      "action": "submit_answer",
+      "sql": "SELECT d.dog_id, t.treatment_type_code FROM Dogs AS d LEFT JOIN Treatments AS t ON t.dog_id = d.dog_id WHERE UPPER(d.abandoned_yn) = 'Y' ORDER BY d.dog_id, t.treatment_type_code",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、2 列，参考结果为 6 行、2 列。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 0,
+      "columns": [
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 62911742da7a54d4a72d30b488c74263",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT d.abandoned_yn AS abandonment_flag, d.dog_id, t.treatment_type_code FROM Dogs d LEFT JOIN Treatments t ON t.dog_id=d.dog_id WHERE d.abandoned_yn IN ('0','1') ORDER BY abandonment_flag DESC,d.dog_id,t.treatment_type_code",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 19 行、3 列，参考结果为 6 行、2 列。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 19,
+      "columns": [
+        "abandonment_flag",
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [
+        [
+          "1",
+          1,
+          "WALK"
+        ],
+        [
+          "1",
+          14,
+          "EXAM"
+        ],
+        [
+          "1",
+          14,
+          "WALK"
+        ]
+      ],
+      "table_sha256": "e2bb6e6207191e63d09b38ffd6b835f86ca3f49d42927ee91b4d2988909f322f",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev238-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT d.dog_id, t.treatment_type_code, CASE TRIM(d.abandoned_yn) WHEN '1' THEN 'If 1 means abandoned' WHEN '0' THEN 'If 0 means abandoned' END AS candidate FROM Dogs d LEFT JOIN Treatments t ON t.dog_id=d.dog_id WHERE TRIM(d.abandoned_yn) IN ('0','1') ORDER BY TRIM(d.abandoned_yn) DESC,d.dog_id,t.treatment_type_code",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "Both possible interpretations are labeled because the abandonment code is unverified; NULL means no treatment is recorded.",
+      "prior_answer": null,
+      "analysis": "查询返回 21 行、3 列，参考结果为 6 行、2 列。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 21,
+      "columns": [
+        "dog_id",
+        "treatment_type_code",
+        "candidate"
+      ],
+      "first_rows": [
+        [
+          1,
+          "WALK",
+          "If 1 means abandoned"
+        ],
+        [
+          14,
+          "EXAM",
+          "If 1 means abandoned"
+        ],
+        [
+          14,
+          "WALK",
+          "If 1 means abandoned"
+        ]
+      ],
+      "table_sha256": "5187c2c7b7b06b094ac37c176c93bdc541668a181b63fe3d48e66c2570cae4a3",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev238-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT d.abandoned_yn AS abandonment_code, d.dog_id, t.treatment_type_code FROM Dogs d LEFT JOIN Treatments t ON t.dog_id=d.dog_id WHERE d.abandoned_yn IN ('0','1') ORDER BY d.abandoned_yn,d.dog_id,t.treatment_type_code",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "Both code groups are shown because the abandonment encoding is unconfirmed; NULL means no treatment type code is available.",
+      "prior_answer": null,
+      "analysis": "查询返回 21 行、3 列，参考结果为 6 行、2 列。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 21,
+      "columns": [
+        "abandonment_code",
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [
+        [
+          "0",
+          2,
+          "EXAM"
+        ],
+        [
+          "0",
+          2,
+          "VAC"
+        ],
+        [
+          "0",
+          3,
+          null
+        ]
+      ],
+      "table_sha256": "83a61d7a769417f2526504a93f1671f7de9b8d1965e70c7397801ba6bf97fdb0",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT d.dog_id, t.treatment_type_code FROM Dogs AS d LEFT JOIN Treatments AS t ON t.dog_id = d.dog_id WHERE UPPER(d.abandoned_yn) IN ('Y', 'YES') ORDER BY d.dog_id, t.treatment_type_code;",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、2 列，参考结果为 6 行、2 列。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 0,
+      "columns": [
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT d.dog_id, t.treatment_type_code FROM Dogs AS d LEFT JOIN Treatments AS t ON t.dog_id = d.dog_id WHERE d.abandoned_yn = '1' ORDER BY d.dog_id, t.treatment_type_code",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [
+        [
+          1,
+          "WALK"
+        ],
+        [
+          14,
+          "EXAM"
+        ],
+        [
+          14,
+          "WALK"
+        ]
+      ],
+      "table_sha256": "a739635a9bdeb6d9889d06e1f74cf6c45e708eedb34e52248e780b6dc299e0d7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT d.abandoned_yn AS abandonment_flag, d.dog_id, t.treatment_type_code FROM Dogs d LEFT JOIN Treatments t ON t.dog_id=d.dog_id WHERE d.abandoned_yn IN ('0','1') ORDER BY d.abandoned_yn DESC,d.dog_id,t.treatment_type_code",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "This covers all dogs, not just the six without treatment. Both flag values are shown because the database does not define which means abandoned. A NULL treatment code indicates no associated treatment code.",
+      "prior_answer": null,
+      "analysis": "查询返回 21 行、3 列，参考结果为 6 行、2 列。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 21,
+      "columns": [
+        "abandonment_flag",
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [
+        [
+          "1",
+          1,
+          "WALK"
+        ],
+        [
+          "1",
+          14,
+          "EXAM"
+        ],
+        [
+          "1",
+          14,
+          "WALK"
+        ]
+      ],
+      "table_sha256": "f604ebfdf0923455fca4c1af5d46dd45df33cea08876cf6c2f15a66928666f7f",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT d.abandoned_yn, d.dog_id, t.treatment_type_code FROM Dogs d LEFT JOIN Treatments t ON t.dog_id=d.dog_id WHERE d.abandoned_yn IN ('0','1') ORDER BY d.abandoned_yn,d.dog_id,t.treatment_type_code",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "The database does not define which abandonment code means abandoned, so the list shows both codes separately. A NULL treatment type code indicates no associated treatment record.",
+      "prior_answer": null,
+      "analysis": "查询返回 21 行、3 列，参考结果为 6 行、2 列。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 21,
+      "columns": [
+        "abandoned_yn",
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [
+        [
+          "0",
+          2,
+          "EXAM"
+        ],
+        [
+          "0",
+          2,
+          "VAC"
+        ],
+        [
+          "0",
+          3,
+          null
+        ]
+      ],
+      "table_sha256": "83a61d7a769417f2526504a93f1671f7de9b8d1965e70c7397801ba6bf97fdb0",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT d.dog_id, t.treatment_type_code FROM Dogs AS d LEFT JOIN Treatments AS t ON t.dog_id = d.dog_id WHERE UPPER(d.abandoned_yn) IN ('Y', 'YES') ORDER BY d.dog_id, t.treatment_type_code;",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 0 行、2 列，参考结果为 6 行、2 列。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 0,
+      "columns": [
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT d.dog_id, t.treatment_type_code FROM Dogs AS d LEFT JOIN Treatments AS t ON t.dog_id = d.dog_id WHERE d.abandoned_yn = '1' ORDER BY d.dog_id, t.treatment_type_code",
+      "questions": [
+        {
+          "id": "dev238_turn1",
+          "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?"
+        },
+        {
+          "id": "dev238_turn2",
+          "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?"
+        },
+        {
+          "id": "dev238_turn3",
+          "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "dog_id",
+        "treatment_type_code"
+      ],
+      "first_rows": [
+        [
+          1,
+          "WALK"
+        ],
+        [
+          14,
+          "EXAM"
+        ],
+        [
+          14,
+          "WALK"
+        ]
+      ],
+      "table_sha256": "a739635a9bdeb6d9889d06e1f74cf6c45e708eedb34e52248e780b6dc299e0d7",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 10,
+  "set_match": false,
+  "rows": 115,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

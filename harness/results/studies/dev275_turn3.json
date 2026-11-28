@@ -1,0 +1,119 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV275_TURN3",
+  "ticket": "f31176c35e2c426aab0b4d82d8359b1e",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "14dfda73b8ebaa0f21e70abdb226e148ada545c9f8c0a3847ccf833afd79b746",
+  "case": "dev275_turn3",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Continent, SUM(Population) AS TotalPopulation FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72 ORDER BY Continent",
+      "questions": [
+        {
+          "id": "dev275_turn1",
+          "user": "Hi, what is the population of the Caribbean?"
+        },
+        {
+          "id": "dev275_turn2",
+          "user": "What continents have an average life expectancy shorter than 72?"
+        },
+        {
+          "id": "dev275_turn3",
+          "user": "Can you give me the total population for each of those continents?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Continent",
+        "TotalPopulation"
+      ],
+      "first_rows": [
+        [
+          "Africa",
+          784475000
+        ],
+        [
+          "Asia",
+          3705025700
+        ],
+        [
+          "Oceania",
+          30401150
+        ]
+      ],
+      "table_sha256": "a0822b59bd342167339e076e848ecc1e7dcab4fc3278b0a7dfe4ed014c982f93",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Continent, SUM(Population) AS TotalPopulation FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72 ORDER BY Continent",
+      "questions": [
+        {
+          "id": "dev275_turn1",
+          "user": "Hi, what is the population of the Caribbean?"
+        },
+        {
+          "id": "dev275_turn2",
+          "user": "What continents have an average life expectancy shorter than 72?"
+        },
+        {
+          "id": "dev275_turn3",
+          "user": "Can you give me the total population for each of those continents?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        4
+      ],
+      "rows": 4,
+      "columns": [
+        "Continent",
+        "TotalPopulation"
+      ],
+      "first_rows": [
+        [
+          "Africa",
+          784475000
+        ],
+        [
+          "Asia",
+          3705025700
+        ],
+        [
+          "Oceania",
+          30401150
+        ]
+      ],
+      "table_sha256": "a0822b59bd342167339e076e848ecc1e7dcab4fc3278b0a7dfe4ed014c982f93",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

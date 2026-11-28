@@ -1,0 +1,120 @@
+{
+  "id": "dev12_turn1",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev12-1 · v3",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE GovernmentForm = 'US Territory' ORDER BY Name",
+      "references": [
+        "SELECT Name FROM country WHERE GovernmentForm   =   \"US Territory\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "American Samoa"
+          ],
+          [
+            "Guam"
+          ],
+          [
+            "Virgin Islands, U.S."
+          ]
+        ],
+        "table_sha256": "0a6479909ad9526be927f959925940d077d5bb7d15e263f1939f691786233c03",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "American Samoa"
+            ],
+            [
+              "Guam"
+            ],
+            [
+              "Virgin Islands, U.S."
+            ]
+          ],
+          "table_sha256": "0a6479909ad9526be927f959925940d077d5bb7d15e263f1939f691786233c03"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev12-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev12_turn1",
+          "user": "Can you list all nations whose government is US territory?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE GovernmentForm = 'US Territory' ORDER BY Name",
+      "references": [
+        "SELECT Name FROM country WHERE GovernmentForm   =   \"US Territory\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 3,
+        "first_rows": [
+          [
+            "American Samoa"
+          ],
+          [
+            "Guam"
+          ],
+          [
+            "Virgin Islands, U.S."
+          ]
+        ],
+        "table_sha256": "0a6479909ad9526be927f959925940d077d5bb7d15e263f1939f691786233c03",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 3,
+          "first_rows": [
+            [
+              "American Samoa"
+            ],
+            [
+              "Guam"
+            ],
+            [
+              "Virgin Islands, U.S."
+            ]
+          ],
+          "table_sha256": "0a6479909ad9526be927f959925940d077d5bb7d15e263f1939f691786233c03"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

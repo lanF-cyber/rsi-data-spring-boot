@@ -1,0 +1,174 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_WORLD_COMPOUND",
+  "ticket": "8d01fb6be2904b79a70fda9172d09770",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "842224b39c23b367d5425bd5ed937d9141d43add38d9b8a42f641a310aaba62f",
+  "action": "add_column",
+  "method": "average",
+  "database": "world_1",
+  "previous_rows": 25,
+  "columns": [
+    "continent",
+    "region",
+    "countries",
+    "average_population"
+  ],
+  "rows": 25,
+  "first_rows": [
+    [
+      "Africa",
+      "Central Africa",
+      9,
+      10628000.0
+    ],
+    [
+      "Africa",
+      "Eastern Africa",
+      20,
+      12349950.0
+    ],
+    [
+      "Africa",
+      "Northern Africa",
+      7,
+      24752285.714285713
+    ],
+    [
+      "Africa",
+      "Southern Africa",
+      5,
+      9377200.0
+    ],
+    [
+      "Africa",
+      "Western Africa",
+      17,
+      13039529.411764706
+    ],
+    [
+      "Antarctica",
+      "Antarctica",
+      5,
+      0.0
+    ],
+    [
+      "Asia",
+      "Eastern Asia",
+      8,
+      188416000.0
+    ],
+    [
+      "Asia",
+      "Middle East",
+      18,
+      10465594.444444444
+    ]
+  ],
+  "table_sha256": "0d3bb7e5f6472fae28b2ec7525b8f6b3429e9298e94f698a9b6c81fedadbcc1a",
+  "set_match": true,
+  "clarification": "",
+  "evidence": {
+    "turn": 2,
+    "quote": "average population per country"
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "grain": "One row per continent and region",
+  "keys_unchanged": true,
+  "rows_without_source": 0,
+  "sql": "SELECT Continent AS continent, Region AS region, Population AS metric_value, Code AS source_id, NULL AS observed_at FROM country",
+  "case": "world-compound",
+  "steps": [
+    {
+      "case": "world-compound",
+      "action": "add_column",
+      "rows": 25,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "4b98bf49ce8d4f39b203eed9a874f0c0",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "action": "add_column",
+    "method": "average",
+    "columns": [
+      "continent",
+      "region",
+      "countries",
+      "Average population per country"
+    ],
+    "rows": 25,
+    "first_rows": [
+      [
+        "Africa",
+        "Central Africa",
+        9,
+        10628000.0
+      ],
+      [
+        "Africa",
+        "Eastern Africa",
+        20,
+        12349950.0
+      ],
+      [
+        "Africa",
+        "Northern Africa",
+        7,
+        24752285.714285713
+      ],
+      [
+        "Africa",
+        "Southern Africa",
+        5,
+        9377200.0
+      ],
+      [
+        "Africa",
+        "Western Africa",
+        17,
+        13039529.411764706
+      ],
+      [
+        "Antarctica",
+        "Antarctica",
+        5,
+        0.0
+      ],
+      [
+        "Asia",
+        "Eastern Asia",
+        8,
+        188416000.0
+      ],
+      [
+        "Asia",
+        "Middle East",
+        18,
+        10465594.444444444
+      ]
+    ],
+    "table_sha256": "0d3bb7e5f6472fae28b2ec7525b8f6b3429e9298e94f698a9b6c81fedadbcc1a",
+    "steps": [
+      {
+        "case": "world-compound",
+        "action": "add_column",
+        "rows": 25,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

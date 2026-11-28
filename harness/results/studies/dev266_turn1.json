@@ -1,0 +1,95 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV266_TURN1",
+  "ticket": "920c2eeead4d4737903d73ce89cb7429",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "728f2316fdd051bd7d5319e1ef7328f94750bafe3594ab1b9cae96051fd08731",
+  "case": "dev266_turn1",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev266-1 · v3",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT course_id, COUNT(*) AS n FROM Student_Enrolment_Courses GROUP BY course_id) SELECT c.course_name FROM Courses c JOIN counts x ON x.course_id=c.course_id WHERE x.n=(SELECT MIN(y.n) FROM counts y JOIN Courses z ON z.course_id=y.course_id) ORDER BY c.course_name",
+      "questions": [
+        {
+          "id": "dev266_turn1",
+          "user": "Among courses with at least one enrollment record, which course names have the fewest enrollments? Include ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "course_name"
+      ],
+      "first_rows": [
+        [
+          "ai"
+        ],
+        [
+          "db"
+        ],
+        [
+          "en"
+        ]
+      ],
+      "table_sha256": "c6454eed2cec57aa656428035a30b16e9a8240824a2ab12be3f19d673ec088bd",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev266-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT c.course_id, c.course_name, COUNT(*) AS n FROM Courses c JOIN Student_Enrolment_Courses e ON e.course_id=c.course_id GROUP BY c.course_id,c.course_name) SELECT course_name FROM counts WHERE n=(SELECT MIN(n) FROM counts) ORDER BY course_name",
+      "questions": [
+        {
+          "id": "dev266_turn1",
+          "user": "Among courses with at least one enrollment record, which course names have the fewest enrollments? Include ties."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "course_name"
+      ],
+      "first_rows": [
+        [
+          "ai"
+        ],
+        [
+          "db"
+        ],
+        [
+          "en"
+        ]
+      ],
+      "table_sha256": "c6454eed2cec57aa656428035a30b16e9a8240824a2ab12be3f19d673ec088bd",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 10,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

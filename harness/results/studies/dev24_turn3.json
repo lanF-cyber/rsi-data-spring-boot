@@ -1,0 +1,61 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV24_TURN3",
+  "ticket": "6afc674bdebb46aba7bc12fef5e6b856",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "31e153c07827f0ed7d59b809c18a790c351571039c602c102b7ee72e8535f077",
+  "case": "dev24_turn3",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT cost_of_treatment FROM Treatments WHERE date_of_treatment = (SELECT MAX(date_of_treatment) FROM Treatments)",
+      "questions": [
+        {
+          "id": "dev24_turn1",
+          "user": "How many different treatments are there?"
+        },
+        {
+          "id": "dev24_turn2",
+          "user": "Show the complete record for the treatment with the highest recorded cost. Include all treatments tied at that cost."
+        },
+        {
+          "id": "dev24_turn3",
+          "user": "What was the recorded cost of the most recent treatment across all treatment types?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "cost_of_treatment"
+      ],
+      "first_rows": [
+        [
+          407
+        ]
+      ],
+      "table_sha256": "0648bd13af7a2cca3cdeb2ace8f148acd054396de50282c16883765de7e4e411",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 1,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

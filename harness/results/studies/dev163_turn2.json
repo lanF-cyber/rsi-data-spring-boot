@@ -1,0 +1,103 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV163_TURN2",
+  "ticket": "ae87b7beed284f0cb7aeda8489c3e11c",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e9436220142f2ad19120d6a25a408309e18bf081e2fe3721c7bcc5a988e57522",
+  "case": "dev163_turn2",
+  "database": "cre_Doc_Template_Mgt",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT t.Template_ID FROM Templates t WHERE NOT EXISTS (SELECT 1 FROM Documents d WHERE d.Template_ID = t.Template_ID)",
+      "questions": [
+        {
+          "id": "dev163_turn1",
+          "user": "what are all of the template ids?"
+        },
+        {
+          "id": "dev163_turn2",
+          "user": "which of those is not used in a document"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        8
+      ],
+      "rows": 8,
+      "columns": [
+        "Template_ID"
+      ],
+      "first_rows": [
+        [
+          0
+        ],
+        [
+          9
+        ],
+        [
+          15
+        ]
+      ],
+      "table_sha256": "85d702c2bd7de0eb493ffba6e2d824bd4ce54960e685363d75254b40bc8eefe5",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT t.Template_ID FROM Templates t WHERE NOT EXISTS (SELECT 1 FROM Documents d WHERE d.Template_ID = t.Template_ID) ORDER BY t.Template_ID",
+      "questions": [
+        {
+          "id": "dev163_turn1",
+          "user": "what are all of the template ids?"
+        },
+        {
+          "id": "dev163_turn2",
+          "user": "which of those is not used in a document"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        8
+      ],
+      "rows": 8,
+      "columns": [
+        "Template_ID"
+      ],
+      "first_rows": [
+        [
+          0
+        ],
+        [
+          9
+        ],
+        [
+          15
+        ]
+      ],
+      "table_sha256": "85d702c2bd7de0eb493ffba6e2d824bd4ce54960e685363d75254b40bc8eefe5",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 16,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

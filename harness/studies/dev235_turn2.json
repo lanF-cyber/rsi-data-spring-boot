@@ -1,0 +1,512 @@
+{
+  "id": "dev235_turn2",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · bdc6999f742b50bea4030d6b8e9ccbef",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline FROM airlines a JOIN flights f ON a.uid = f.Airline WHERE f.FlightNo IN (SELECT FlightNo FROM flights WHERE SourceAirport = 'AHD')",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "查询返回 0 行、1 列，参考结果为 8 行、1 列。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · e7debf1360af5d1fa094819a89498ca5",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE TRIM(f.SourceAirport) = 'AHD' ORDER BY a.Airline",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "AirTran Airways"
+          ],
+          [
+            "Delta Airlines"
+          ],
+          [
+            "Frontier Airlines"
+          ]
+        ],
+        "table_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev235-1 · v3",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(a.Airline) AS Airline FROM airlines a JOIN flights f ON a.uid=f.Airline WHERE f.FlightNo IN (SELECT FlightNo FROM flights WHERE TRIM(SourceAirport)='AHD') ORDER BY Airline",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 9,
+        "first_rows": [
+          [
+            "AirTran Airways"
+          ],
+          [
+            "American Airlines"
+          ],
+          [
+            "Delta Airlines"
+          ]
+        ],
+        "table_sha256": "609dc2cc1ed7d4ed6b80f6b3a4002fdefe438216c55849b08e3c1690d4e2124d",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "查询返回 9 行、1 列，参考结果为 8 行、1 列。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev235-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE f.SourceAirport=' AHD' ORDER BY a.Airline",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "AirTran Airways"
+          ],
+          [
+            "Delta Airlines"
+          ],
+          [
+            "Frontier Airlines"
+          ]
+        ],
+        "table_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline FROM airlines a JOIN flights f ON a.uid = f.Airline WHERE f.FlightNo IN (SELECT FlightNo FROM flights WHERE SourceAirport = 'AHD')",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": false,
+      "reference_note": "同一用户输入序列",
+      "note": "No airlines match because no flights have AHD as their source airport.",
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "查询返回 0 行、1 列，参考结果为 8 行、1 列。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "ask_user",
+      "sql": "",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": false,
+      "reference_note": "同一用户输入序列",
+      "note": "Should I list only airlines that operate those flights from AHD, or also airlines that use the same flight numbers on flights from other airports?",
+      "verified": {
+        "columns": [],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "历史动作为 ask_user，没有提交查询表。"
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "答后补问",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE f.SourceAirport = ' AHD' ORDER BY a.Airline",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "AirTran Airways"
+          ],
+          [
+            "Delta Airlines"
+          ],
+          [
+            "Frontier Airlines"
+          ]
+        ],
+        "table_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline FROM airlines a JOIN flights f ON a.uid = f.Airline WHERE f.FlightNo IN (SELECT FlightNo FROM flights WHERE SourceAirport = 'AHD')",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": false,
+      "note": "No airlines match because no flights have AHD as their source airport.",
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "查询返回 0 行、1 列，参考结果为 8 行、1 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev235_turn1",
+          "user": "Can you list all the flight numbers that have a source airport value of AHD?"
+        },
+        {
+          "id": "dev235_turn2",
+          "user": "Can you list the names of all the unique airlines that belong to those flight numbers?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT a.Airline FROM airlines AS a JOIN flights AS f ON a.uid = f.Airline WHERE f.SourceAirport = ' AHD';",
+      "references": [
+        "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Airline"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "United Airlines"
+          ],
+          [
+            "US Airways"
+          ],
+          [
+            "Delta Airlines"
+          ]
+        ],
+        "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Airline"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "United Airlines"
+            ],
+            [
+              "US Airways"
+            ],
+            [
+              "Delta Airlines"
+            ]
+          ],
+          "table_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": 8,
+  "category": "专项问次"
+}

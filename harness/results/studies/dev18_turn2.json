@@ -1,0 +1,91 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV18_TURN2",
+  "ticket": "89a5cda08f0942ab875d9b9db124f88a",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "0f6147492a9cb1750ea63d1db248bf7b59b957535bd740a46f9372a9b9fc89dd",
+  "case": "dev18_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT GovernmentForm) AS distinct_government_forms FROM country",
+      "questions": [
+        {
+          "id": "dev18_turn1",
+          "user": "Hi. How many countries are listed in total?"
+        },
+        {
+          "id": "dev18_turn2",
+          "user": "Of the 239 countries, how many different forms of government are there among them?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "distinct_government_forms"
+      ],
+      "first_rows": [
+        [
+          35
+        ]
+      ],
+      "table_sha256": "82712f790a1d18c6fe08d88403992901d6d8833369ef6440019becb434944c2c",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(DISTINCT GovernmentForm) AS distinct_government_forms FROM country",
+      "questions": [
+        {
+          "id": "dev18_turn1",
+          "user": "Hi. How many countries are listed in total?"
+        },
+        {
+          "id": "dev18_turn2",
+          "user": "Of the 239 countries, how many different forms of government are there among them?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "distinct_government_forms"
+      ],
+      "first_rows": [
+        [
+          35
+        ]
+      ],
+      "table_sha256": "82712f790a1d18c6fe08d88403992901d6d8833369ef6440019becb434944c2c",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

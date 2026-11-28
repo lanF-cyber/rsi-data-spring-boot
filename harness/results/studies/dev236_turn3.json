@@ -1,0 +1,99 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV236_TURN3",
+  "ticket": "65fe381aa90a4816b050f8f3f266b3f9",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "c4a3cd4d2c091d680274419f0430df7715124e4dc7764818d455b8212cddb241",
+  "case": "dev236_turn3",
+  "database": "concert_singer",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM stadium WHERE Average = (SELECT MAX(Average) FROM stadium)",
+      "questions": [
+        {
+          "id": "dev236_turn1",
+          "user": "How many stadiums can accommodate more than 1000 people in average.?"
+        },
+        {
+          "id": "dev236_turn2",
+          "user": "sorry , What is the name of the stadium with the lowest attendance in average.?"
+        },
+        {
+          "id": "dev236_turn3",
+          "user": "What about the one with highest average attendance?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Stark's Park"
+        ]
+      ],
+      "table_sha256": "4455d53dbb65326e46084682aeb24c21e9b4d16534dfdd74337c3b199b7a4ec4",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM stadium WHERE Average = (SELECT MAX(Average) FROM stadium)",
+      "questions": [
+        {
+          "id": "dev236_turn1",
+          "user": "How many stadiums can accommodate more than 1000 people in average.?"
+        },
+        {
+          "id": "dev236_turn2",
+          "user": "sorry , What is the name of the stadium with the lowest attendance in average.?"
+        },
+        {
+          "id": "dev236_turn3",
+          "user": "What about the one with highest average attendance?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Stark's Park"
+        ]
+      ],
+      "table_sha256": "4455d53dbb65326e46084682aeb24c21e9b4d16534dfdd74337c3b199b7a4ec4",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

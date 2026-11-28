@@ -1,0 +1,143 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV28_TURN1",
+  "ticket": "9497eb81920843efa2976a1b08516263",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "596aafd294109e92c4d5cd036cd3561bf0afde7a4abac701e012b0c206c3e491",
+  "case": "dev28_turn1",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · d80d30944532508c8bb4f9129fea229b",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights AS f JOIN airports AS a ON f.DestAirport = a.AirportCode WHERE LOWER(a.City) IN ('aberdeen', 'abilene')",
+      "questions": [
+        {
+          "id": "dev28_turn1",
+          "user": "how many flights are landing in the city of aberdeen or abilene"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · a1bc3c5a8f31542aa18202753e2a422d",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND LOWER(TRIM(a.City)) IN ('aberdeen','abilene'))",
+      "questions": [
+        {
+          "id": "dev28_turn1",
+          "user": "how many flights are landing in the city of aberdeen or abilene"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          47
+        ]
+      ],
+      "table_sha256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airports a ON f.DestAirport = a.AirportCode WHERE a.City COLLATE NOCASE IN ('Aberdeen','Abilene')",
+      "questions": [
+        {
+          "id": "dev28_turn1",
+          "user": "how many flights are landing in the city of aberdeen or abilene"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          0
+        ]
+      ],
+      "table_sha256": "db407f11d7ede59abaab0e98e097ff2dae10a048207b801745d7199ef19c2387",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND a.City IN ('Aberdeen ', 'Abilene '))",
+      "questions": [
+        {
+          "id": "dev28_turn1",
+          "user": "how many flights are landing in the city of aberdeen or abilene"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "flight_count"
+      ],
+      "first_rows": [
+        [
+          47
+        ]
+      ],
+      "table_sha256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 4,
+  "set_match": false,
+  "rows": 4,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

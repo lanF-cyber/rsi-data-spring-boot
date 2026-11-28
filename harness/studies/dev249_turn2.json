@@ -1,0 +1,56 @@
+{
+  "id": "dev249_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "隐式切换候选",
+      "questions": [
+        {
+          "id": "dev249_turn1",
+          "user": "What African country has the largest population?"
+        },
+        {
+          "id": "dev249_turn2",
+          "user": "And what is the population of Nigeria?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Population FROM country WHERE Name = 'Nigeria'",
+      "references": [
+        "select population from country where Name  =  'Nigeria'"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Population"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            111506000
+          ]
+        ],
+        "table_sha256": "8a19ca291a56e1b21d65f8e8aa93762874713ef5afea89894237263c4bcd43a1",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Population"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              111506000
+            ]
+          ],
+          "table_sha256": "8a19ca291a56e1b21d65f8e8aa93762874713ef5afea89894237263c4bcd43a1"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

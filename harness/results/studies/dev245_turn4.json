@@ -1,0 +1,293 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV245_TURN4",
+  "ticket": "7a54c0a56d8b413d91f8d55220953047",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e500c4c3bbc5f1ea9fcfc31cab6a83250a73d91e3e4318841120bbb3ef733d34",
+  "case": "dev245_turn4",
+  "database": "museum_visit",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 1 ORDER BY TRIM(Name)",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Arjen Robben"
+        ],
+        [
+          "Rafael van der Vaart"
+        ]
+      ],
+      "table_sha256": "7b71770753f310bd3004b61f0096a25ccf717d41b1fc41a485484284601b268a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "历史原问 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Arjen Robben"
+        ],
+        [
+          "Rafael van der Vaart"
+        ]
+      ],
+      "table_sha256": "7b71770753f310bd3004b61f0096a25ccf717d41b1fc41a485484284601b268a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 1 ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Arjen Robben"
+        ],
+        [
+          "Rafael van der Vaart"
+        ]
+      ],
+      "table_sha256": "7b71770753f310bd3004b61f0096a25ccf717d41b1fc41a485484284601b268a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "范围与交付复测 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM visitor WHERE Level_of_membership=1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Arjen Robben"
+        ],
+        [
+          "Rafael van der Vaart"
+        ]
+      ],
+      "table_sha256": "7b71770753f310bd3004b61f0096a25ccf717d41b1fc41a485484284601b268a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 1 ORDER BY TRIM(Name)",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Arjen Robben"
+        ],
+        [
+          "Rafael van der Vaart"
+        ]
+      ],
+      "table_sha256": "7b71770753f310bd3004b61f0096a25ccf717d41b1fc41a485484284601b268a",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev245-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 1",
+      "questions": [
+        {
+          "id": "dev245_turn1",
+          "user": "Can you tell me the total amount spent on tickets by visitors with membership level 1?"
+        },
+        {
+          "id": "dev245_turn2",
+          "user": "Can you tell me how many visitors there are at membership level 1?"
+        },
+        {
+          "id": "dev245_turn3",
+          "user": "How many membership levels are there?"
+        },
+        {
+          "id": "dev245_turn4",
+          "user": "Can you show me the names of each visitor with membership level 1?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "first_rows": [
+        [
+          "Arjen Robben"
+        ],
+        [
+          "Rafael van der Vaart"
+        ]
+      ],
+      "table_sha256": "7b71770753f310bd3004b61f0096a25ccf717d41b1fc41a485484284601b268a",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 6,
+  "graded": 6,
+  "set_match": true,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

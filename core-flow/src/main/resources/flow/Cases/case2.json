@@ -2,7 +2,7 @@
   "id": "@training.cosql/FLOW_CASE2",
   "name": "FLOW_CASE2",
   "type": "flow",
-  "title": "省略的主语是机场",
+  "title": "统计有始发航班的机场",
   "description": "dev92_turn2 · flight_2",
   "params": [
     {

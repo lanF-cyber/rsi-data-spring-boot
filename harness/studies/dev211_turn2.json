@@ -1,0 +1,88 @@
+{
+  "id": "dev211_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev211_turn1",
+          "user": "Can you please list all the names of the countries that are in the continent of Europe?"
+        },
+        {
+          "id": "dev211_turn2",
+          "user": "Can you please only show those countries with a population of 80000 in the table?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Europe' AND Population = 80000 ORDER BY Name",
+      "references": [
+        "SELECT Name FROM country WHERE continent   =   \"Europe\" AND Population   =   \"80000\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 0,
+          "first_rows": [],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev211_turn1",
+          "user": "Can you please list all the names of the countries that are in the continent of Europe?"
+        },
+        {
+          "id": "dev211_turn2",
+          "user": "Can you please only show those countries with a population of 80000 in the table?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Name FROM country WHERE Continent = 'Europe' AND Population = 80000 ORDER BY Name",
+      "references": [
+        "SELECT Name FROM country WHERE continent   =   \"Europe\" AND Population   =   \"80000\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 0,
+        "first_rows": [],
+        "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 0,
+          "first_rows": [],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

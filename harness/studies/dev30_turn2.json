@@ -1,0 +1,144 @@
+{
+  "id": "dev30_turn2",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev30_turn1",
+          "user": "Which titles were directed by Ben Jones or Brandon Vietti?"
+        },
+        {
+          "id": "dev30_turn2",
+          "user": "What are their original air dates?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Title, Original_air_date FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+      "references": [
+        "SELECT Title, original_air_date FROM Cartoon WHERE Directed_by  =  \"Ben Jones\" OR Directed_by  =  \"Brandon Vietti\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Title",
+          "Original_air_date"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "The Rise of the Blue Beetle!",
+            "November14,2008"
+          ],
+          [
+            "Terror on Dinosaur Island!",
+            "November21,2008"
+          ],
+          [
+            "Day of the Dark Knight!",
+            "January2,2009"
+          ]
+        ],
+        "table_sha256": "e1b284ef1bad94cb8052a5547e4ac579ccf61d126fe646234ef2481d67767a25",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Title",
+            "Original_air_date"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "The Rise of the Blue Beetle!",
+              "November14,2008"
+            ],
+            [
+              "Terror on Dinosaur Island!",
+              "November21,2008"
+            ],
+            [
+              "Day of the Dark Knight!",
+              "January2,2009"
+            ]
+          ],
+          "table_sha256": "e1b284ef1bad94cb8052a5547e4ac579ccf61d126fe646234ef2481d67767a25"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev30_turn1",
+          "user": "Which titles were directed by Ben Jones or Brandon Vietti?"
+        },
+        {
+          "id": "dev30_turn2",
+          "user": "What are their original air dates?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Title, Original_air_date FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+      "references": [
+        "SELECT Title, original_air_date FROM Cartoon WHERE Directed_by  =  \"Ben Jones\" OR Directed_by  =  \"Brandon Vietti\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Title",
+          "Original_air_date"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "The Rise of the Blue Beetle!",
+            "November14,2008"
+          ],
+          [
+            "Terror on Dinosaur Island!",
+            "November21,2008"
+          ],
+          [
+            "Day of the Dark Knight!",
+            "January2,2009"
+          ]
+        ],
+        "table_sha256": "e1b284ef1bad94cb8052a5547e4ac579ccf61d126fe646234ef2481d67767a25",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Title",
+            "Original_air_date"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "The Rise of the Blue Beetle!",
+              "November14,2008"
+            ],
+            [
+              "Terror on Dinosaur Island!",
+              "November21,2008"
+            ],
+            [
+              "Day of the Dark Knight!",
+              "January2,2009"
+            ]
+          ],
+          "table_sha256": "e1b284ef1bad94cb8052a5547e4ac579ccf61d126fe646234ef2481d67767a25"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

@@ -1,0 +1,215 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV90_TURN4",
+  "ticket": "d7f921610b1f48858dcc2bc1933ee479",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "724f576fa9b0cdb8c784b0f0a64cf62d05982e6b02e58aab69a26b42adf96d8a",
+  "case": "dev90_turn4",
+  "database": "student_transcripts_tracking",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents WHERE transcript_id IS NOT NULL GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id)=1 ORDER BY student_course_id",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        },
+        {
+          "id": "dev90_turn4",
+          "user": "List all course enrollment IDs tied at that minimum among the IDs appearing in at least one transcript."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "student_course_id"
+      ],
+      "first_rows": [
+        [
+          2
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "table_sha256": "a79895e8c20569596c30c45b0589b6ef9d55b130c2d7ff9d7519451f10e61bc1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id)=1 ORDER BY student_course_id",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        },
+        {
+          "id": "dev90_turn4",
+          "user": "List all course enrollment IDs tied at that minimum among the IDs appearing in at least one transcript."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "student_course_id"
+      ],
+      "first_rows": [
+        [
+          2
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "table_sha256": "a79895e8c20569596c30c45b0589b6ef9d55b130c2d7ff9d7519451f10e61bc1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id) = 1 ORDER BY student_course_id",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        },
+        {
+          "id": "dev90_turn4",
+          "user": "List all course enrollment IDs tied at that minimum among the IDs appearing in at least one transcript."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "student_course_id"
+      ],
+      "first_rows": [
+        [
+          2
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "table_sha256": "a79895e8c20569596c30c45b0589b6ef9d55b130c2d7ff9d7519451f10e61bc1",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev90-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id HAVING COUNT(DISTINCT transcript_id) = 1 ORDER BY student_course_id",
+      "questions": [
+        {
+          "id": "dev90_turn1",
+          "user": "How many times at most can a course enrollment result show in different transcripts?"
+        },
+        {
+          "id": "dev90_turn2",
+          "user": "What are the course enrollment ids for those, please?"
+        },
+        {
+          "id": "dev90_turn3",
+          "user": "Among enrollment IDs appearing on at least one transcript, what is the smallest number of different transcripts containing any one ID?"
+        },
+        {
+          "id": "dev90_turn4",
+          "user": "List all course enrollment IDs tied at that minimum among the IDs appearing in at least one transcript."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "student_course_id"
+      ],
+      "first_rows": [
+        [
+          2
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "table_sha256": "a79895e8c20569596c30c45b0589b6ef9d55b130c2d7ff9d7519451f10e61bc1",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 4,
+  "graded": 4,
+  "set_match": true,
+  "rows": 24,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

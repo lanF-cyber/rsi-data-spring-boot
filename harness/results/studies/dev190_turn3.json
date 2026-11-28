@@ -1,0 +1,127 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV190_TURN3",
+  "ticket": "b7271012efab4c25b3cf0c6381232743",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "26eff572069de056865c47ff520c812d267606d8acefb7858884ad941a2b5ef2",
+  "case": "dev190_turn3",
+  "database": "battle_death",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT id AS battle_id, name AS battle_name, date AS battle_date FROM battle WHERE id IN (5, 6, 8) ORDER BY id",
+      "questions": [
+        {
+          "id": "dev190_turn1",
+          "user": "Hi there!  Can you show me a list of all of the battle ids and the corresponding battle names?"
+        },
+        {
+          "id": "dev190_turn2",
+          "user": "Great!  Can you filter this list to show just the battle IDs and battle names of the battles that had more than 10 deaths associated with them?"
+        },
+        {
+          "id": "dev190_turn3",
+          "user": "Wonderful!  Can you update this list to include the date of each of these three battles?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "battle_id",
+        "battle_name",
+        "battle_date"
+      ],
+      "first_rows": [
+        [
+          5,
+          "Battle of Messinopolis",
+          "4 September 1207"
+        ],
+        [
+          6,
+          "Battle of Boruy",
+          "June 1205"
+        ],
+        [
+          8,
+          "Siege of Constantinople",
+          "1235"
+        ]
+      ],
+      "table_sha256": "9cc68fc254f635c805a47fa76d6c052e934f9629587341352d019741ff5f4331",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT id AS battle_id, name AS battle_name, date FROM battle WHERE id IN (5,6,8) ORDER BY id",
+      "questions": [
+        {
+          "id": "dev190_turn1",
+          "user": "Hi there!  Can you show me a list of all of the battle ids and the corresponding battle names?"
+        },
+        {
+          "id": "dev190_turn2",
+          "user": "Great!  Can you filter this list to show just the battle IDs and battle names of the battles that had more than 10 deaths associated with them?"
+        },
+        {
+          "id": "dev190_turn3",
+          "user": "Wonderful!  Can you update this list to include the date of each of these three battles?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "battle_id",
+        "battle_name",
+        "date"
+      ],
+      "first_rows": [
+        [
+          5,
+          "Battle of Messinopolis",
+          "4 September 1207"
+        ],
+        [
+          6,
+          "Battle of Boruy",
+          "June 1205"
+        ],
+        [
+          8,
+          "Siege of Constantinople",
+          "1235"
+        ]
+      ],
+      "table_sha256": "9cc68fc254f635c805a47fa76d6c052e934f9629587341352d019741ff5f4331",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

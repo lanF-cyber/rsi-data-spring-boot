@@ -1,0 +1,150 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_TENNIS_CONFIRM",
+  "ticket": "fc403f1dcb86401f992b063ee1105340",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "6807d4338c5d0f75bd2332d7a62d876628be5020ee7523d3f91699b6d4ab456a",
+  "action": "add_column",
+  "method": "average",
+  "database": "wta_1",
+  "previous_rows": 487,
+  "columns": [
+    "last_name",
+    "average_ranking"
+  ],
+  "rows": 487,
+  "first_rows": [
+    [
+      "Chouhan",
+      null
+    ],
+    [
+      "Eskenazi",
+      null
+    ],
+    [
+      "Chen",
+      null
+    ],
+    [
+      "Atucha Gomez",
+      943.7397959183673
+    ],
+    [
+      "Barragan",
+      null
+    ],
+    [
+      "Obregon",
+      null
+    ],
+    [
+      "Tamayo Gomez",
+      null
+    ],
+    [
+      "Vukadinovic",
+      null
+    ]
+  ],
+  "table_sha256": "b4f0b99a96487e93c8934b8192192b52fd11def1fc84c1f0e658808f9f6f04a2",
+  "set_match": true,
+  "clarification": "",
+  "evidence": {
+    "turn": 6,
+    "quote": "average rankings"
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "grain": "One row per left-handed player",
+  "keys_unchanged": true,
+  "rows_without_source": 339,
+  "sql": "SELECT player_id, ranking AS metric_value, rowid AS source_id, ranking_date AS observed_at FROM rankings WHERE player_id != ''",
+  "case": "tennis-confirm",
+  "steps": [
+    {
+      "case": "tennis-ambiguous",
+      "action": "clarify",
+      "rows": 0,
+      "match": true
+    },
+    {
+      "case": "tennis-confirm",
+      "action": "add_column",
+      "rows": 487,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "eb8a941d116a42718ee324f0350de66f",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 2,
+    "action": "add_column",
+    "method": "average",
+    "columns": [
+      "last_name",
+      "Average ranking"
+    ],
+    "rows": 487,
+    "first_rows": [
+      [
+        "Chouhan",
+        null
+      ],
+      [
+        "Eskenazi",
+        null
+      ],
+      [
+        "Chen",
+        null
+      ],
+      [
+        "Atucha Gomez",
+        943.7397959183673
+      ],
+      [
+        "Barragan",
+        null
+      ],
+      [
+        "Obregon",
+        null
+      ],
+      [
+        "Tamayo Gomez",
+        null
+      ],
+      [
+        "Vukadinovic",
+        null
+      ]
+    ],
+    "table_sha256": "b4f0b99a96487e93c8934b8192192b52fd11def1fc84c1f0e658808f9f6f04a2",
+    "steps": [
+      {
+        "case": "tennis-ambiguous",
+        "action": "clarify",
+        "rows": 0,
+        "match": true
+      },
+      {
+        "case": "tennis-confirm",
+        "action": "add_column",
+        "rows": 487,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

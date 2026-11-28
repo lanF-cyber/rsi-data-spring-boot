@@ -1,0 +1,67 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV119_TURN2",
+  "ticket": "a581d3b34d794c189d32e5f36d698aa3",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "e75a87362a8e89ab6af626e0b4d19e13613132439a61b692821b7270991be966",
+  "case": "dev119_turn2",
+  "database": "world_1",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT Name AS Country, Population FROM country WHERE Continent = 'Asia' ORDER BY Name",
+      "questions": [
+        {
+          "id": "dev119_turn1",
+          "user": "What are the populations of every country in Africa?"
+        },
+        {
+          "id": "dev119_turn2",
+          "user": "What are the names and populations of every country in Asia?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        51
+      ],
+      "rows": 51,
+      "columns": [
+        "Country",
+        "Population"
+      ],
+      "first_rows": [
+        [
+          "Afghanistan",
+          22720000
+        ],
+        [
+          "Armenia",
+          3520000
+        ],
+        [
+          "Azerbaijan",
+          7734000
+        ]
+      ],
+      "table_sha256": "92beaae18e4966fe3dceba4ff23580a0dcf55c39e06078dc7af1661c563dd264",
+      "match": true,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 51,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

@@ -1,0 +1,104 @@
+{
+  "id": "dev102_turn2",
+  "database": "orchestra",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev102_turn1",
+          "user": "How many orchestras are there?"
+        },
+        {
+          "id": "dev102_turn2",
+          "user": "How many of them are there have no performance?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS orchestras_with_no_performances FROM orchestra AS o WHERE NOT EXISTS (SELECT 1 FROM performance AS p WHERE p.Orchestra_ID = o.Orchestra_ID)",
+      "references": [
+        "SELECT COUNT ( Orchestra )  FROM orchestra WHERE Orchestra_ID NOT IN  ( SELECT Orchestra_ID FROM performance ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "orchestras_with_no_performances"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT ( Orchestra )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev102_turn1",
+          "user": "How many orchestras are there?"
+        },
+        {
+          "id": "dev102_turn2",
+          "user": "How many of them are there have no performance?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(*) AS orchestra_count FROM orchestra o WHERE NOT EXISTS (SELECT 1 FROM performance p WHERE p.Orchestra_ID = o.Orchestra_ID)",
+      "references": [
+        "SELECT COUNT ( Orchestra )  FROM orchestra WHERE Orchestra_ID NOT IN  ( SELECT Orchestra_ID FROM performance ) "
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "orchestra_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            1
+          ]
+        ],
+        "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "COUNT ( Orchestra )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              1
+            ]
+          ],
+          "table_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

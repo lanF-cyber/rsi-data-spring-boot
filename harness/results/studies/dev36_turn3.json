@@ -1,0 +1,174 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV36_TURN3",
+  "ticket": "8a6be25f22d34c89a3787b65023f6301",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "9cb4900735df98b2703d79af427548a2c0446a362115b720e33238a2ccdb562c",
+  "case": "dev36_turn3",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT p.AirportName, p.City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON p.AirportCode=f.DestAirport WHERE a.Airline='United Airlines' AND f.FlightNo=28",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        },
+        {
+          "id": "dev36_turn3",
+          "user": "Where is flight 28 going to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 0,
+      "columns": [
+        "AirportName",
+        "City"
+      ],
+      "first_rows": [],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的存值历史对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(p.AirportName) AS DestinationAirport, TRIM(p.City) AS City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND f.FlightNo=28",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        },
+        {
+          "id": "dev36_turn3",
+          "user": "Where is flight 28 going to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "DestinationAirport",
+        "City"
+      ],
+      "first_rows": [
+        [
+          "Ashley",
+          "Ashley"
+        ]
+      ],
+      "table_sha256": "3d4e8cce992cfa1d4db43c8a273eb797bcb26e0865d0de5850228646a3c86d87",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(f.DestAirport) AS airport_code, TRIM(p.AirportName) AS airport_name, TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid LEFT JOIN airports p ON TRIM(f.DestAirport)=p.AirportCode WHERE TRIM(a.Airline)='United Airlines' AND f.FlightNo=28",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        },
+        {
+          "id": "dev36_turn3",
+          "user": "Where is flight 28 going to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "airport_code",
+        "airport_name",
+        "city"
+      ],
+      "first_rows": [
+        [
+          "ASY",
+          "Ashley",
+          "Ashley"
+        ]
+      ],
+      "table_sha256": "f737778edc7511927752ec6a376b7f2ae2f265bbaafa19063e5343c18006b77a",
+      "match": null,
+      "historical_match": null
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(f.DestAirport) AS airport_code, TRIM(p.AirportName) AS airport_name, TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid LEFT JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE a.Airline='United Airlines' AND f.FlightNo=28",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        },
+        {
+          "id": "dev36_turn2",
+          "user": "What are the flight numbers for United Airlines?"
+        },
+        {
+          "id": "dev36_turn3",
+          "user": "Where is flight 28 going to?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化",
+      "reference_rows": [],
+      "rows": 1,
+      "columns": [
+        "airport_code",
+        "airport_name",
+        "city"
+      ],
+      "first_rows": [
+        [
+          "ASY",
+          "Ashley",
+          "Ashley"
+        ]
+      ],
+      "table_sha256": "f737778edc7511927752ec6a376b7f2ae2f265bbaafa19063e5343c18006b77a",
+      "match": null,
+      "historical_match": null
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 0,
+  "set_match": false,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

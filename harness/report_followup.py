@@ -5,7 +5,7 @@ import re
 from contextlib import closing
 
 import core
-from experiments import state_db, write_json
+from experiments import fixture, state_db, write_json
 from model import Conversation, MODEL
 from report_table import edit, records, ReportError, Table
 from verify import table_sha
@@ -147,10 +147,15 @@ async def fresh_query(table, question, state):
             "clarification": delivery["args"].get("followup", ""), "model_calls": conv.calls, "checks_used": conv.checks}
 
 
-async def run(canvas, directory):
+async def run(canvas, directory, *, previous_state=None):
     if any(canvas[key] != value for key, value in GRAPH.items()):
         raise ReportError("The report flow does not match the registered stages.")
-    table, users, pending = context(canvas, directory)
+    if previous_state is None:
+        table, users, pending = context(canvas, directory)
+    else:
+        table = Table.load(previous_state["table"])
+        users = [*previous_state["users"], canvas["question"]]
+        pending = previous_state["clarification"]
     _, schema = records(table.database, "SELECT sql FROM sqlite_master WHERE type IN ('table','view') AND sql IS NOT NULL")
     context_data = {"previous_table": table.metadata(), "users": users, "pending_question": pending,
                     "schema": [row[0] for row in schema]}
@@ -176,11 +181,19 @@ async def run(canvas, directory):
                     columns = []
                 elif action == "new_query":
                     question = users[-1]
-                    if canvas["mode"] != "live":
-                        raise ReportError("The normal query route requires live generation.")
-                    extra = await fresh_query(table, question, state)
-                    columns = extra.pop("columns")
-                    table_rows = extra.pop("data")
+                    if canvas["mode"] == "live":
+                        extra = await fresh_query(table, question, state)
+                        columns = extra.pop("columns")
+                        table_rows = extra.pop("data")
+                    else:
+                        saved = fixture("report-new-query")
+                        if (question, table.database) != (saved["question"], saved["database"]):
+                            raise ReportError("This new question has no recorded SQL. Use live mode.")
+                        columns, rows = records(table.database, saved["sql"])
+                        table_rows = [[core.json_cell(cell) for cell in row] for row in rows]
+                        if list(columns) != saved["columns"] or table_sha(table_rows) != saved["table_sha256"]:
+                            raise ReportError("Recorded new-query delivery differs on the original database.")
+                        extra = {"sql": saved["sql"], "recording": saved["ticket"]}
                 else:
                     updated, missing = edit(table, plan)
                     write_json(path, {"table": updated.save(), "users": users, "clarification": ""})

@@ -1,0 +1,64 @@
+{
+  "id": "dev44_turn1",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev44_turn1",
+          "user": "find id of the tv channels that are from countries with more than two tv channels"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT id FROM TV_Channel WHERE Country IN (SELECT Country FROM TV_Channel GROUP BY Country HAVING COUNT(*) > 2) ORDER BY id",
+      "references": [
+        "select id from tv_channel where country in  ( SELECT country FROM tv_channel GROUP BY country HAVING count ( * )   >  2 ) "
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "id"
+        ],
+        "rows": 12,
+        "first_rows": [
+          [
+            "700"
+          ],
+          [
+            "701"
+          ],
+          [
+            "703"
+          ]
+        ],
+        "table_sha256": "535c5736ed5fa2e6cef94a56a52226ef811e095796e0c23278a5ed202a61e757",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "id"
+          ],
+          "rows": 12,
+          "first_rows": [
+            [
+              "700"
+            ],
+            [
+              "701"
+            ],
+            [
+              "703"
+            ]
+          ],
+          "table_sha256": "535c5736ed5fa2e6cef94a56a52226ef811e095796e0c23278a5ed202a61e757"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

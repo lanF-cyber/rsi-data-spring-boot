@@ -1,0 +1,223 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV129_TURN4",
+  "ticket": "aab2223cadc04540b35602bf8d2fd39e",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "46230bddff80ed4d74ef5b958914b9d650799a8d1e1c608309f90a740f94a3c3",
+  "case": "dev129_turn4",
+  "database": "battle_death",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT b.date FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.id",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "date"
+      ],
+      "first_rows": [
+        [
+          "14 April 1205"
+        ],
+        [
+          "June 1205"
+        ],
+        [
+          "31 January 1206"
+        ]
+      ],
+      "table_sha256": "9431d92ff7218dceb2262dbad27ff7d39ef0bbeefe1eee070187ee2abc805297",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev129-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT b.date FROM battle b WHERE NOT EXISTS (SELECT 1 FROM ship s WHERE s.lost_in_battle=b.id AND trim(s.location)='English Channel') ORDER BY b.name",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        }
+      ],
+      "note": "Dates are listed in the same battle order as before.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "date"
+      ],
+      "first_rows": [
+        [
+          "14 April 1205"
+        ],
+        [
+          "31 January 1206"
+        ],
+        [
+          "June 1205"
+        ]
+      ],
+      "table_sha256": "d50cb9a9b164ec7a5259b3a84603c4143e39d6baccbb414dd7d6aae778269282",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.date FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "name",
+        "date"
+      ],
+      "first_rows": [
+        [
+          "Battle of Adrianople",
+          "14 April 1205"
+        ],
+        [
+          "Battle of Serres",
+          "June 1205"
+        ],
+        [
+          "Battle of Rusion",
+          "31 January 1206"
+        ]
+      ],
+      "table_sha256": "8c53671e004a79382554775acb419bb0cb3312f3cb3a6d917ad816f0a2b8e9ed",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT b.name, b.date FROM battle AS b WHERE NOT EXISTS (SELECT 1 FROM ship AS s WHERE s.lost_in_battle = b.id AND s.location = 'English Channel')",
+      "questions": [
+        {
+          "id": "dev129_turn1",
+          "user": "Can you please show the names of the battles that had no ships lost in the 'English Channel'?"
+        },
+        {
+          "id": "dev129_turn2",
+          "user": "What are the results of those battles?"
+        },
+        {
+          "id": "dev129_turn3",
+          "user": "Who are the Bulgarian commanders of those battles, please?"
+        },
+        {
+          "id": "dev129_turn4",
+          "user": "What were the dates of those battles?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 3 行、2 列，参考结果为 3 行、1 列。",
+      "reference_rows": [
+        3
+      ],
+      "rows": 3,
+      "columns": [
+        "name",
+        "date"
+      ],
+      "first_rows": [
+        [
+          "Battle of Adrianople",
+          "14 April 1205"
+        ],
+        [
+          "Battle of Serres",
+          "June 1205"
+        ],
+        [
+          "Battle of Rusion",
+          "31 January 1206"
+        ]
+      ],
+      "table_sha256": "8c53671e004a79382554775acb419bb0cb3312f3cb3a6d917ad816f0a2b8e9ed",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 4,
+  "set_match": false,
+  "rows": 12,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

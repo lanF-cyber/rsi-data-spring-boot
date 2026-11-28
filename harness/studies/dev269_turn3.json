@@ -1,0 +1,124 @@
+{
+  "id": "dev269_turn3",
+  "database": "car_1",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName FROM countries c JOIN continents t ON c.Continent=t.ContId JOIN car_makers m ON m.Country=c.CountryId WHERE t.Continent='Europe' COLLATE NOCASE GROUP BY c.CountryId,c.CountryName HAVING COUNT(m.Id)>=3 ORDER BY c.CountryName",
+      "references": [
+        "SELECT T1.CountryName FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'europe' GROUP BY T1.CountryName HAVING count ( * )    >=    3"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryName"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "france"
+          ],
+          [
+            "germany"
+          ]
+        ],
+        "table_sha256": "235db92f516de408896bc344687a5cd8f71acb19b3e5792d9d26b63de1e987b8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryName"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "france"
+            ],
+            [
+              "germany"
+            ]
+          ],
+          "table_sha256": "235db92f516de408896bc344687a5cd8f71acb19b3e5792d9d26b63de1e987b8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev269_turn1",
+          "user": "Hi! which countries are in europe?"
+        },
+        {
+          "id": "dev269_turn2",
+          "user": "How many car manufacturers are in each of those countries?"
+        },
+        {
+          "id": "dev269_turn3",
+          "user": "which of those has at least 3?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT c.CountryName FROM countries c JOIN continents t ON c.Continent = t.ContId JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE t.Continent = 'europe' GROUP BY c.CountryId, c.CountryName HAVING COUNT(m.Id) >= 3 ORDER BY c.CountryName",
+      "references": [
+        "SELECT T1.CountryName FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'europe' GROUP BY T1.CountryName HAVING count ( * )    >=    3"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "CountryName"
+        ],
+        "rows": 2,
+        "first_rows": [
+          [
+            "france"
+          ],
+          [
+            "germany"
+          ]
+        ],
+        "table_sha256": "235db92f516de408896bc344687a5cd8f71acb19b3e5792d9d26b63de1e987b8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "CountryName"
+          ],
+          "rows": 2,
+          "first_rows": [
+            [
+              "france"
+            ],
+            [
+              "germany"
+            ]
+          ],
+          "table_sha256": "235db92f516de408896bc344687a5cd8f71acb19b3e5792d9d26b63de1e987b8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

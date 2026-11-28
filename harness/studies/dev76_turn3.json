@@ -1,0 +1,68 @@
+{
+  "id": "dev76_turn3",
+  "database": "student_transcripts_tracking",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev76_turn1",
+          "user": "how many students are enrolled in a bachelor degree program?"
+        },
+        {
+          "id": "dev76_turn2",
+          "user": "what are their student IDs?"
+        },
+        {
+          "id": "dev76_turn3",
+          "user": "Who are the students with student id 9?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT first_name, middle_name, last_name FROM Students WHERE student_id = 9",
+      "references": [
+        "SELECT DISTINCT t1.first_name, t1.middle_name, t1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE t1.student_id  =  9"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "first_name",
+          "middle_name",
+          "last_name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Reva",
+            "Golda",
+            "Osinski"
+          ]
+        ],
+        "table_sha256": "7ce00d05504d1a193ced08701581e725957316adbae0651436ca5600eae74cd8",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "first_name",
+            "middle_name",
+            "last_name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Reva",
+              "Golda",
+              "Osinski"
+            ]
+          ],
+          "table_sha256": "7ce00d05504d1a193ced08701581e725957316adbae0651436ca5600eae74cd8"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

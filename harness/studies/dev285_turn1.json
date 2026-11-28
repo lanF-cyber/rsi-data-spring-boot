@@ -1,0 +1,52 @@
+{
+  "id": "dev285_turn1",
+  "database": "course_teach",
+  "runs": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "questions": [
+        {
+          "id": "dev285_turn1",
+          "user": "how many course id numbers"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT COUNT(Course_ID) AS course_id_count FROM course",
+      "references": [
+        "SELECT count ( Course_ID )  FROM course"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "course_id_count"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            10
+          ]
+        ],
+        "table_sha256": "9817b1a5d015da4d63c165a0b1d580eb74d508273e834eca229b5abdc1c156a2",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "count ( Course_ID )"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              10
+            ]
+          ],
+          "table_sha256": "9817b1a5d015da4d63c165a0b1d580eb74d508273e834eca229b5abdc1c156a2"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

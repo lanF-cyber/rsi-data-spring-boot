@@ -1,0 +1,176 @@
+{
+  "id": "dev229_turn1",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(DestAirport) AS destination_airport_code FROM flights WHERE Airline = 1 ORDER BY destination_airport_code",
+      "references": [
+        "SELECT TRIM(DestAirport) FROM Flights WHERE Airline = 1"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "destination_airport_code"
+        ],
+        "rows": 62,
+        "first_rows": [
+          [
+            "AAF"
+          ],
+          [
+            "ABL"
+          ],
+          [
+            "ABQ"
+          ]
+        ],
+        "table_sha256": "0dc5e58f3201e8f306e1dd67ded2d84d11e9cfac6555c47d6f20e32e8ede9d05",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "TRIM(DestAirport)"
+          ],
+          "rows": 100,
+          "first_rows": [
+            [
+              "ASY"
+            ],
+            [
+              "APG"
+            ],
+            [
+              "ACV"
+            ]
+          ],
+          "table_sha256": "d838370c60032983fd7cf9744fc4d3bc8a5d89da51d8193392737ef3bb1c2837"
+        }
+      ],
+      "analysis": "查询返回 62 行、1 列，参考结果为 100 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(a.AirportName) AS DestinationAirport FROM flights f JOIN airports a ON TRIM(f.DestAirport)=TRIM(a.AirportCode) WHERE f.Airline=1 ORDER BY DestinationAirport",
+      "references": [
+        "SELECT TRIM(DestAirport) FROM Flights WHERE Airline = 1"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "DestinationAirport"
+        ],
+        "rows": 54,
+        "first_rows": [
+          [
+            "Adak Island Ns"
+          ],
+          [
+            "Ainsworth"
+          ],
+          [
+            "Akiak"
+          ]
+        ],
+        "table_sha256": "a2ab3124f12c8ca3cf5680cb06e81a05249f2477f53dfb5c973964c0b56f702a",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "TRIM(DestAirport)"
+          ],
+          "rows": 100,
+          "first_rows": [
+            [
+              "ASY"
+            ],
+            [
+              "APG"
+            ],
+            [
+              "ACV"
+            ]
+          ],
+          "table_sha256": "d838370c60032983fd7cf9744fc4d3bc8a5d89da51d8193392737ef3bb1c2837"
+        }
+      ],
+      "analysis": "查询返回 54 行、1 列，参考结果为 100 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev229_turn1",
+          "user": "what is the dest airport of airline 1"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(DestAirport) AS DestinationAirportCode FROM flights WHERE Airline = 1 ORDER BY DestinationAirportCode",
+      "references": [
+        "SELECT TRIM(DestAirport) FROM Flights WHERE Airline = 1"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "DestinationAirportCode"
+        ],
+        "rows": 62,
+        "first_rows": [
+          [
+            "AAF"
+          ],
+          [
+            "ABL"
+          ],
+          [
+            "ABQ"
+          ]
+        ],
+        "table_sha256": "0dc5e58f3201e8f306e1dd67ded2d84d11e9cfac6555c47d6f20e32e8ede9d05",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "TRIM(DestAirport)"
+          ],
+          "rows": 100,
+          "first_rows": [
+            [
+              "ASY"
+            ],
+            [
+              "APG"
+            ],
+            [
+              "ACV"
+            ]
+          ],
+          "table_sha256": "d838370c60032983fd7cf9744fc4d3bc8a5d89da51d8193392737ef3bb1c2837"
+        }
+      ],
+      "analysis": "查询返回 62 行、1 列，参考结果为 100 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

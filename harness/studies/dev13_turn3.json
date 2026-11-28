@@ -1,0 +1,168 @@
+{
+  "id": "dev13_turn3",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "候选策略版本对照",
+      "condition": "v1",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        },
+        {
+          "id": "dev13_turn3",
+          "user": "What is Aruba's code?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Code FROM country WHERE Name = 'Aruba'",
+      "references": [
+        "SELECT Code FROM country WHERE Name  =  \"Aruba\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Code"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "ABW"
+          ]
+        ],
+        "table_sha256": "2ea164934404d78906764e7c55c29b4220a779d57003843fdc3b4c25e7e06675",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "ABW"
+            ]
+          ],
+          "table_sha256": "2ea164934404d78906764e7c55c29b4220a779d57003843fdc3b4c25e7e06675"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v2",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        },
+        {
+          "id": "dev13_turn3",
+          "user": "What is Aruba's code?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Code AS ThreeLetterCode, Code2 AS TwoLetterCode FROM country WHERE Name = 'Aruba'",
+      "references": [
+        "SELECT Code FROM country WHERE Name  =  \"Aruba\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "ThreeLetterCode",
+          "TwoLetterCode"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "ABW",
+            "AW"
+          ]
+        ],
+        "table_sha256": "d81324b99866e9d7665db5b8e997847c593bdef3f5cb1ddfbdcd631b5004d90b",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "ABW"
+            ]
+          ],
+          "table_sha256": "2ea164934404d78906764e7c55c29b4220a779d57003843fdc3b4c25e7e06675"
+        }
+      ],
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。"
+    },
+    {
+      "series": "候选策略版本对照",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev13_turn1",
+          "user": "give me the total surface area of the continent\n Asia"
+        },
+        {
+          "id": "dev13_turn2",
+          "user": "what is the local name"
+        },
+        {
+          "id": "dev13_turn3",
+          "user": "What is Aruba's code?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Code AS three_letter_code, Code2 AS two_letter_code FROM country WHERE Name = 'Aruba'",
+      "references": [
+        "SELECT Code FROM country WHERE Name  =  \"Aruba\""
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "three_letter_code",
+          "two_letter_code"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "ABW",
+            "AW"
+          ]
+        ],
+        "table_sha256": "d81324b99866e9d7665db5b8e997847c593bdef3f5cb1ddfbdcd631b5004d90b",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "ABW"
+            ]
+          ],
+          "table_sha256": "2ea164934404d78906764e7c55c29b4220a779d57003843fdc3b4c25e7e06675"
+        }
+      ],
+      "analysis": "查询返回 1 行、2 列，参考结果为 1 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

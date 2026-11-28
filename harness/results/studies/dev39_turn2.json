@@ -1,0 +1,178 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV39_TURN2",
+  "ticket": "da07373e9b7c46e6b858eca7964d9a3f",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "d2d5d5569d5bc6011daa62db503977cf498f9f0a399ea6b0476d7a8e3a9d6e8d",
+  "case": "dev39_turn2",
+  "database": "course_teach",
+  "deliveries": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · 6d21e4602bdd50989fa0a19118bfb7f9",
+      "action": "submit_answer",
+      "sql": "SELECT c.Staring_Date AS Starting_Date FROM course c JOIN course_arrange a ON a.Course_ID=c.Course_ID WHERE EXISTS (SELECT 1 FROM course_arrange m JOIN course mc ON mc.Course_ID=m.Course_ID WHERE m.Teacher_ID=a.Teacher_ID AND mc.Course='math' COLLATE NOCASE)",
+      "questions": [
+        {
+          "id": "dev39_turn1",
+          "user": "Show the name of the teacher for the math course please?"
+        },
+        {
+          "id": "dev39_turn2",
+          "user": "What grades do they teach?",
+          "follow": "What dates do those courses start?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Starting_Date"
+      ],
+      "first_rows": [
+        [
+          "6 May"
+        ],
+        [
+          "6 May"
+        ]
+      ],
+      "table_sha256": "ca144f74e32d8133bbc513f30442382ca41ee368cc067586ccceb92e1dabdf8f",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 6ea4dac2b2d350c2aaa30e23abf7e9a8",
+      "action": "submit_answer",
+      "sql": "SELECT c.Staring_Date AS Start_Date FROM course c JOIN course_arrange a ON a.Course_ID=c.Course_ID JOIN teacher t ON t.Teacher_ID=a.Teacher_ID WHERE trim(c.Course) COLLATE NOCASE IN ('math','mathematics') ORDER BY t.Name,a.Grade",
+      "questions": [
+        {
+          "id": "dev39_turn1",
+          "user": "Show the name of the teacher for the math course please?"
+        },
+        {
+          "id": "dev39_turn2",
+          "user": "What grades do they teach?",
+          "follow": "What dates do those courses start?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Start_Date"
+      ],
+      "first_rows": [
+        [
+          "6 May"
+        ],
+        [
+          "6 May"
+        ]
+      ],
+      "table_sha256": "ca144f74e32d8133bbc513f30442382ca41ee368cc067586ccceb92e1dabdf8f",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT a.Grade, c.Staring_Date AS Start_Date FROM course_arrange a JOIN course c USING (Course_ID) JOIN teacher t USING (Teacher_ID) WHERE c.Course COLLATE NOCASE = 'math'",
+      "questions": [
+        {
+          "id": "dev39_turn1",
+          "user": "Show the name of the teacher for the math course please?"
+        },
+        {
+          "id": "dev39_turn2",
+          "user": "What grades do they teach?",
+          "follow": "What dates do those courses start?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询返回 2 行、2 列，参考结果为 2 行、1 列。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Grade",
+        "Start_Date"
+      ],
+      "first_rows": [
+        [
+          1,
+          "6 May"
+        ],
+        [
+          3,
+          "6 May"
+        ]
+      ],
+      "table_sha256": "d503eae00bc0ac1f1ae2ffd24508bbf113d8d6557a82ae2e5c7f79c074d7b730",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT c.Staring_Date AS Start_Date FROM course c JOIN course_arrange a USING (Course_ID) JOIN teacher t USING (Teacher_ID) WHERE c.Course = 'Math'",
+      "questions": [
+        {
+          "id": "dev39_turn1",
+          "user": "Show the name of the teacher for the math course please?"
+        },
+        {
+          "id": "dev39_turn2",
+          "user": "What grades do they teach?",
+          "follow": "What dates do those courses start?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        2
+      ],
+      "rows": 2,
+      "columns": [
+        "Start_Date"
+      ],
+      "first_rows": [
+        [
+          "6 May"
+        ],
+        [
+          "6 May"
+        ]
+      ],
+      "table_sha256": "ca144f74e32d8133bbc513f30442382ca41ee368cc067586ccceb92e1dabdf8f",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 3,
+  "graded": 4,
+  "set_match": false,
+  "rows": 8,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

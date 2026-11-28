@@ -1,0 +1,71 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV23_TURN4",
+  "ticket": "41222923d9cd48519e43b8dc5ad470db",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "8079245795a1f720cde9f9dbc94c05a824a8ca8a5f7aae8e6b938bd55bd57e58",
+  "case": "dev23_turn4",
+  "database": "concert_singer",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT concert_Name FROM concert ORDER BY concert_Name",
+      "questions": [
+        {
+          "id": "dev23_turn1",
+          "user": "how many concert are presented on the table"
+        },
+        {
+          "id": "dev23_turn2",
+          "user": "show the stadium name and the number of concerts in each stadium"
+        },
+        {
+          "id": "dev23_turn3",
+          "user": "what is the capacity of Stark's Park"
+        },
+        {
+          "id": "dev23_turn4",
+          "user": "List the names of all concerts in the database across all venues."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        6
+      ],
+      "rows": 6,
+      "columns": [
+        "concert_Name"
+      ],
+      "first_rows": [
+        [
+          "Auditions"
+        ],
+        [
+          "Home Visits"
+        ],
+        [
+          "Super bootcamp"
+        ]
+      ],
+      "table_sha256": "50a42caa7ee18771794e722b55ca3e9aeb664e258445a5f1f6cf7bcfc3bff55f",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 6,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

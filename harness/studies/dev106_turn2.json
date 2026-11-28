@@ -1,0 +1,458 @@
+{
+  "id": "dev106_turn2",
+  "database": "world_1",
+  "runs": [
+    {
+      "series": "RSI 连续对话",
+      "condition": "旧版 · ee66af08814252a29fa3a57a87c0efaf",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            75.55
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            76.1
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            76.95
+          ]
+        ],
+        "table_sha256": "77a54e8feede466e3aa0606830f4394d05c9c7b93e3f6ea57ee6b9c4808ed294",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              "Commonwealth of the US"
+            ],
+            [
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "fe89743f76990f2c85309934b32ce659bacd04351f92aa5b7d03588c49a4b81b"
+        }
+      ],
+      "analysis": "查询返回 17 行、2 列，参考结果为 17 行、1 列。"
+    },
+    {
+      "series": "RSI 连续对话",
+      "condition": "v3 · 5dbdec85085b5a3c8722a65866d7762f",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            75.55
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            76.1
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            76.95
+          ]
+        ],
+        "table_sha256": "77a54e8feede466e3aa0606830f4394d05c9c7b93e3f6ea57ee6b9c4808ed294",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              "Commonwealth of the US"
+            ],
+            [
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "fe89743f76990f2c85309934b32ce659bacd04351f92aa5b7d03588c49a4b81b"
+        }
+      ],
+      "analysis": "查询返回 17 行、2 列，参考结果为 17 行、1 列。"
+    },
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": null,
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            75.55
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            76.1
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            76.95
+          ]
+        ],
+        "table_sha256": "77a54e8feede466e3aa0606830f4394d05c9c7b93e3f6ea57ee6b9c4808ed294",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              "Commonwealth of the US"
+            ],
+            [
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "fe89743f76990f2c85309934b32ce659bacd04351f92aa5b7d03588c49a4b81b"
+        }
+      ],
+      "analysis": "查询返回 17 行、2 列，参考结果为 17 行、1 列。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev106-1 · v3",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": false,
+      "note": "Average life expectancy is measured in years.",
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            75.55
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            76.1
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            76.95
+          ]
+        ],
+        "table_sha256": "77a54e8feede466e3aa0606830f4394d05c9c7b93e3f6ea57ee6b9c4808ed294",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              "Commonwealth of the US"
+            ],
+            [
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "fe89743f76990f2c85309934b32ce659bacd04351f92aa5b7d03588c49a4b81b"
+        }
+      ],
+      "analysis": "查询返回 17 行、2 列，参考结果为 17 行、1 列。"
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev106-1 · 缺项策略",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy)>72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": false,
+      "note": "Of 35 entities in scope, 0 had no matching record and 5 had records but no usable value.",
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            75.55
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            76.1
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            76.95
+          ]
+        ],
+        "table_sha256": "77a54e8feede466e3aa0606830f4394d05c9c7b93e3f6ea57ee6b9c4808ed294",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              "Commonwealth of the US"
+            ],
+            [
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "fe89743f76990f2c85309934b32ce659bacd04351f92aa5b7d03588c49a4b81b"
+        }
+      ],
+      "analysis": "查询返回 17 行、2 列，参考结果为 17 行、1 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72",
+      "references": [
+        "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            75.55
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            76.1
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            76.95
+          ]
+        ],
+        "table_sha256": "77a54e8feede466e3aa0606830f4394d05c9c7b93e3f6ea57ee6b9c4808ed294",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              "Commonwealth of the US"
+            ],
+            [
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "fe89743f76990f2c85309934b32ce659bacd04351f92aa5b7d03588c49a4b81b"
+        }
+      ],
+      "analysis": "查询返回 17 行、2 列，参考结果为 17 行、1 列。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev106_turn1",
+          "user": "What is the average life expectancy for each government form?"
+        },
+        {
+          "id": "dev106_turn2",
+          "user": "Can you show me only those government forms whose average life expectancy is greater than 72?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT GovernmentForm, AVG(LifeExpectancy) AS AverageLifeExpectancy FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72 ORDER BY GovernmentForm",
+      "references": [
+        "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+      ],
+      "historical_match": false,
+      "verified": {
+        "columns": [
+          "GovernmentForm",
+          "AverageLifeExpectancy"
+        ],
+        "rows": 17,
+        "first_rows": [
+          [
+            "Commonwealth of the US",
+            75.55
+          ],
+          [
+            "Constitutional Monarchy (Emirate)",
+            76.1
+          ],
+          [
+            "Constitutional Monarchy, Federation",
+            76.95
+          ]
+        ],
+        "table_sha256": "77a54e8feede466e3aa0606830f4394d05c9c7b93e3f6ea57ee6b9c4808ed294",
+        "match": false
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "GovernmentForm"
+          ],
+          "rows": 17,
+          "first_rows": [
+            [
+              "Commonwealth of the US"
+            ],
+            [
+              "Constitutional Monarchy (Emirate)"
+            ],
+            [
+              "Constitutional Monarchy, Federation"
+            ]
+          ],
+          "table_sha256": "fe89743f76990f2c85309934b32ce659bacd04351f92aa5b7d03588c49a4b81b"
+        }
+      ],
+      "analysis": "查询返回 17 行、2 列，参考结果为 17 行、1 列。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项问次"
+}

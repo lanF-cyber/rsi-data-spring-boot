@@ -1,0 +1,152 @@
+{
+  "id": "dev30_turn3",
+  "database": "tvshow",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev30_turn1",
+          "user": "Which titles were directed by Ben Jones or Brandon Vietti?"
+        },
+        {
+          "id": "dev30_turn2",
+          "user": "What are their original air dates?"
+        },
+        {
+          "id": "dev30_turn3",
+          "user": "Who are the writers of these cartoons?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Title, Written_by FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+      "references": [
+        "SELECT Title, written_by FROM Cartoon WHERE Directed_by  =  \"Ben Jones\" OR Directed_by  =  \"Brandon Vietti\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Title",
+          "Written_by"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "The Rise of the Blue Beetle!",
+            "Michael Jelenic"
+          ],
+          [
+            "Terror on Dinosaur Island!",
+            "Steven Melching"
+          ],
+          [
+            "Day of the Dark Knight!",
+            "J. M. DeMatteis"
+          ]
+        ],
+        "table_sha256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Title",
+            "Written_by"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "The Rise of the Blue Beetle!",
+              "Michael Jelenic"
+            ],
+            [
+              "Terror on Dinosaur Island!",
+              "Steven Melching"
+            ],
+            [
+              "Day of the Dark Knight!",
+              "J. M. DeMatteis"
+            ]
+          ],
+          "table_sha256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev30_turn1",
+          "user": "Which titles were directed by Ben Jones or Brandon Vietti?"
+        },
+        {
+          "id": "dev30_turn2",
+          "user": "What are their original air dates?"
+        },
+        {
+          "id": "dev30_turn3",
+          "user": "Who are the writers of these cartoons?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT Title, Written_by FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+      "references": [
+        "SELECT Title, written_by FROM Cartoon WHERE Directed_by  =  \"Ben Jones\" OR Directed_by  =  \"Brandon Vietti\""
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "Title",
+          "Written_by"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "The Rise of the Blue Beetle!",
+            "Michael Jelenic"
+          ],
+          [
+            "Terror on Dinosaur Island!",
+            "Steven Melching"
+          ],
+          [
+            "Day of the Dark Knight!",
+            "J. M. DeMatteis"
+          ]
+        ],
+        "table_sha256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Title",
+            "Written_by"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "The Rise of the Blue Beetle!",
+              "Michael Jelenic"
+            ],
+            [
+              "Terror on Dinosaur Island!",
+              "Steven Melching"
+            ],
+            [
+              "Day of the Dark Knight!",
+              "J. M. DeMatteis"
+            ]
+          ],
+          "table_sha256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

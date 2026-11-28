@@ -1,0 +1,132 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_WORLD_SELECT",
+  "ticket": "802b2cbba2da41f0babc384bf3096fa3",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "a9cbdbc5993b8a9e312f1b74f5f4dc7a58cc212f0052834106e42ef28c7e2d93",
+  "action": "select_columns",
+  "method": null,
+  "database": "world_1",
+  "previous_rows": 25,
+  "columns": [
+    "region"
+  ],
+  "rows": 25,
+  "first_rows": [
+    [
+      "Central Africa"
+    ],
+    [
+      "Eastern Africa"
+    ],
+    [
+      "Northern Africa"
+    ],
+    [
+      "Southern Africa"
+    ],
+    [
+      "Western Africa"
+    ],
+    [
+      "Antarctica"
+    ],
+    [
+      "Eastern Asia"
+    ],
+    [
+      "Middle East"
+    ]
+  ],
+  "table_sha256": "af35307be9a345245a67759704d71f003e210076064196e43b37b54637e01ecb",
+  "set_match": true,
+  "clarification": "",
+  "evidence": {
+    "turn": 3,
+    "quote": "Just show the region column"
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "grain": "One row per continent and region",
+  "keys_unchanged": true,
+  "rows_without_source": null,
+  "sql": "",
+  "case": "world-select",
+  "steps": [
+    {
+      "case": "world-compound",
+      "action": "add_column",
+      "rows": 25,
+      "match": true
+    },
+    {
+      "case": "world-select",
+      "action": "select_columns",
+      "rows": 25,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "39a181527e34457a8e4fa373855ff2ae",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 2,
+    "action": "select_columns",
+    "method": null,
+    "columns": [
+      "region"
+    ],
+    "rows": 25,
+    "first_rows": [
+      [
+        "Central Africa"
+      ],
+      [
+        "Eastern Africa"
+      ],
+      [
+        "Northern Africa"
+      ],
+      [
+        "Southern Africa"
+      ],
+      [
+        "Western Africa"
+      ],
+      [
+        "Antarctica"
+      ],
+      [
+        "Eastern Asia"
+      ],
+      [
+        "Middle East"
+      ]
+    ],
+    "table_sha256": "af35307be9a345245a67759704d71f003e210076064196e43b37b54637e01ecb",
+    "steps": [
+      {
+        "case": "world-compound",
+        "action": "add_column",
+        "rows": 25,
+        "match": true
+      },
+      {
+        "case": "world-select",
+        "action": "select_columns",
+        "rows": 25,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

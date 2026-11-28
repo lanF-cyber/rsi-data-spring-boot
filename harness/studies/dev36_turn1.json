@@ -1,0 +1,89 @@
+{
+  "id": "dev36_turn1",
+  "database": "flight_2",
+  "runs": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(f.SourceAirport) AS airport_code, TRIM(p.AirportName) AS airport_name FROM flights f JOIN airlines a ON f.Airline=a.uid LEFT JOIN airports p ON TRIM(f.SourceAirport)=p.AirportCode WHERE TRIM(a.Airline)='United Airlines' ORDER BY airport_code",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "note": "These are the distinct departure airports listed for United Airlines.",
+      "verified": {
+        "columns": [
+          "airport_code",
+          "airport_name"
+        ],
+        "rows": 62,
+        "first_rows": [
+          [
+            "AAF",
+            "Municipal"
+          ],
+          [
+            "ABL",
+            "Ambler"
+          ],
+          [
+            "ABQ",
+            "Albuquerque International"
+          ]
+        ],
+        "table_sha256": "beee51c75da25c04ccff4116367870afb6e0c71e50a7622c079172cfd10f67ca",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev36_turn1",
+          "user": "what is the source airport for United Airlines?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT TRIM(f.SourceAirport) AS airport_code, TRIM(a.AirportName) AS airport_name FROM flights f JOIN airlines l ON f.Airline=l.uid LEFT JOIN airports a ON TRIM(f.SourceAirport)=TRIM(a.AirportCode) WHERE l.Airline='United Airlines' ORDER BY airport_code",
+      "references": [],
+      "historical_match": null,
+      "reference_note": "前文或本轮用户输入变化",
+      "verified": {
+        "columns": [
+          "airport_code",
+          "airport_name"
+        ],
+        "rows": 62,
+        "first_rows": [
+          [
+            "AAF",
+            "Municipal"
+          ],
+          [
+            "ABL",
+            "Ambler"
+          ],
+          [
+            "ABQ",
+            "Albuquerque International"
+          ]
+        ],
+        "table_sha256": "beee51c75da25c04ccff4116367870afb6e0c71e50a7622c079172cfd10f67ca",
+        "match": null
+      },
+      "expected_tables": [],
+      "analysis": "题面或前文版本不同，本次复核历史动作与结果。前文或本轮用户输入变化"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

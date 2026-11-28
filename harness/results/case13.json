@@ -1,0 +1,87 @@
+{
+  "case": 13,
+  "question_id": "dev111_turn1",
+  "database": "flight_2",
+  "questions": [
+    {
+      "id": "dev111_turn1",
+      "user": "How many flights are arriving in the city called Aberdeen?"
+    }
+  ],
+  "before": {
+    "ticket": "636d73688ecf595e9b0982470a996a62",
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airports a ON f.DestAirport = a.AirportCode WHERE a.City = 'Aberdeen'",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "passed": false
+  },
+  "reference": {
+    "source": "本地修订题意，使用对应 CoSQL 原始 SQLite 数据库。",
+    "sql": [
+      "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+    ]
+  },
+  "published_reference": {
+    "same_user_input": true,
+    "before_passed": true,
+    "after_passed": false
+  },
+  "title": "统计抵达 Aberdeen 的航班",
+  "reason": "城市名位于机场表，航班表记录目的机场代码。旧查询直接比较两列，遗漏代码中带空格的航班。修正查询对齐目的地关联键，统计所有航司抵达该市的航班。",
+  "result_summary": "抵达 Aberdeen 的航班数由 0 班变为 21 班。",
+  "flow": "@training.cosql/FLOW_CASE13",
+  "live": {
+    "mode": "live",
+    "ticket": "e388252cbfc54a0a886feee1a31a17b7",
+    "receipt_checked": true,
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "sql": "SELECT COUNT(*) AS flight_count FROM flights AS f WHERE EXISTS (SELECT 1 FROM airports AS a WHERE TRIM(a.AirportCode) = TRIM(f.DestAirport) AND TRIM(a.City) = 'Aberdeen')",
+    "columns": [
+      "flight_count"
+    ],
+    "rows": [
+      [
+        21
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many flights"
+    },
+    "output_span": ""
+  },
+  "replay": {
+    "mode": "replay",
+    "ticket": "7b04065d989e434db384e0377d3afdea",
+    "receipt_checked": true,
+    "model": null,
+    "model_calls": 0,
+    "sql": "SELECT COUNT(*) AS arriving_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND TRIM(a.City)='Aberdeen')",
+    "columns": [
+      "arriving_flights"
+    ],
+    "rows": [
+      [
+        21
+      ]
+    ],
+    "rows_count": 1,
+    "table_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+    "set_match": true,
+    "source_turns": [],
+    "target_annotations": {
+      "requested": "How many flights"
+    },
+    "output_span": ""
+  }
+}

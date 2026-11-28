@@ -1,0 +1,95 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV87_TURN2",
+  "ticket": "756c9e827e5e47e2bd440d28810cb077",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "728a6974677140e87a15488019f0e6b4a5e7a89aa2e0d25cf5227d0172c3c854",
+  "case": "dev87_turn2",
+  "database": "pets_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT Fname, LName FROM Student WHERE StuID IN (SELECT StuID FROM Has_Pet GROUP BY StuID HAVING COUNT(DISTINCT PetID) > 1)",
+      "questions": [
+        {
+          "id": "dev87_turn1",
+          "user": "How many students have more than one pet?"
+        },
+        {
+          "id": "dev87_turn2",
+          "user": "What are their names?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Fname",
+        "LName"
+      ],
+      "first_rows": [
+        [
+          "Tracy",
+          "Kim"
+        ]
+      ],
+      "table_sha256": "09ad5bc8bc97c63034f25a7bcfc3b9b28cc645f0a11646201afd6907b7d490f7",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT s.Fname, s.LName FROM Student s JOIN Has_Pet h ON h.StuID = s.StuID JOIN Pets p ON p.PetID = h.PetID GROUP BY s.StuID HAVING COUNT(DISTINCT p.PetID) > 1",
+      "questions": [
+        {
+          "id": "dev87_turn1",
+          "user": "How many students have more than one pet?"
+        },
+        {
+          "id": "dev87_turn2",
+          "user": "What are their names?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "Fname",
+        "LName"
+      ],
+      "first_rows": [
+        [
+          "Tracy",
+          "Kim"
+        ]
+      ],
+      "table_sha256": "09ad5bc8bc97c63034f25a7bcfc3b9b28cc645f0a11646201afd6907b7d490f7",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 2,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

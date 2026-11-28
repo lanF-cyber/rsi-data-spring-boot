@@ -1,0 +1,106 @@
+{
+  "id": "dev85_turn2",
+  "database": "museum_visit",
+  "runs": [
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "关",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 5 ORDER BY Name",
+      "references": [
+        "SELECT name FROM visitor WHERE Level_of_membership =  5"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Guti Midfielder"
+          ]
+        ],
+        "table_sha256": "0b8fc35eb70b7516950bf802986bc62fcbed390582975463a47e2fb70e479364",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Guti Midfielder"
+            ]
+          ],
+          "table_sha256": "0b8fc35eb70b7516950bf802986bc62fcbed390582975463a47e2fb70e479364"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的查值工具对照",
+      "condition": "开",
+      "questions": [
+        {
+          "id": "dev85_turn1",
+          "user": "What is the membership level of Gonzalo Higuaín ?"
+        },
+        {
+          "id": "dev85_turn2",
+          "user": "whose membership level is 5?"
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT TRIM(Name) AS Name FROM visitor WHERE Level_of_membership = 5",
+      "references": [
+        "SELECT name FROM visitor WHERE Level_of_membership =  5"
+      ],
+      "historical_match": true,
+      "reference_note": "同一用户输入序列",
+      "verified": {
+        "columns": [
+          "Name"
+        ],
+        "rows": 1,
+        "first_rows": [
+          [
+            "Guti Midfielder"
+          ]
+        ],
+        "table_sha256": "0b8fc35eb70b7516950bf802986bc62fcbed390582975463a47e2fb70e479364",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "Name"
+          ],
+          "rows": 1,
+          "first_rows": [
+            [
+              "Guti Midfielder"
+            ]
+          ],
+          "table_sha256": "0b8fc35eb70b7516950bf802986bc62fcbed390582975463a47e2fb70e479364"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

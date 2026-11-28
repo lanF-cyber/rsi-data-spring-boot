@@ -1,0 +1,62 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_TENNIS_NO_EVIDENCE",
+  "ticket": "42f09d70d37748c38b060eab1ec11580",
+  "state": "complete",
+  "experiment": "report_case",
+  "arm": "report_case",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "be181ed8d948d6d7fd5458e16708d9c3e168334954f722b3e6d584ba2a3d8e1b",
+  "action": "clarify",
+  "method": null,
+  "database": "wta_1",
+  "previous_rows": 487,
+  "columns": [],
+  "rows": 0,
+  "first_rows": [],
+  "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "set_match": true,
+  "clarification": "Do you want an average, the latest ranking, or the individual ranking records?",
+  "evidence": {
+    "turn": 0,
+    "quote": ""
+  },
+  "checks_used": 0,
+  "planner_attempts": 1,
+  "model_calls": 0,
+  "model": null,
+  "case": "tennis-no-evidence",
+  "steps": [
+    {
+      "case": "tennis-no-evidence",
+      "action": "clarify",
+      "rows": 0,
+      "match": true
+    }
+  ],
+  "verified": true,
+  "check_limit": 3,
+  "receipt_checked": true,
+  "live_check": {
+    "ticket": "cc366742c74546a58bd14c1256608ac5",
+    "mode": "live",
+    "model": "gpt-6.2-sol",
+    "model_calls": 1,
+    "action": "clarify",
+    "method": null,
+    "columns": [],
+    "rows": 0,
+    "first_rows": [],
+    "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "steps": [
+      {
+        "case": "tennis-no-evidence",
+        "action": "clarify",
+        "rows": 0,
+        "match": true
+      }
+    ],
+    "set_match": true,
+    "receipt_checked": true
+  }
+}

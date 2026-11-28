@@ -1,0 +1,149 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV135_TURN4",
+  "ticket": "f347033a61154d64bc18e9eaea86f7b1",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "783935c1bab75133c6fa2c796d1c63d3ae31d4b50f07e0f7e1ff536f7cc7f00e",
+  "case": "dev135_turn4",
+  "database": "dog_kennels",
+  "deliveries": [
+    {
+      "series": "历史失分题定向复测",
+      "condition": "v3",
+      "action": "submit_answer",
+      "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Breeds b ON TRIM(d.breed_code)=TRIM(b.breed_code) WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA') AND LOWER(TRIM(d.name))='bessie'",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        },
+        {
+          "id": "dev135_turn4",
+          "user": "What breed of dog is bessie?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "breed_name"
+      ],
+      "first_rows": [
+        [
+          "Bulldog"
+        ]
+      ],
+      "table_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev135-1 · v3",
+      "action": "submit_answer",
+      "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Breeds b ON TRIM(d.breed_code)=TRIM(b.breed_code) WHERE d.name='Bessie' AND o.first_name='Melisa' AND o.last_name='DuBuque' AND UPPER(TRIM(o.state)) IN ('VA','VIRGINIA')",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        },
+        {
+          "id": "dev135_turn4",
+          "user": "What breed of dog is bessie?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "breed_name"
+      ],
+      "first_rows": [
+        [
+          "Bulldog"
+        ]
+      ],
+      "table_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+      "match": false,
+      "historical_match": false
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "遗留题核验 · dev135-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON o.owner_id=d.owner_id JOIN Breeds b ON b.breed_code=d.breed_code WHERE trim(o.state)='Virginia' COLLATE NOCASE AND d.name='Bessie' COLLATE NOCASE",
+      "questions": [
+        {
+          "id": "dev135_turn1",
+          "user": "How many dog owners live in Virginia?"
+        },
+        {
+          "id": "dev135_turn2",
+          "user": "What is their name?"
+        },
+        {
+          "id": "dev135_turn3",
+          "user": "And the name of their dog?"
+        },
+        {
+          "id": "dev135_turn4",
+          "user": "What breed of dog is bessie?"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "查询结果与可接受的参考表存在差异。对照 SQL 和两侧样例可定位输出字段、行值或顺序的差异。",
+      "reference_rows": [
+        1
+      ],
+      "rows": 1,
+      "columns": [
+        "breed_name"
+      ],
+      "first_rows": [
+        [
+          "Bulldog"
+        ]
+      ],
+      "table_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+      "match": false,
+      "historical_match": false
+    }
+  ],
+  "verified": true,
+  "matched": 0,
+  "graded": 3,
+  "set_match": false,
+  "rows": 3,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

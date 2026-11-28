@@ -1,0 +1,95 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV189_TURN1",
+  "ticket": "1f4bab9f5ab149a59e458d68b1767a6a",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "570be6c2208af6a69ec689e78745dec84b8ae9ca165e1389b48410c64b14a7f7",
+  "case": "dev189_turn1",
+  "database": "flight_2",
+  "deliveries": [
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev189-1 · v3",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT a.uid, a.Airline AS name, COUNT(*) AS n FROM airlines a JOIN flights f ON a.uid = f.Airline GROUP BY a.uid, a.Airline) SELECT TRIM(name) AS Airline FROM counts WHERE n = (SELECT MAX(n) FROM counts) ORDER BY Airline",
+      "questions": [
+        {
+          "id": "dev189_turn1",
+          "user": "Among airlines with recorded flights, which have the most flight records? List the names of all tied airlines."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        12
+      ],
+      "rows": 12,
+      "columns": [
+        "Airline"
+      ],
+      "first_rows": [
+        [
+          "AirTran Airways"
+        ],
+        [
+          "Allegiant Air"
+        ],
+        [
+          "American Airlines"
+        ]
+      ],
+      "table_sha256": "e2af282bc90372809a8d686b0cb69f1b67e704c37a100519c734d7178700fb65",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "缺项与报表范围对照",
+      "condition": "首轮 · dev189-1 · 缺项策略",
+      "action": "submit_answer",
+      "sql": "WITH counts AS (SELECT a.uid, a.Airline AS airline_name, COUNT(*) AS n FROM airlines a JOIN flights f ON f.Airline=a.uid GROUP BY a.uid,a.Airline) SELECT airline_name FROM counts WHERE n=(SELECT MAX(n) FROM counts) ORDER BY airline_name",
+      "questions": [
+        {
+          "id": "dev189_turn1",
+          "user": "Among airlines with recorded flights, which have the most flight records? List the names of all tied airlines."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        12
+      ],
+      "rows": 12,
+      "columns": [
+        "airline_name"
+      ],
+      "first_rows": [
+        [
+          "AirTran Airways"
+        ],
+        [
+          "Allegiant Air"
+        ],
+        [
+          "American Airlines"
+        ]
+      ],
+      "table_sha256": "e2af282bc90372809a8d686b0cb69f1b67e704c37a100519c734d7178700fb65",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 24,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

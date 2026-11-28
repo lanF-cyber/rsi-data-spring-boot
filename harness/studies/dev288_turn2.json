@@ -1,0 +1,144 @@
+{
+  "id": "dev288_turn2",
+  "database": "battle_death",
+  "runs": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "questions": [
+        {
+          "id": "dev288_turn1",
+          "user": "Show the names of all the battles."
+        },
+        {
+          "id": "dev288_turn2",
+          "user": "Show the names of all the battles and their Bulgarian commanders."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT name, bulgarian_commander FROM battle",
+      "references": [
+        "SELECT name, bulgarian_commander FROM battle"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "name",
+          "bulgarian_commander"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "Kaloyan"
+          ],
+          [
+            "Battle of Serres",
+            "Kaloyan"
+          ],
+          [
+            "Battle of Rusion",
+            "Kaloyan"
+          ]
+        ],
+        "table_sha256": "1c8467ac819642eb197cbb94242e4867120c54e594f087705680586e6ef0bec9",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name",
+            "bulgarian_commander"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "Battle of Adrianople",
+              "Kaloyan"
+            ],
+            [
+              "Battle of Serres",
+              "Kaloyan"
+            ],
+            [
+              "Battle of Rusion",
+              "Kaloyan"
+            ]
+          ],
+          "table_sha256": "1c8467ac819642eb197cbb94242e4867120c54e594f087705680586e6ef0bec9"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "questions": [
+        {
+          "id": "dev288_turn1",
+          "user": "Show the names of all the battles."
+        },
+        {
+          "id": "dev288_turn2",
+          "user": "Show the names of all the battles and their Bulgarian commanders."
+        }
+      ],
+      "action": "submit_answer",
+      "sql": "SELECT name, bulgarian_commander FROM battle",
+      "references": [
+        "SELECT name, bulgarian_commander FROM battle"
+      ],
+      "historical_match": true,
+      "verified": {
+        "columns": [
+          "name",
+          "bulgarian_commander"
+        ],
+        "rows": 8,
+        "first_rows": [
+          [
+            "Battle of Adrianople",
+            "Kaloyan"
+          ],
+          [
+            "Battle of Serres",
+            "Kaloyan"
+          ],
+          [
+            "Battle of Rusion",
+            "Kaloyan"
+          ]
+        ],
+        "table_sha256": "1c8467ac819642eb197cbb94242e4867120c54e594f087705680586e6ef0bec9",
+        "match": true
+      },
+      "expected_tables": [
+        {
+          "columns": [
+            "name",
+            "bulgarian_commander"
+          ],
+          "rows": 8,
+          "first_rows": [
+            [
+              "Battle of Adrianople",
+              "Kaloyan"
+            ],
+            [
+              "Battle of Serres",
+              "Kaloyan"
+            ],
+            [
+              "Battle of Rusion",
+              "Kaloyan"
+            ]
+          ],
+          "table_sha256": "1c8467ac819642eb197cbb94242e4867120c54e594f087705680586e6ef0bec9"
+        }
+      ],
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。"
+    }
+  ],
+  "numbered_case": null,
+  "category": "专项引用的历史问次"
+}

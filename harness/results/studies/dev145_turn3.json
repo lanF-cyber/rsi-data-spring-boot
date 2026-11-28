@@ -1,0 +1,111 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV145_TURN3",
+  "ticket": "31d52924e7f8443095362604018a8de7",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "f65587f306ca45eb2a9b65052799b618594933f8d0650c4daa77c5922b0ba9b3",
+  "case": "dev145_turn3",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "旧版",
+      "action": "submit_answer",
+      "sql": "SELECT ml.Model FROM model_list ml JOIN car_makers cm ON ml.Maker = cm.Id WHERE cm.FullName = 'General Motors' COLLATE NOCASE UNION SELECT cn.Model FROM car_names cn JOIN cars_data cd ON cd.Id = cn.MakeId WHERE cd.Weight > 3500 ORDER BY Model",
+      "questions": [
+        {
+          "id": "dev145_turn1",
+          "user": "what models are produced by the make General Motors?"
+        },
+        {
+          "id": "dev145_turn2",
+          "user": "what models have a weight greater than 3500"
+        },
+        {
+          "id": "dev145_turn3",
+          "user": "could you list the models from the previous two questions with no duplicates please"
+        }
+      ],
+      "note": "General Motors models and models from any maker with at least one car weighing more than 3500, listed without duplicates.",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        14
+      ],
+      "rows": 14,
+      "columns": [
+        "Model"
+      ],
+      "first_rows": [
+        [
+          "amc"
+        ],
+        [
+          "buick"
+        ],
+        [
+          "cadillac"
+        ]
+      ],
+      "table_sha256": "1af322ac9631695100b90a6308e655f6eec02944841d243a997fc3b40f1cdfd8",
+      "match": true,
+      "historical_match": true
+    },
+    {
+      "series": "专项引用的续问版本对照",
+      "condition": "存值版",
+      "action": "submit_answer",
+      "sql": "SELECT ml.Model FROM model_list ml JOIN car_makers cm ON cm.Id=ml.Maker WHERE cm.FullName='General Motors' UNION SELECT TRIM(n.Model) FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Weight>3500 ORDER BY Model",
+      "questions": [
+        {
+          "id": "dev145_turn1",
+          "user": "what models are produced by the make General Motors?"
+        },
+        {
+          "id": "dev145_turn2",
+          "user": "what models have a weight greater than 3500"
+        },
+        {
+          "id": "dev145_turn3",
+          "user": "could you list the models from the previous two questions with no duplicates please"
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        14
+      ],
+      "rows": 14,
+      "columns": [
+        "Model"
+      ],
+      "first_rows": [
+        [
+          "amc"
+        ],
+        [
+          "buick"
+        ],
+        [
+          "cadillac"
+        ]
+      ],
+      "table_sha256": "1af322ac9631695100b90a6308e655f6eec02944841d243a997fc3b40f1cdfd8",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 2,
+  "graded": 2,
+  "set_match": true,
+  "rows": 28,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}

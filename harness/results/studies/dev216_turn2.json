@@ -1,0 +1,63 @@
+{
+  "flow": "@training.cosql/FLOW_STUDY_DEV216_TURN2",
+  "ticket": "64ea99ae16104b3eb66c7f96769175b3",
+  "state": "complete",
+  "experiment": "study",
+  "arm": "study",
+  "mode": "replay",
+  "lookup": "off",
+  "structure_sha256": "6644cf9495fa129e6ba5b9877cd0f6eabf0af9bce5d610445c3b4dd4ef144b58",
+  "case": "dev216_turn2",
+  "database": "car_1",
+  "deliveries": [
+    {
+      "series": "指代与范围筛查",
+      "condition": "候选基线",
+      "action": "submit_answer",
+      "sql": "SELECT DISTINCT trim(m.Model) AS Model FROM model_list m JOIN car_makers c ON m.Maker=c.Id JOIN car_names n ON trim(n.Model)=trim(m.Model) JOIN cars_data d ON d.Id=n.MakeId WHERE trim(c.FullName)='General Motors' COLLATE NOCASE AND d.Weight>3500 ORDER BY Model",
+      "questions": [
+        {
+          "id": "dev216_turn1",
+          "user": "Which models are manufactured by the maker with the name \"General Motors\"?"
+        },
+        {
+          "id": "dev216_turn2",
+          "user": "Among the General Motors models from the previous question, which have at least one vehicle weighing more than 3500? List distinct model codes."
+        }
+      ],
+      "note": "",
+      "prior_answer": null,
+      "analysis": "输出列数、行内容和重复次数符合该版本参考。参考要求排序时同时核对行序。",
+      "reference_rows": [
+        5
+      ],
+      "rows": 5,
+      "columns": [
+        "Model"
+      ],
+      "first_rows": [
+        [
+          "buick"
+        ],
+        [
+          "cadillac"
+        ],
+        [
+          "chevrolet"
+        ]
+      ],
+      "table_sha256": "d6f5f766198d90f2a50ba9dd1e5306b298469617591b2863f4d1ab5455e17462",
+      "match": true,
+      "historical_match": true
+    }
+  ],
+  "verified": true,
+  "matched": 1,
+  "graded": 1,
+  "set_match": true,
+  "rows": 5,
+  "model_calls": 0,
+  "checks_used": 0,
+  "check_limit": 3,
+  "receipt_checked": true
+}
