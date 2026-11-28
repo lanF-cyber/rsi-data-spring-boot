@@ -1,0 +1,247 @@
+[
+  {
+    "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most.",
+    "actions": [
+      {
+        "tool": "submit_answer",
+        "args": {
+          "sql": "WITH counts AS (SELECT CountryCode, COUNT(DISTINCT Language) AS n FROM countrylanguage GROUP BY CountryCode) SELECT c.Name FROM country c JOIN counts x ON c.Code=x.CountryCode WHERE x.n=(SELECT MAX(n) FROM counts) ORDER BY c.Name",
+          "text": "",
+          "followup": "",
+          "gap_key": ""
+        },
+        "receipt": {
+          "accepted": true,
+          "columns": [
+            "Name"
+          ],
+          "first_rows": [
+            [
+              "Canada"
+            ],
+            [
+              "China"
+            ],
+            [
+              "India"
+            ],
+            [
+              "Russian Federation"
+            ],
+            [
+              "United States"
+            ]
+          ],
+          "row_count": 5
+        }
+      }
+    ],
+    "delivered_rows": [
+      [
+        "Canada"
+      ],
+      [
+        "China"
+      ],
+      [
+        "India"
+      ],
+      [
+        "Russian Federation"
+      ],
+      [
+        "United States"
+      ]
+    ]
+  },
+  {
+    "user": "How many languages are spoken in Canada?",
+    "actions": [
+      {
+        "tool": "submit_answer",
+        "args": {
+          "sql": "SELECT COUNT(DISTINCT Language) AS language_count FROM countrylanguage WHERE CountryCode = (SELECT Code FROM country WHERE Name = 'Canada')",
+          "text": "",
+          "followup": "",
+          "gap_key": ""
+        },
+        "receipt": {
+          "accepted": true,
+          "columns": [
+            "language_count"
+          ],
+          "first_rows": [
+            [
+              12
+            ]
+          ],
+          "row_count": 1
+        }
+      }
+    ],
+    "delivered_rows": [
+      [
+        12
+      ]
+    ]
+  },
+  {
+    "user": "What are the names of those languages?",
+    "actions": [
+      {
+        "tool": "submit_answer",
+        "args": {
+          "sql": "SELECT DISTINCT l.Language FROM countrylanguage l JOIN country c ON c.Code=l.CountryCode WHERE c.Name='Canada' ORDER BY l.Language",
+          "text": "",
+          "followup": "",
+          "gap_key": ""
+        },
+        "receipt": {
+          "accepted": true,
+          "columns": [
+            "Language"
+          ],
+          "first_rows": [
+            [
+              "Chinese"
+            ],
+            [
+              "Dutch"
+            ],
+            [
+              "English"
+            ],
+            [
+              "Eskimo Languages"
+            ],
+            [
+              "French"
+            ],
+            [
+              "German"
+            ],
+            [
+              "Italian"
+            ],
+            [
+              "Polish"
+            ]
+          ],
+          "row_count": 12
+        }
+      }
+    ],
+    "delivered_rows": [
+      [
+        "Chinese"
+      ],
+      [
+        "Dutch"
+      ],
+      [
+        "English"
+      ],
+      [
+        "Eskimo Languages"
+      ],
+      [
+        "French"
+      ],
+      [
+        "German"
+      ],
+      [
+        "Italian"
+      ],
+      [
+        "Polish"
+      ],
+      [
+        "Portuguese"
+      ],
+      [
+        "Punjabi"
+      ],
+      [
+        "Spanish"
+      ],
+      [
+        "Ukrainian"
+      ]
+    ]
+  },
+  {
+    "user": "How many countries is Chinese spoken in?",
+    "actions": [
+      {
+        "tool": "submit_answer",
+        "args": {
+          "sql": "SELECT COUNT(DISTINCT c.Code) AS country_count FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE TRIM(l.Language)='Chinese'",
+          "text": "",
+          "followup": "",
+          "gap_key": ""
+        },
+        "receipt": {
+          "accepted": true,
+          "columns": [
+            "country_count"
+          ],
+          "first_rows": [
+            [
+              19
+            ]
+          ],
+          "row_count": 1
+        }
+      }
+    ],
+    "delivered_rows": [
+      [
+        19
+      ]
+    ]
+  },
+  {
+    "user": "Which countries are in North America?",
+    "actions": [
+      {
+        "tool": "submit_answer",
+        "args": {
+          "sql": "SELECT c.Name FROM country c WHERE c.Continent='North America' AND EXISTS (SELECT 1 FROM countrylanguage l WHERE l.CountryCode=c.Code AND TRIM(l.Language)='Chinese') ORDER BY c.Name",
+          "text": "These are the North American countries among the 19 where Chinese is recorded.",
+          "followup": "",
+          "gap_key": ""
+        },
+        "receipt": {
+          "accepted": true,
+          "columns": [
+            "Name"
+          ],
+          "first_rows": [
+            [
+              "Canada"
+            ],
+            [
+              "Costa Rica"
+            ],
+            [
+              "United States"
+            ]
+          ],
+          "row_count": 3
+        }
+      }
+    ],
+    "delivered_rows": [
+      [
+        "Canada"
+      ],
+      [
+        "Costa Rica"
+      ],
+      [
+        "United States"
+      ]
+    ]
+  }
+]

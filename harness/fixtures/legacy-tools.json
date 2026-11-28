@@ -1,0 +1,83 @@
+[
+  {
+    "type": "function",
+    "name": "submit_answer",
+    "description": "Deliver a read-only SQLite query. Its actual rows are returned to this conversation.",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string",
+          "description": "One executable read-only SQLite SELECT or WITH."
+        },
+        "text": {
+          "type": "string",
+          "description": "Optional brief declarative qualification. Use empty string normally."
+        }
+      },
+      "required": [
+        "sql",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "check_context",
+    "description": "Check the database to resolve a factual uncertainty before answering.",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string",
+          "description": "A small read-only SELECT or WITH, e.g. count or identify candidates."
+        }
+      },
+      "required": [
+        "sql"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "ask_user",
+    "description": "Send one focused question to the user and wait for their answer.",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "The actual question in the user's language."
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "acknowledge",
+    "description": "Acknowledge an explicit farewell or a non-query with no data request.",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "A brief acknowledgement in the user's language."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

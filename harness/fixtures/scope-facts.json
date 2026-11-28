@@ -1,0 +1,92 @@
+[
+  [
+    "world_1",
+    "city",
+    "Name",
+    "herat",
+    "\"Herat\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"Name\\\" FROM \\\"city\\\" WHERE \\\"Name\\\" IS NOT NULL AND length(\\\"Name\\\")<=96\",\"args\":{\"table\":\"city\",\"column\":\"Name\",\"term\":\"Herat\",\"refresh\":false},\"verified_value\":\"Herat\"}",
+    "dev43_turn2"
+  ],
+  [
+    "world_1",
+    "city",
+    "Name",
+    "kabul",
+    "\"Kabul\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"Name\\\" FROM \\\"city\\\" WHERE \\\"Name\\\" IS NOT NULL AND length(\\\"Name\\\")<=96\",\"args\":{\"table\":\"city\",\"column\":\"Name\",\"term\":\"Kabul\",\"refresh\":false},\"verified_value\":\"Kabul\"}",
+    "dev81_turn1"
+  ],
+  [
+    "world_1",
+    "city",
+    "Name",
+    "qandahar",
+    "\"Qandahar\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"Name\\\" FROM \\\"city\\\" WHERE \\\"Name\\\" IS NOT NULL AND length(\\\"Name\\\")<=96\",\"args\":{\"table\":\"city\",\"column\":\"Name\",\"term\":\"Qandahar\",\"refresh\":false},\"verified_value\":\"Qandahar\"}",
+    "dev43_turn3"
+  ],
+  [
+    "world_1",
+    "country",
+    "Continent",
+    "antarctica",
+    "\"Antarctica\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"Continent\\\" FROM \\\"country\\\" WHERE \\\"Continent\\\" IS NOT NULL AND length(\\\"Continent\\\")<=96\",\"args\":{\"table\":\"country\",\"column\":\"Continent\",\"term\":\"Antarctica\",\"refresh\":false},\"verified_value\":\"Antarctica\"}",
+    "dev74_turn3"
+  ],
+  [
+    "world_1",
+    "country",
+    "Continent",
+    "asia",
+    "\"Asia\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"Continent\\\" FROM \\\"country\\\" WHERE \\\"Continent\\\" IS NOT NULL AND length(\\\"Continent\\\")<=96\",\"args\":{\"table\":\"country\",\"column\":\"Continent\",\"term\":\"Asia\",\"refresh\":false},\"verified_value\":\"Asia\"}",
+    "dev13_turn1"
+  ],
+  [
+    "world_1",
+    "country",
+    "GovernmentForm",
+    "republic",
+    "\"Republic\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"GovernmentForm\\\" FROM \\\"country\\\" WHERE \\\"GovernmentForm\\\" IS NOT NULL AND length(\\\"GovernmentForm\\\")<=96\",\"args\":{\"table\":\"country\",\"column\":\"GovernmentForm\",\"term\":\"Republic\",\"refresh\":false},\"verified_value\":\"Republic\"}",
+    "dev18_turn4"
+  ],
+  [
+    "world_1",
+    "country",
+    "GovernmentForm",
+    "usterritory",
+    "\"US Territory\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"GovernmentForm\\\" FROM \\\"country\\\" WHERE \\\"GovernmentForm\\\" IS NOT NULL AND length(\\\"GovernmentForm\\\")<=96\",\"args\":{\"table\":\"country\",\"column\":\"GovernmentForm\",\"term\":\"US territory\",\"refresh\":false},\"verified_value\":\"US Territory\"}",
+    "dev12_turn1"
+  ],
+  [
+    "world_1",
+    "country",
+    "Name",
+    "latvia",
+    "\"Latvia\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"Name\\\" FROM \\\"country\\\" WHERE \\\"Name\\\" IS NOT NULL AND length(\\\"Name\\\")<=96\",\"args\":{\"table\":\"country\",\"column\":\"Name\",\"term\":\"Latvia\",\"refresh\":false},\"verified_value\":\"Latvia\"}",
+    "dev18_turn6"
+  ],
+  [
+    "world_1",
+    "countrylanguage",
+    "Language",
+    "dutch",
+    "\"Dutch\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"Language\\\" FROM \\\"countrylanguage\\\" WHERE \\\"Language\\\" IS NOT NULL AND length(\\\"Language\\\")<=96\",\"args\":{\"table\":\"countrylanguage\",\"column\":\"Language\",\"term\":\"Dutch\",\"refresh\":false},\"verified_value\":\"Dutch\"}",
+    "dev84_turn2"
+  ],
+  [
+    "world_1",
+    "countrylanguage",
+    "Language",
+    "english",
+    "\"English\"",
+    "{\"lookup\":\"SELECT DISTINCT \\\"Language\\\" FROM \\\"countrylanguage\\\" WHERE \\\"Language\\\" IS NOT NULL AND length(\\\"Language\\\")<=96\",\"args\":{\"table\":\"countrylanguage\",\"column\":\"Language\",\"term\":\"English\",\"refresh\":false},\"verified_value\":\"English\"}",
+    "dev46_turn1"
+  ]
+]

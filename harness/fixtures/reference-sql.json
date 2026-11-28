@@ -1,0 +1,129 @@
+{
+  "dev106_turn1": [
+    "SELECT GovernmentForm, avg ( LifeExpectancy )  FROM country GROUP BY GovernmentForm"
+  ],
+  "dev106_turn2": [
+    "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+  ],
+  "dev106_turn3": [
+    "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+  ],
+  "dev111_turn1": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+  ],
+  "dev111_turn2": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.SourceAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+  ],
+  "dev137_turn1": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE l.Airline = 'United Airlines' AND TRIM(f.DestAirport) = 'ASY'"
+  ],
+  "dev137_turn2": [
+    "select uid from airlines where airline  =  \"United Airlines\""
+  ],
+  "dev137_turn3": [
+    "SELECT count ( * )  FROM FLIGHTS WHERE airline  =  1 and DestAirport   =   \" ASY\""
+  ],
+  "dev172_turn1": [
+    "SELECT count ( * )  FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+  ],
+  "dev172_turn2": [
+    "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+  ],
+  "dev172_turn3": [
+    "SELECT T1.first_name, T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina' EXCEPT SELECT T3.first_name, T3.last_name FROM Students AS T3 JOIN Student_Enrolment AS T4 ON T3.student_id   =   T4.student_id"
+  ],
+  "dev2_turn1": [
+    "SELECT count ( distinct template_id )  FROM Documents",
+    "SELECT COUNT(DISTINCT Template_ID) FROM Templates"
+  ],
+  "dev2_turn2": [
+    "SELECT COUNT(*) FROM (SELECT template_id FROM Documents GROUP BY template_id HAVING COUNT(*) > 1)"
+  ],
+  "dev206_turn1": [
+    "WITH birth_dates AS (SELECT player_id, birth_date FROM Players WHERE typeof(birth_date) = 'integer' AND birth_date BETWEEN 10000101 AND 99991231) SELECT player_id FROM birth_dates WHERE birth_date = (SELECT MAX(birth_date) FROM birth_dates)"
+  ],
+  "dev235_turn1": [
+    "SELECT FlightNo FROM Flights WHERE TRIM(SourceAirport) = 'AHD'"
+  ],
+  "dev235_turn2": [
+    "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+  ],
+  "dev238_turn1": [
+    "SELECT count ( * )  FROM Dogs WHERE dog_id NOT IN  (  SELECT dog_id FROM Treatments  ) "
+  ],
+  "dev238_turn2": [
+    "SELECT count ( * )  FROM Dogs WHERE abandoned_yn  =  1 AND dog_id NOT IN  (  SELECT dog_id FROM Treatments  ) "
+  ],
+  "dev238_turn3": [
+    "SELECT T1.dog_id, T2.treatment_type_code FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id WHERE abandoned_yn  =  1"
+  ],
+  "dev252_turn1": [
+    "SELECT avg ( ranking )  ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id   =   T2.player_id GROUP BY T1.player_id"
+  ],
+  "dev252_turn2": [
+    "SELECT avg ( ranking )  ,  T1.first_name, t1.last_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id   =   T2.player_id GROUP BY T1.player_id"
+  ],
+  "dev261_turn1": [
+    "SELECT T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+  ],
+  "dev261_turn2": [
+    "SELECT T1.first_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+  ],
+  "dev261_turn3": [
+    "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id)"
+  ],
+  "dev261_turn4": [
+    "SELECT s.first_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id)"
+  ],
+  "dev28_turn1": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) IN ('aberdeen', 'abilene')"
+  ],
+  "dev38_turn1": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) JOIN Airlines l ON l.uid = f.Airline WHERE LOWER(TRIM(a.City)) = 'aberdeen' AND l.Airline = 'United Airlines'"
+  ],
+  "dev38_turn2": [
+    "SELECT DISTINCT TRIM(a.City) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) JOIN Airlines l ON l.uid = f.Airline WHERE LOWER(TRIM(a.City)) <> 'aberdeen' AND l.Airline = 'United Airlines'"
+  ],
+  "dev39_turn1": [
+    "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID WHERE T2.Course   =   \"Math\""
+  ],
+  "dev39_turn2": [
+    "SELECT T2.Staring_Date  FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID where T2.Course  =  \"Math\""
+  ],
+  "dev85_turn1": [
+    "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+  ],
+  "dev92_turn1": [
+    "SELECT count ( * )  from airports"
+  ],
+  "dev92_turn2": [
+    "SELECT count ( distinct sourceairport )  from flights"
+  ],
+  "dev92_turn3": [
+    "SELECT count ( * )  from flights where destairport like \"%ASY%\""
+  ],
+  "dev98_turn1": [
+    "SELECT Name FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+  ],
+  "dev98_turn2": [
+    "SELECT Citizenship FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+  ],
+  "dev86_turn1": [
+    "WITH language_counts AS (\n    SELECT CountryCode, COUNT(DISTINCT Language) AS language_count\n    FROM CountryLanguage GROUP BY CountryCode\n)\nSELECT c.Name FROM Country AS c JOIN language_counts AS n ON n.CountryCode = c.Code\nWHERE n.language_count = (SELECT MAX(language_count) FROM language_counts)"
+  ],
+  "dev86_turn2": [
+    "SELECT count ( * )  FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode where T1.name  =  \"Canada\""
+  ],
+  "dev86_turn3": [
+    "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode where T1.name  =  \"Canada\""
+  ],
+  "dev86_turn4": [
+    "SELECT count ( distinct CountryCode )  FROM countrylanguage WHERE Language  =  \"Chinese\""
+  ],
+  "dev86_turn5": [
+    "SELECT NAME FROM country WHERE Continent  =  \"North America\""
+  ],
+  "dev86_turn6": [
+    "SELECT LANGUAGE FROM countrylanguage WHERE countrycode in  ( SELECT Code FROM country WHERE Continent  =  \"North America\" )  and IsOfficial  =  \"T\""
+  ]
+}

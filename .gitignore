@@ -79,3 +79,7 @@ fabric.properties
 
 application-prod*.yaml
 Dockerfile.prod*
+
+.rsi/
+__pycache__/
+!harness/data/cosql-original.zip

@@ -1,0 +1,297 @@
+{
+  "dev106": {
+    "database": "world_1",
+    "turns": [
+      {
+        "id": "dev106_turn1",
+        "user": "What is the average life expectancy for each government form?",
+        "follow": null
+      },
+      {
+        "id": "dev106_turn2",
+        "user": "Can you show me only those government forms whose average life expectancy is greater than 72?",
+        "follow": null
+      },
+      {
+        "id": "dev106_turn3",
+        "user": "What is the population of each of those?",
+        "follow": null
+      }
+    ]
+  },
+  "dev111": {
+    "database": "flight_2",
+    "turns": [
+      {
+        "id": "dev111_turn1",
+        "user": "How many flights are arriving in the city called Aberdeen?",
+        "follow": null
+      },
+      {
+        "id": "dev111_turn2",
+        "user": "How many flights are there departing Aberdeen?",
+        "follow": null
+      }
+    ]
+  },
+  "dev137": {
+    "database": "flight_2",
+    "turns": [
+      {
+        "id": "dev137_turn1",
+        "user": "How many 'United Airlines' flights go to the Airport 'ASY'?",
+        "follow": null
+      },
+      {
+        "id": "dev137_turn2",
+        "user": "What is the airline ID of United Airlines?",
+        "follow": null
+      },
+      {
+        "id": "dev137_turn3",
+        "user": "How many airlines with airline id 1 go to the destination airport ASY?",
+        "follow": null
+      }
+    ]
+  },
+  "dev172": {
+    "database": "student_transcripts_tracking",
+    "turns": [
+      {
+        "id": "dev172_turn1",
+        "user": "how many students live in North Carolina?",
+        "follow": null
+      },
+      {
+        "id": "dev172_turn2",
+        "user": "What are their first and last names?",
+        "follow": null
+      },
+      {
+        "id": "dev172_turn3",
+        "user": "Which of those do not have degree program id?",
+        "follow": null
+      }
+    ]
+  },
+  "dev2": {
+    "database": "cre_Doc_Template_Mgt",
+    "turns": [
+      {
+        "id": "dev2_turn1",
+        "user": "Hi!  Can you tell me how many unique template IDs there are?",
+        "follow": null
+      },
+      {
+        "id": "dev2_turn2",
+        "user": "How many of those 12 template IDs are used by more than one document?",
+        "follow": null
+      }
+    ]
+  },
+  "dev206": {
+    "database": "wta_1",
+    "turns": [
+      {
+        "id": "dev206_turn1",
+        "user": "What is the player id for the youngest player?",
+        "follow": null
+      }
+    ]
+  },
+  "dev235": {
+    "database": "flight_2",
+    "turns": [
+      {
+        "id": "dev235_turn1",
+        "user": "Can you list all the flight numbers that have a source airport value of AHD?",
+        "follow": null
+      },
+      {
+        "id": "dev235_turn2",
+        "user": "Can you list the names of all the unique airlines that belong to those flight numbers?",
+        "follow": null
+      }
+    ]
+  },
+  "dev238": {
+    "database": "dog_kennels",
+    "turns": [
+      {
+        "id": "dev238_turn1",
+        "user": "Hello!  Can you tell me how many dogs have not gone through any treatment?",
+        "follow": null
+      },
+      {
+        "id": "dev238_turn2",
+        "user": "Thank you for that!  Can you tell me how many of these dogs were abandoned?",
+        "follow": null
+      },
+      {
+        "id": "dev238_turn3",
+        "user": "Can you provide me with a list of all dog Ids for all of the abandoned dogs, as well as their associated treatment type code?",
+        "follow": null
+      }
+    ]
+  },
+  "dev252": {
+    "database": "wta_1",
+    "turns": [
+      {
+        "id": "dev252_turn1",
+        "user": "Could you list the average ranking for each player with their first name?",
+        "follow": null
+      },
+      {
+        "id": "dev252_turn2",
+        "user": "Could you add in their last names please?",
+        "follow": null
+      }
+    ]
+  },
+  "dev261": {
+    "database": "student_transcripts_tracking",
+    "turns": [
+      {
+        "id": "dev261_turn1",
+        "user": "Could you tell me the last names of all the students who live in the state of North Carolina?",
+        "follow": null
+      },
+      {
+        "id": "dev261_turn2",
+        "user": "What about their first names?",
+        "follow": null
+      },
+      {
+        "id": "dev261_turn3",
+        "user": "What are the last names of the students who live in North Carolina but have not registered in any degree program?",
+        "follow": null
+      },
+      {
+        "id": "dev261_turn4",
+        "user": "What are their first names?",
+        "follow": null
+      }
+    ]
+  },
+  "dev28": {
+    "database": "flight_2",
+    "turns": [
+      {
+        "id": "dev28_turn1",
+        "user": "how many flights are landing in the city of aberdeen or abilene",
+        "follow": null
+      }
+    ]
+  },
+  "dev38": {
+    "database": "flight_2",
+    "turns": [
+      {
+        "id": "dev38_turn1",
+        "user": "How many United Airlines flights go to the city called Aberdeen?",
+        "follow": null
+      },
+      {
+        "id": "dev38_turn2",
+        "user": "What other cities does United Airlines go to?",
+        "follow": null
+      }
+    ]
+  },
+  "dev39": {
+    "database": "course_teach",
+    "turns": [
+      {
+        "id": "dev39_turn1",
+        "user": "Show the name of the teacher for the math course please?",
+        "follow": null
+      },
+      {
+        "id": "dev39_turn2",
+        "user": "What grades do they teach?",
+        "follow": "What dates do those courses start?"
+      }
+    ]
+  },
+  "dev85": {
+    "database": "museum_visit",
+    "turns": [
+      {
+        "id": "dev85_turn1",
+        "user": "What is the membership level of Gonzalo Higuaín ?",
+        "follow": null
+      }
+    ]
+  },
+  "dev92": {
+    "database": "flight_2",
+    "turns": [
+      {
+        "id": "dev92_turn1",
+        "user": "How many airports are there?",
+        "follow": null
+      },
+      {
+        "id": "dev92_turn2",
+        "user": "How many have departing flights?",
+        "follow": null
+      },
+      {
+        "id": "dev92_turn3",
+        "user": "How many will arrive in ASY?",
+        "follow": null
+      }
+    ]
+  },
+  "dev98": {
+    "database": "singer",
+    "turns": [
+      {
+        "id": "dev98_turn1",
+        "user": "What are the names of the singers who were born in either 1948 or 1949?",
+        "follow": null
+      },
+      {
+        "id": "dev98_turn2",
+        "user": "What is their citizenship?",
+        "follow": null
+      }
+    ]
+  },
+  "dev86": {
+    "database": "world_1",
+    "turns": [
+      {
+        "id": "dev86_turn1",
+        "user": "Which countries have the largest number of recorded languages? List the names of all countries tied for the most.",
+        "follow": null
+      },
+      {
+        "id": "dev86_turn2",
+        "user": "How many languages are spoken in Canada?",
+        "follow": null
+      },
+      {
+        "id": "dev86_turn3",
+        "user": "What are the names of those languages?",
+        "follow": null
+      },
+      {
+        "id": "dev86_turn4",
+        "user": "How many countries is Chinese spoken in?",
+        "follow": null
+      },
+      {
+        "id": "dev86_turn5",
+        "user": "Which countries are in North America?",
+        "follow": null
+      },
+      {
+        "id": "dev86_turn6",
+        "user": "What are the official languages of these countries?",
+        "follow": null
+      }
+    ]
+  }
+}
