@@ -1,0 +1,467 @@
+{
+  "verified_at_utc": "2026-11-28T10:29:56+00:00",
+  "flow": "@training.cosql/FLOW_HARNESS",
+  "endpoint": "127.0.0.1:30845/api/engine/flow",
+  "model": "gpt-6.2-sol",
+  "original_database_sha256": {
+    "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+    "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+    "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+  },
+  "source_sha256": {
+    "harness/report_followup.py": "d105d928b20b6dc15cf64cc0ceb2b30dfd52890c139292843f279d2176817cf2",
+    "harness/report_table.py": "f21afdb6f88cd02dab662a91828bf830673cd9d9697269d4c0e889039b9aaa58",
+    "harness/review_followups.py": "08adce75d0e5e862e658480ce96efbbfa9ae83d55c772ae1d1b951e416534165",
+    "harness/jobs.py": "7a4a1d2b7e04a72f49228f78228ad93f1363c06ed7b6365e9b08443ea6dc762c",
+    "harness/worker.py": "1dd6f963e93c256f4fd80a26862157b40a90c847b83b7c731088daeebd27d267",
+    "harness/fixtures/report-followup.json": "70c7fb7246525182ebbfafe1d1aeebfcd42e680395611d7138fa4348436cd278"
+  },
+  "live": [
+    {
+      "case": "tennis-ambiguous",
+      "action": "clarify",
+      "method": null,
+      "rows": 0,
+      "columns": [],
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "4f58e4f36acd4122b93e1514efa8c9b6",
+      "receipt_checked": true,
+      "clarification": "For each left-handed player, would you like their average ranking, their latest recorded ranking, or their full ranking history?",
+      "evidence": {
+        "turn": 5,
+        "quote": "Would you also add in their rankings?"
+      },
+      "source_database": "wta_1",
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "case": "tennis-confirm",
+      "action": "add_column",
+      "method": "average",
+      "rows": 487,
+      "columns": [
+        "last_name",
+        "Average ranking"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 339,
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "fd37365a055a4eb68b7930b74e1e15bb",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 6,
+        "quote": "Their average rankings."
+      },
+      "source_database": "wta_1",
+      "table_sha256": "b4f0b99a96487e93c8934b8192192b52fd11def1fc84c1f0e658808f9f6f04a2"
+    },
+    {
+      "case": "tennis-detail",
+      "action": "show_details",
+      "method": "detail",
+      "rows": 35615,
+      "columns": [
+        "last_name",
+        "Ranking"
+      ],
+      "keys_unchanged": false,
+      "rows_without_source": 339,
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "7a17382902e7492da1b41cdb3eca7d6b",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 5,
+        "quote": "Show each individual ranking record for these players, keeping the last name."
+      },
+      "source_database": "wta_1",
+      "table_sha256": "37c371217346eb39c305c2850425499ab04831543be40bedb73bc407a90cb1e9"
+    },
+    {
+      "case": "tennis-latest",
+      "action": "add_column",
+      "method": "latest",
+      "rows": 487,
+      "columns": [
+        "last_name",
+        "Latest ranking"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 339,
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "fd6dcbd4d7164f79838c7cb37fd20ece",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 5,
+        "quote": "Add each player's latest ranking to this table."
+      },
+      "source_database": "wta_1",
+      "table_sha256": "3db6ffb40991e1e9aaf304692d3acf4c8e578e4b95850457d390d4194cbffc68"
+    },
+    {
+      "case": "tennis-no-evidence",
+      "action": "clarify",
+      "method": null,
+      "rows": 0,
+      "columns": [],
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "0d2b0cff73a14097973d86d4157c16d5",
+      "receipt_checked": true,
+      "clarification": "Would you like each player’s latest recorded ranking, their average ranking, or their full ranking history?",
+      "evidence": {
+        "turn": 3,
+        "quote": "Would you also add in their rankings?"
+      },
+      "source_database": "wta_1",
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "case": "tennis-explicit-carry",
+      "action": "add_column",
+      "method": "average",
+      "rows": 487,
+      "columns": [
+        "last_name",
+        "Average ranking"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 339,
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "d89539d468eb421e9a4cc2de5fb2c69d",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 1,
+        "quote": "average ranking for each player"
+      },
+      "source_database": "wta_1",
+      "table_sha256": "b4f0b99a96487e93c8934b8192192b52fd11def1fc84c1f0e658808f9f6f04a2"
+    },
+    {
+      "case": "teachers-count",
+      "action": "add_column",
+      "method": "count",
+      "rows": 7,
+      "columns": [
+        "teacher_name",
+        "Number of distinct assigned courses"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 2,
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "6ed970793d414cc49951b5ba992228b9",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 2,
+        "quote": "number of different courses assigned to each teacher, keeping every teacher"
+      },
+      "source_database": "course_teach",
+      "table_sha256": "baa65142bd11526f44a68868435152ef5fa5a4029616cb57d344913ff6e8f621"
+    },
+    {
+      "case": "world-compound",
+      "action": "add_column",
+      "method": "average",
+      "rows": 25,
+      "columns": [
+        "continent",
+        "region",
+        "countries",
+        "Average population per country"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 0,
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "fa63dea9576e4d7d913b96aaceaea0d1",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 2,
+        "quote": "average population per country"
+      },
+      "source_database": "world_1",
+      "table_sha256": "0d3bb7e5f6472fae28b2ec7525b8f6b3429e9298e94f698a9b6c81fedadbcc1a"
+    },
+    {
+      "case": "world-select",
+      "action": "select_columns",
+      "method": null,
+      "rows": 25,
+      "columns": [
+        "region"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": null,
+      "model_calls": 1,
+      "planner_attempts": 1,
+      "ticket": "32b51f5ecea2461186ddcfe5c5e5ca89",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 3,
+        "quote": "Just show the region column."
+      },
+      "source_database": "world_1",
+      "table_sha256": "af35307be9a345245a67759704d71f003e210076064196e43b37b54637e01ecb"
+    },
+    {
+      "case": "teachers-new-query",
+      "action": "new_query",
+      "method": null,
+      "rows": 10,
+      "columns": [
+        "Course"
+      ],
+      "model_calls": 2,
+      "planner_attempts": 1,
+      "ticket": "c08bd50c60de412d9244e09778c0e17d",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 2,
+        "quote": "Show only the titles of all courses in the database."
+      },
+      "source_database": "course_teach",
+      "table_sha256": "1b9d95a87467c3be86a18163568b4dd2fd29ea9ae8ff47491966eaf82d57f3c3"
+    }
+  ],
+  "replay": [
+    {
+      "case": "tennis-ambiguous",
+      "action": "clarify",
+      "method": null,
+      "rows": 0,
+      "columns": [],
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "a229aa120948427fba0d6f3f895f144a",
+      "receipt_checked": true,
+      "clarification": "Should this column summarize each row, use its latest value, or show the individual records?",
+      "evidence": {
+        "turn": 1,
+        "quote": "average ranking"
+      },
+      "source_database": "wta_1",
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "case": "tennis-confirm",
+      "action": "add_column",
+      "method": "average",
+      "rows": 487,
+      "columns": [
+        "last_name",
+        "average_ranking"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 339,
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "f10feecb1c1b47869772642b029cda43",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 6,
+        "quote": "average rankings"
+      },
+      "source_database": "wta_1",
+      "table_sha256": "b4f0b99a96487e93c8934b8192192b52fd11def1fc84c1f0e658808f9f6f04a2"
+    },
+    {
+      "case": "tennis-detail",
+      "action": "show_details",
+      "method": "detail",
+      "rows": 35615,
+      "columns": [
+        "last_name",
+        "ranking"
+      ],
+      "keys_unchanged": false,
+      "rows_without_source": 339,
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "7c934c1e4a374d6db7a6fb0066007311",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 5,
+        "quote": "individual ranking record"
+      },
+      "source_database": "wta_1",
+      "table_sha256": "37c371217346eb39c305c2850425499ab04831543be40bedb73bc407a90cb1e9"
+    },
+    {
+      "case": "tennis-latest",
+      "action": "add_column",
+      "method": "latest",
+      "rows": 487,
+      "columns": [
+        "last_name",
+        "latest_ranking"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 339,
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "1607bb2bbea44a6a95ed82f7600fee1f",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 5,
+        "quote": "latest ranking"
+      },
+      "source_database": "wta_1",
+      "table_sha256": "3db6ffb40991e1e9aaf304692d3acf4c8e578e4b95850457d390d4194cbffc68"
+    },
+    {
+      "case": "tennis-no-evidence",
+      "action": "clarify",
+      "method": null,
+      "rows": 0,
+      "columns": [],
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "cd8b508e1ec7463e816ef3c2ac9f8ce4",
+      "receipt_checked": true,
+      "clarification": "Do you want an average, the latest ranking, or the individual ranking records?",
+      "evidence": {
+        "turn": 0,
+        "quote": ""
+      },
+      "source_database": "wta_1",
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "case": "tennis-explicit-carry",
+      "action": "add_column",
+      "method": "average",
+      "rows": 487,
+      "columns": [
+        "last_name",
+        "average_ranking"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 339,
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "9426ec0ac86d43fb8a12de85106af63b",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 1,
+        "quote": "average ranking"
+      },
+      "source_database": "wta_1",
+      "table_sha256": "b4f0b99a96487e93c8934b8192192b52fd11def1fc84c1f0e658808f9f6f04a2"
+    },
+    {
+      "case": "teachers-count",
+      "action": "add_column",
+      "method": "count",
+      "rows": 7,
+      "columns": [
+        "teacher_name",
+        "number_of_courses"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 2,
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "9995fb703cbb4e439f790d5ca7a64f23",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 2,
+        "quote": "number of different courses"
+      },
+      "source_database": "course_teach",
+      "table_sha256": "baa65142bd11526f44a68868435152ef5fa5a4029616cb57d344913ff6e8f621"
+    },
+    {
+      "case": "world-compound",
+      "action": "add_column",
+      "method": "average",
+      "rows": 25,
+      "columns": [
+        "continent",
+        "region",
+        "countries",
+        "average_population"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": 0,
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "4283551ab52742ec8de518f2f32e8072",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 2,
+        "quote": "average population per country"
+      },
+      "source_database": "world_1",
+      "table_sha256": "0d3bb7e5f6472fae28b2ec7525b8f6b3429e9298e94f698a9b6c81fedadbcc1a"
+    },
+    {
+      "case": "world-select",
+      "action": "select_columns",
+      "method": null,
+      "rows": 25,
+      "columns": [
+        "region"
+      ],
+      "keys_unchanged": true,
+      "rows_without_source": null,
+      "model_calls": 0,
+      "planner_attempts": 1,
+      "ticket": "38fda600197144ccb3d0e0cf7ce45301",
+      "receipt_checked": true,
+      "clarification": "",
+      "evidence": {
+        "turn": 3,
+        "quote": "Just show the region column"
+      },
+      "source_database": "world_1",
+      "table_sha256": "af35307be9a345245a67759704d71f003e210076064196e43b37b54637e01ecb"
+    }
+  ],
+  "checked_through_spring": {
+    "detail_pagination": [
+      "replay",
+      "live"
+    ],
+    "rejected_before_delivery": [
+      "Duplicate source record under one report key",
+      "A current instruction to use an earlier calculation without a quote stating that calculation"
+    ]
+  },
+  "compatibility": {
+    "course_examples": 16,
+    "storage_lookup_arms": 2,
+    "archived_repairs": 14,
+    "archived_failures_or_regressions": 5,
+    "archived_rsi_receipts": 38,
+    "python_followup_pairs": 95
+  },
+  "development_failures": [
+    {
+      "symptom": "Fetching all raw rankings hit the row cap before joining them to the previous report.",
+      "fix": "Apply the size bound to source rows whose keys belong to the previous report."
+    },
+    {
+      "symptom": "The planner proposed an average but quoted only the current instruction to use the earlier method, causing an unnecessary clarification.",
+      "fix": "Request the earlier user quote that states the calculation and validate it before delivery."
+    }
+  ]
+}

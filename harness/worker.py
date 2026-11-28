@@ -119,7 +119,7 @@ def finish(ticket, arm, mode):
 def dispatch(canvas):
     if canvas.get("id") != FLOW_ID:
         raise ValueError("Unknown canvas")
-    if canvas.get("experiment") in ("scope", "versions"):
+    if canvas.get("experiment") in jobs.EXPERIMENTS:
         return jobs.dispatch(canvas, RUNS)
     ticket = canvas.get("ticket", "")
     if canvas.get("id") != FLOW_ID or not isinstance(ticket, str) or not re.fullmatch(r"[0-9a-f]{32}", ticket):

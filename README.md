@@ -62,6 +62,10 @@ python -B harness/review.py --live
 
 连续对话的 26 个预选目标按本地修订题意计，旧版通过 11 个，v3 通过 24 个。16 段历史运行各有两个版本；计入必经前文共 36 问。两套参考下都错转对、且用户输入与发布版一致的有 5 问。原始失败、人工标注及下一阶段的自动选源设计见[逐题研究报告](https://github.com/lanF-cyber/data-agent-research/tree/main/weeks/week-04/reference-resolution)。
 
+## 报表续问 Harness
+
+给上一张报表加一列时，Harness 会核对名单和每行的含义，再决定新指标怎么算。用户明确要求展开明细时，可以换成每条记录一行。该流程通过原有 RSI 接口运行，兼容历史复跑和现场生成。[运行说明与自定义输入](harness/report-followup.md) · [原库验收回执](harness/evidence/report-followup-review.json)
+
 ## 沿一次请求读代码
 
 1. 前端向 `/rsi-skills/api/engine/flow` 提交画布。Spring 在 `@training.cosql/FLOW_HARNESS` 中先调度，再核对回执的运行号、模式、试查预算和结果类型。[课程分支](https://github.com/ymxiong/rsi-data-spring-boot/tree/f6d6dba8267d1753676b684118de800c4066bf2b) · [流程定义](core-flow/src/main/resources/flow/Orchestration/flow-cosql-harness.json) · [Java Skills](core-flow/src/main/java/com/horsecoder/common/whuTalent/core/flow/Skills/code/CosqlHarnessSkills.java)

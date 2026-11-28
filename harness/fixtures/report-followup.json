@@ -1,0 +1,311 @@
+{
+  "tables": {
+    "tennis": {
+      "database": "wta_1",
+      "history": [
+        "Could you list the average ranking for each player with their first name?",
+        "Could you add in their last names please?",
+        "For all left-handed players with hand code L, return the first and last names in separate columns.",
+        "Could you just show their last names, please?"
+      ],
+      "table": {
+        "grain": "One row per left-handed player",
+        "scope_turn": 3,
+        "keys": [
+          "player_id"
+        ],
+        "columns": [
+          "last_name"
+        ],
+        "sql": "SELECT player_id, last_name FROM players WHERE hand = 'L' ORDER BY first_name, last_name, player_id"
+      }
+    },
+    "tennis-without-average": {
+      "database": "wta_1",
+      "history": [
+        "For all left-handed players with hand code L, return the first and last names in separate columns.",
+        "Could you just show their last names, please?"
+      ],
+      "table": {
+        "grain": "One row per left-handed player",
+        "scope_turn": 1,
+        "keys": [
+          "player_id"
+        ],
+        "columns": [
+          "last_name"
+        ],
+        "sql": "SELECT player_id, last_name FROM players WHERE hand = 'L' ORDER BY first_name, last_name, player_id"
+      }
+    },
+    "teachers": {
+      "database": "course_teach",
+      "history": [
+        "List the names of all teachers, including anyone without assigned courses."
+      ],
+      "table": {
+        "grain": "One row per teacher",
+        "scope_turn": 1,
+        "keys": [
+          "teacher_id"
+        ],
+        "columns": [
+          "teacher_name"
+        ],
+        "sql": "SELECT Teacher_ID AS teacher_id, Name AS teacher_name FROM teacher ORDER BY Teacher_ID"
+      }
+    },
+    "world": {
+      "database": "world_1",
+      "history": [
+        "Show each continent and region, with the number of countries in that group."
+      ],
+      "table": {
+        "grain": "One row per continent and region",
+        "scope_turn": 1,
+        "keys": [
+          "continent",
+          "region"
+        ],
+        "columns": [
+          "continent",
+          "region",
+          "countries"
+        ],
+        "sql": "SELECT Continent AS continent, Region AS region, COUNT(*) AS countries FROM country GROUP BY Continent, Region ORDER BY Continent, Region"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "tennis-ambiguous",
+      "table": "tennis",
+      "question": "Would you also add in their rankings?",
+      "plan": {
+        "action": "add_column",
+        "method": "average",
+        "columns": [
+          "last_name"
+        ],
+        "label": "average_ranking",
+        "grain": "",
+        "source_turn": 1,
+        "cue": "average ranking",
+        "facts_sql": "SELECT player_id, ranking AS metric_value, rowid AS source_id, ranking_date AS observed_at FROM rankings WHERE player_id != ''",
+        "question": ""
+      },
+      "expect": {
+        "action": "clarify",
+        "rows": 0
+      }
+    },
+    {
+      "id": "tennis-confirm",
+      "parent": "tennis-ambiguous",
+      "question": "Their average rankings.",
+      "plan": {
+        "action": "add_column",
+        "method": "average",
+        "columns": [
+          "last_name"
+        ],
+        "label": "average_ranking",
+        "grain": "",
+        "source_turn": 6,
+        "cue": "average rankings",
+        "facts_sql": "SELECT player_id, ranking AS metric_value, rowid AS source_id, ranking_date AS observed_at FROM rankings WHERE player_id != ''",
+        "question": ""
+      },
+      "expect": {
+        "action": "add_column",
+        "method": "average",
+        "rows": 487,
+        "unchanged": true,
+        "missing": 339,
+        "reference": "SELECT p.last_name, AVG(r.ranking) FROM players p LEFT JOIN rankings r ON r.player_id=p.player_id AND r.player_id<>'' WHERE p.hand='L' GROUP BY p.player_id ORDER BY p.first_name,p.last_name,p.player_id"
+      }
+    },
+    {
+      "id": "tennis-detail",
+      "table": "tennis",
+      "question": "Show each individual ranking record for these players, keeping the last name.",
+      "plan": {
+        "action": "show_details",
+        "method": "detail",
+        "columns": [
+          "last_name"
+        ],
+        "label": "ranking",
+        "grain": "One row per recorded ranking",
+        "source_turn": 5,
+        "cue": "individual ranking record",
+        "facts_sql": "SELECT player_id, ranking AS metric_value, rowid AS source_id, ranking_date AS observed_at FROM rankings WHERE player_id != '' ORDER BY ranking_date, rowid",
+        "question": ""
+      },
+      "expect": {
+        "action": "show_details",
+        "method": "detail",
+        "rows": 35615,
+        "unchanged": false,
+        "reference": "SELECT p.last_name, r.ranking FROM players p JOIN rankings r ON r.player_id=p.player_id AND r.player_id<>'' WHERE p.hand='L' ORDER BY p.first_name,p.last_name,p.player_id,r.ranking_date,r.rowid",
+        "unordered": true
+      }
+    },
+    {
+      "id": "tennis-latest",
+      "table": "tennis",
+      "question": "Add each player's latest ranking to this table.",
+      "plan": {
+        "action": "add_column",
+        "method": "latest",
+        "columns": [
+          "last_name"
+        ],
+        "label": "latest_ranking",
+        "grain": "",
+        "source_turn": 5,
+        "cue": "latest ranking",
+        "facts_sql": "SELECT player_id, ranking AS metric_value, rowid AS source_id, ranking_date AS observed_at FROM rankings WHERE player_id != ''",
+        "question": ""
+      },
+      "expect": {
+        "action": "add_column",
+        "method": "latest",
+        "rows": 487,
+        "unchanged": true,
+        "missing": 339,
+        "reference": "WITH last_rank AS (SELECT r.player_id, r.ranking, ROW_NUMBER() OVER (PARTITION BY r.player_id ORDER BY r.ranking_date DESC, r.rowid DESC) AS n FROM rankings r JOIN players member ON member.player_id=r.player_id WHERE member.hand='L') SELECT p.last_name, r.ranking FROM players p LEFT JOIN last_rank r ON r.player_id=p.player_id AND r.n=1 WHERE p.hand='L' ORDER BY p.first_name,p.last_name,p.player_id"
+      }
+    },
+    {
+      "id": "tennis-no-evidence",
+      "table": "tennis-without-average",
+      "question": "Would you also add in their rankings?",
+      "plan": {
+        "action": "clarify",
+        "method": "none",
+        "columns": [],
+        "label": "",
+        "grain": "",
+        "source_turn": 0,
+        "cue": "",
+        "facts_sql": "",
+        "question": "Do you want an average, the latest ranking, or the individual ranking records?"
+      },
+      "expect": {
+        "action": "clarify",
+        "rows": 0
+      }
+    },
+    {
+      "id": "tennis-explicit-carry",
+      "table": "tennis",
+      "question": "Add rankings using the same calculation as earlier in this conversation.",
+      "plan": {
+        "action": "add_column",
+        "method": "average",
+        "columns": [
+          "last_name"
+        ],
+        "label": "average_ranking",
+        "grain": "",
+        "source_turn": 1,
+        "cue": "average ranking",
+        "facts_sql": "SELECT player_id, ranking AS metric_value, rowid AS source_id, ranking_date AS observed_at FROM rankings WHERE player_id != ''",
+        "question": ""
+      },
+      "expect": {
+        "action": "add_column",
+        "method": "average",
+        "rows": 487,
+        "unchanged": true,
+        "missing": 339,
+        "reference": "SELECT p.last_name, AVG(r.ranking) FROM players p LEFT JOIN rankings r ON r.player_id=p.player_id AND r.player_id<>'' WHERE p.hand='L' GROUP BY p.player_id ORDER BY p.first_name,p.last_name,p.player_id"
+      }
+    },
+    {
+      "id": "teachers-count",
+      "table": "teachers",
+      "question": "Add the number of different courses assigned to each teacher, keeping every teacher.",
+      "plan": {
+        "action": "add_column",
+        "method": "count",
+        "columns": [
+          "teacher_name"
+        ],
+        "label": "number_of_courses",
+        "grain": "",
+        "source_turn": 2,
+        "cue": "number of different courses",
+        "facts_sql": "SELECT DISTINCT Teacher_ID AS teacher_id, Course_ID AS metric_value, Course_ID AS source_id, NULL AS observed_at FROM course_arrange",
+        "question": ""
+      },
+      "expect": {
+        "action": "add_column",
+        "method": "count",
+        "unchanged": true,
+        "reference": "SELECT t.Name, COUNT(DISTINCT a.Course_ID) FROM teacher t LEFT JOIN course_arrange a ON a.Teacher_ID=t.Teacher_ID GROUP BY t.Teacher_ID ORDER BY t.Teacher_ID"
+      }
+    },
+    {
+      "id": "world-compound",
+      "table": "world",
+      "question": "Add the average population per country for each continent and region already in the table.",
+      "plan": {
+        "action": "add_column",
+        "method": "average",
+        "columns": [
+          "continent",
+          "region",
+          "countries"
+        ],
+        "label": "average_population",
+        "grain": "",
+        "source_turn": 2,
+        "cue": "average population per country",
+        "facts_sql": "SELECT Continent AS continent, Region AS region, Population AS metric_value, Code AS source_id, NULL AS observed_at FROM country",
+        "question": ""
+      },
+      "expect": {
+        "action": "add_column",
+        "method": "average",
+        "unchanged": true,
+        "reference": "SELECT Continent, Region, COUNT(*), AVG(Population) FROM country GROUP BY Continent,Region ORDER BY Continent,Region"
+      }
+    },
+    {
+      "id": "world-select",
+      "parent": "world-compound",
+      "question": "Just show the region column.",
+      "plan": {
+        "action": "select_columns",
+        "method": "none",
+        "columns": [
+          "region"
+        ],
+        "label": "",
+        "grain": "",
+        "source_turn": 3,
+        "cue": "Just show the region column",
+        "facts_sql": "",
+        "question": ""
+      },
+      "expect": {
+        "action": "select_columns",
+        "unchanged": true,
+        "reference": "SELECT Region FROM country GROUP BY Continent,Region ORDER BY Continent,Region"
+      }
+    },
+    {
+      "id": "teachers-new-query",
+      "table": "teachers",
+      "live_only": true,
+      "question": "New topic. Show only the titles of all courses in the database.",
+      "expect": {
+        "action": "new_query",
+        "reference": "SELECT Course FROM course",
+        "unordered": true
+      }
+    }
+  ]
+}

@@ -6,15 +6,17 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 
 from experiments import fingerprint, scope, versions, write_json
+from report_followup import run as report_followup
 
 POOL = ThreadPoolExecutor(max_workers=3)
 LOCK = Lock()
 ACTIVE = set()
+EXPERIMENTS = {"scope": scope, "versions": versions, "report_followup": report_followup}
 
 
 def finish(canvas, directory, receipt):
     try:
-        task = scope if canvas["experiment"] == "scope" else versions
+        task = EXPERIMENTS[canvas["experiment"]]
         value = asyncio.run(task(canvas, directory))
         result = {**receipt, **value, "state": "complete", "check_limit": 3}
     except Exception as exc:
@@ -49,17 +51,22 @@ def dispatch(canvas, runs):
             raise ValueError("未找到该运行编号。")
         else:
             lookup = any(node["id"] == "lookup_value" for node in canvas["elements"])
-            receipt = {"ticket": ticket, "state": "running", "experiment": canvas["experiment"], "arm": canvas["arm"],
+            receipt = {"ticket": ticket, "state": "running", "experiment": canvas["experiment"],
+                       "arm": canvas.get("arm", "report"),
                        "mode": mode, "lookup": "on" if lookup else "off", "structure_sha256": key}
             directory.mkdir()
             write_json(directory / "canvas.json", canvas)
             write_json(path, receipt)
             ACTIVE.add(ticket)
             POOL.submit(finish, canvas.copy(), directory, receipt.copy())
-    if canvas.get("view") is not None and receipt["state"] == "complete" and canvas["experiment"] == "scope":
+    experiment = canvas["experiment"]
+    if canvas.get("view") is not None and receipt["state"] == "complete" and experiment in ("scope", "report_followup"):
         offset = canvas["view"]
         if not isinstance(offset, int) or offset < 0:
             raise ValueError("无效页码。")
-        rows = json.loads((directory / "history.json").read_bytes())["history"][-1]["delivered_rows"]
+        if experiment == "scope":
+            rows = json.loads((directory / "history.json").read_bytes())["history"][-1]["delivered_rows"]
+        else:
+            rows = json.loads((directory / "report-rows.json").read_bytes())
         receipt["table_page"] = {"total": len(rows), "offset": offset, "rows": rows[offset:offset+100]}
     return receipt
